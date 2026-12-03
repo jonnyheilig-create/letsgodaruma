@@ -66,6 +66,8 @@ nav li a:hover{color:var(--ink);background:var(--card)}
 .tile{background:#0b0718;border:3px solid var(--red);border-radius:4px;text-align:center;padding:14px 4px 10px}
 .tile .n{font-family:"Press Start 2P",monospace;font-size:clamp(20px,2.6vw,30px);color:#fff;font-variant-numeric:tabular-nums;display:block}
 .tile .u{font-size:13px;color:var(--soft);font-weight:700;display:block;margin-top:8px}
+.gp{margin-top:16px}
+.launch .gp.light{background:#fff;color:var(--red2);border-color:#fff;margin-top:20px}
 .cd .note{font-size:14px;color:var(--soft);margin:14px 0 0}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:46vw;gap:28px}.hero .art{height:62vw;object-position:60% 30%}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 62vw),transparent calc(100% - 40vw))}}
 /* video */
@@ -191,6 +193,7 @@ footer img{width:44px;height:44px;border-radius:10px}
         <div class="tile"><span class="n" data-u="s">--</span><span class="u">seconds</span></div>
       </div>
       <p class="note">Free demo, one-time unlock for the full game. No ads.</p>
+      <a class="btn gp" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
     </div>
   </div>
 </header>
@@ -234,7 +237,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <p class="lead">Pick a hero, or play two at once in local co-op. Each one also has a Daruma doll form.</p>
   <div class="heroes">
     <article class="hc" style="--c:#7cc6f7">
-      <div class="pic"><img src="img/hero_daruma.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/doll_daruma.webp" alt=""></div>
+      <div class="pic"><img src="img/hero_daruma.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
       <div class="tx">
         <h3>Daruma</h3>
         <p class="role">Bo staff master</p>
@@ -242,7 +245,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       </div>
     </article>
     <article class="hc" style="--c:#f2b632">
-      <div class="pic"><img src="img/hero_hoji.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/doll_hoji.webp" alt=""></div>
+      <div class="pic"><img src="img/hero_hoji.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
       <div class="tx">
         <h3>Hoji</h3>
         <p class="role">Tea-sipping master · Easy mode</p>
@@ -250,7 +253,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       </div>
     </article>
     <article class="hc" style="--c:#f5a6c8">
-      <div class="pic"><img src="img/hero_hime.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/doll_hime.webp" alt=""></div>
+      <div class="pic"><img src="img/hero_hime.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
       <div class="tx">
         <h3>Hime</h3>
         <p class="role">Sweet bo master</p>
@@ -295,6 +298,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <div>
     <h2>Launch day: 25 December 2026</h2>
     <p>Let's Go Daruma! arrives on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase.</p>
+    <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
   </div>
   <div class="tiles" data-cd>
     <div class="tile"><span class="n" data-u="d">--</span><span class="u" style="color:#fff">days</span></div>
@@ -317,7 +321,7 @@ const tick = () => {
   let s = Math.max(0, Math.floor((T - Date.now()) / 1000));
   const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
   document.querySelectorAll('[data-u]').forEach(el => { el.textContent = el.dataset.u === 'd' ? String(v.d) : pad(v[el.dataset.u]); });
-  if (s === 0) document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play for Android'; });
+  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play for Android'; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
 };
 tick(); setInterval(tick, 1000);
 
