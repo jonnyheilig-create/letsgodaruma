@@ -277,7 +277,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band waves" id="screens"><div class="in">
   <h2>Screenshots</h2>
-  <p class="lead">Six stages, five towns, day and night.</p>
+  <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
   <div class="carnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
   <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
 </div></section>
@@ -373,12 +373,23 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
 
 const SH = [
-  ['s0_19', 'Crane Meadow'], ['b0_7', 'THWACK! The White Crane'], ['s1_15', 'Snake Hollow'], ['b1_3', 'The Green Snake'],
-  ['s2_15', 'Bamboo After Dark'], ['b2_3', 'The Black Panther hunts in the dark'], ['s3_19', 'Stone Tiger Temple'], ['b3_19', 'The Hungry Tiger'],
-  ['s5_15', 'Hungry Ghost Hollow'], ['b5_19', 'CLANG! The Hungry Ghost Empress'], ['s4_15', 'Cave of Nine Years'], ['b4_3', 'A Zen room inside the cave'], ['title', 'Title screen']
+  ['g2_tree_blossom', 'A tree house in the blossom village'],
+  ['g2_tree_snow', 'A snowy tree house in the mountains'],
+  ['g2_tree_inside', 'Inside a tree house'],
+  ['g2_palace_garden', 'The palace garden'],
+  ['g2_fridge', 'Fridge snack time'],
+  ['g2_lodge_dance', 'Dancing in the Souvenir Lodge'],
+  ['g2_beach', 'The beach dance party'],
+  ['g2_crane', 'Crane Meadow'],
+  ['g2_lookout', 'Meditating at the lookout'],
+  ['g2_sauna', 'The sauna mini game'],
+  ['g2_cart', 'Mine Cart Run'],
+  ['g2_sea', 'Deep Sea Dive'],
+  ['g2_temple', 'Entering the Shaolin Temple'],
+  ['g2_giant', 'The dragon meets the Giant Daruma']
 ];
 const car = document.getElementById('car');
-car.innerHTML = SH.map(([f, c]) => `<figure><div class="crt"><img src="img/sh_${f}.webp" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
+car.innerHTML = SH.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
 const step = d => { const f = car.querySelector('figure'); car.scrollBy({ left: d * (f.offsetWidth + 16), behavior: 'smooth' }); };
 document.getElementById('prev').onclick = () => step(-1);
 document.getElementById('next').onclick = () => step(1);
