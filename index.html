@@ -282,7 +282,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 <section class="band"><div class="in">
   <h2>What's inside</h2>
   <div class="feats">
-    <div class="ft"><div class="big">6</div><h3>Stages</h3><p>From Crane Meadow and Bamboo After Dark to the Cave of Nine Years and Hungry Ghost Hollow.</p></div>
+    <div class="ft"><div class="big">6</div><h3>Stages</h3><p>From Crane Meadow and Bamboo After Dark to Hungry Ghost Hollow and the Cave of Nine Years.</p></div>
     <div class="ft"><div class="big">5</div><h3>Towns</h3><p>Kingdom Bazaar, Vine Hollow, Three Kingdoms Market, Himalaya Pass and Song Mountain Gate. Shops, inns and very chatty locals.</p></div>
     <div class="ft"><div class="big">4</div><h3>Kung fu skills</h3><p>Crane Kick, Snake Strike, Panther Dash and Tiger Slam, each learned from the animal that taught it.</p></div>
     <div class="ft"><div class="big">2</div><h3>Players</h3><p>Two players on one device: bring a friend.</p></div>
@@ -326,8 +326,8 @@ const M = [
   ['boss_snake', 'Stage 2 · Snake Hollow', 'The Green Snake', [['Daruma', 'What did your face look like before your parents were born?'], ['Snake', 'Sssstop it! My face is fine!']], 'Teaches Snake Strike'],
   ['boss_panther', 'Stage 3 · Bamboo After Dark', 'The Black Panther', [['Daruma', 'What color is black?'], ['Panther', 'Black is its own color. Now it is dark. Find me if you can.']], 'Teaches Panther Dash'],
   ['boss_tiger', 'Stage 4 · Stone Tiger Temple', 'The Hungry Tiger', [['Tiger', 'You will be my dinner tonight.'], ['Daruma', 'Very well. But all stories must end. Want to hear one first?']], 'Teaches Tiger Slam'],
-  ['boss_dragon', 'Stage 5 · Cave of Nine Years', 'Eye of the Dragon', [['Eye', 'You have no joy. Tell me a story that is both impossible and true.']], 'Gives Zen', 1],
-  ['boss_empress', 'Stage 6 · Hungry Ghost Hollow', 'Hungry Ghost Empress', [['Empress', 'Ahhh... a living one. Warm. Crunchy. Have you brought snacks?'], ['Daruma', 'How can you be hungry when you have no stomach?']], 'Nine hundred years hungry', 1]
+  ['boss_empress', 'Stage 5 · Hungry Ghost Hollow', 'Hungry Ghost Empress', [['Empress', 'Ahhh... a living one. Warm. Crunchy. Have you brought snacks?'], ['Daruma', 'How can you be hungry when you have no stomach?']], 'Nine hundred years hungry', 1],
+  ['boss_dragon', 'Stage 6 · Cave of Nine Years', 'Eye of the Dragon', [['Eye', 'You have no joy. Tell me a story that is both impossible and true.']], 'Gives Zen', 1]
 ];
 document.getElementById('mlist').innerHTML = M.map(([img, st, name, lines, sk, zen]) =>
   `<article class="mc"><img src="img/${img}.webp" alt="${name}" loading="lazy"><div class="tx"><p class="st">${st}</p><h3>${name}</h3>${lines.map(([w, t]) => `<p class="say"><b>${w}:</b> ${t}</p>`).join('')}<span class="skill${zen ? ' zen' : ''}">${sk}</span></div></article>`).join('');
@@ -363,7 +363,7 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
 const SH = [
   ['s0_19', 'Crane Meadow'], ['b0_7', 'THWACK! The White Crane'], ['s1_15', 'Snake Hollow'], ['b1_3', 'The Green Snake'],
   ['s2_15', 'Bamboo After Dark'], ['b2_3', 'The Black Panther hunts in the dark'], ['s3_19', 'Stone Tiger Temple'], ['b3_19', 'The Hungry Tiger'],
-  ['s4_15', 'Cave of Nine Years'], ['b4_3', 'A Zen room inside the cave'], ['s5_15', 'Hungry Ghost Hollow'], ['b5_19', 'CLANG! The Hungry Ghost Empress'], ['title', 'Title screen']
+  ['s5_15', 'Hungry Ghost Hollow'], ['b5_19', 'CLANG! The Hungry Ghost Empress'], ['s4_15', 'Cave of Nine Years'], ['b4_3', 'A Zen room inside the cave'], ['title', 'Title screen']
 ];
 const car = document.getElementById('car');
 car.innerHTML = SH.map(([f, c]) => `<figure><div class="crt"><img src="img/sh_${f}.webp" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
