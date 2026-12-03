@@ -355,7 +355,9 @@ const B = [
   ['yurei', 'Yurei', 'A shy ghost girl. Hides her face, then floats closer when you are not looking. Polite, quiet, terrifying.'],
   ['chochin', 'Chochin Lantern', 'An angry red lantern with a big mouth and a short wick. Only lights up to bite.'],
   ['gaki', 'Hungry Ghost', 'Forever hungry, never full. Wants your rice ball. Wants your fridge. Wants your elbow.'],
-  ['rokuro', 'Long-Neck Woman', 'By day, a lovely lady. By night her neck stretches across the room to peek at you. Personal space? Never heard of it.']
+  ['rokuro', 'Long-Neck Woman', 'By day, a lovely lady. By night her neck stretches across the room to peek at you. Personal space? Never heard of it.'],
+  ['dummy', 'Wooden Dummy', 'Never moves, never sleeps, never loses an argument. Those spinning arms hurt more than you think.'],
+  ['sword', 'Flying Sword', 'A Shaolin blade that trains itself. Hovers, takes aim, then darts straight at you. Only the edge cuts, so dodge the pointy end.']
 ];
 document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
