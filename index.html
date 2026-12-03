@@ -357,7 +357,13 @@ const B = [
   ['gaki', 'Hungry Ghost', 'Forever hungry, never full. Wants your rice ball. Wants your fridge. Wants your elbow.'],
   ['rokuro', 'Long-Neck Woman', 'By day, a lovely lady. By night her neck stretches across the room to peek at you. Personal space? Never heard of it.'],
   ['dummy', 'Wooden Dummy', 'Never moves, never sleeps, never loses an argument. Those spinning arms hurt more than you think.'],
-  ['sword', 'Flying Sword', 'A Shaolin blade that trains itself. Hovers, takes aim, then darts straight at you. Only the edge cuts, so dodge the pointy end.']
+  ['sword', 'Flying Sword', 'A Shaolin blade that trains itself. Hovers, takes aim, then darts straight at you. Only the edge cuts, so dodge the pointy end.'],
+  ['octo', 'Octopus', 'Eight arms, zero manners. Spits ink in your face and calls it modern art.'],
+  ['puffer', 'Pufferfish', 'Puffs up like a spiky balloon the moment you get close. A personal-space expert.'],
+  ['shark', 'Shark', 'Fast, toothy and always smiling, for all the wrong reasons.'],
+  ['tshark', 'Tiger Shark', 'The Shark\'s striped cousin. Same smile, same teeth, extra stripes for style.'],
+  ['squid', 'Squid', 'Jets around the deep like a pink rocket. Hard to catch, harder to like.'],
+  ['clam', 'Snapping Clam', 'Sits on a shiny pearl and waits. Reach in at the wrong moment and it snaps shut on your fingers.']
 ];
 document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
