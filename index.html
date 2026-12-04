@@ -77,6 +77,8 @@ nav li a:hover{color:var(--ink);background:var(--card)}
 .vid p{margin:10px 4px 2px;font-size:15px;color:var(--soft)}
 .vid p b{color:var(--ink)}
 @media(max-width:860px){.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids .main{grid-column:1/-1}}
+.vids.film{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:20px}
+@media(max-width:860px){.vids.film{grid-template-columns:minmax(0,1fr)}}
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
 .story .doll{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
@@ -200,7 +202,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band" id="videos"><div class="in">
   <h2>See it move</h2>
-  <p class="lead">Real gameplay from the current build: stages, villages, a tree house, the mine cart, the deep sea, Shaolin Temple, Monkey Island, the arcades and a boss fight. Plus the latest commercials.</p>
+  <p class="lead">Real gameplay from the current build: stages, villages, a tree house, the mine cart, the deep sea, Shaolin Temple, Monkey Island, the arcades and a boss fight. Plus the latest commercials, and a short animated film.</p>
   <div class="vids">
     <div class="vid main">
       <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
@@ -213,6 +215,16 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="vid">
       <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
       <p><b>Reklam</b> · Türkçe</p>
+    </div>
+  </div>
+  <div class="vids film">
+    <div class="vid main">
+      <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>The Two Eyes</b> · animated short, 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
+    </div>
+    <div class="vid">
+      <video src="vid/film_twoeyes_8x7.mp4" poster="img/film_twoeyes_8x7_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>The Two Eyes</b> · game-screen version</p>
     </div>
   </div>
 </div></section>
