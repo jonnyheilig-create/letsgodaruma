@@ -157,6 +157,31 @@ footer{padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));font-size
 footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800}
 footer img{width:44px;height:44px;border-radius:10px}
+/* zen fighters */
+.zf{background:radial-gradient(ellipse at 80% 0%,#3a1530 0%,transparent 55%),#0e0919;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.zf .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.zf h2{font-size:clamp(40px,6vw,72px);color:var(--gold);text-shadow:4px 4px 0 var(--red2),8px 8px 0 #0b0718}
+.free{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--gold);color:#140d24;border:3px solid #fff;box-shadow:5px 5px 0 var(--red2);border-radius:4px;padding:10px 16px;margin:6px 0 22px;transform:rotate(-1.5deg)}
+.free b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(20px,2.6vw,28px);line-height:1.05}
+.free span{font-weight:800;font-size:15px}
+.zf .lead{margin-bottom:20px}
+.zf ul.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zf ul.pts li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:baseline;color:var(--soft);font-size:16px}
+.zf ul.pts li b{font-family:"Dela Gothic One",sans-serif;font-weight:400;color:var(--ink);font-size:26px;text-align:right}
+.zf ul.pts li i{font-style:normal;color:var(--ink);font-weight:800}
+.zf .film{background:var(--card);border:3px solid var(--gold);border-radius:6px;padding:10px}
+.zf .film video{width:100%;display:block;background:#000;border-radius:3px;aspect-ratio:16/9}
+.zf .film p{margin:10px 4px 2px;font-size:15px;color:var(--soft)}
+.zf .film p b{color:var(--ink)}
+.zgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 0;padding:0}
+.zgrid figure{margin:0;background:var(--card);border:3px solid var(--line);border-radius:6px;padding:8px}
+.zgrid .crt{position:relative;aspect-ratio:8/7;overflow:hidden;border-radius:3px}
+.zgrid .crt img{width:100%;height:100%;object-fit:cover}
+.zgrid .crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);pointer-events:none}
+.zgrid figcaption{font-size:15px;padding:8px 4px 2px;color:var(--soft)}
+.zf .how{margin:18px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.zf .top{grid-template-columns:minmax(0,1fr);gap:28px}.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.zgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
 </style>
 
@@ -164,6 +189,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let's Go Daruma!</span></a>
   <ul>
     <li><a href="#videos">Videos</a></li>
+    <li><a href="#zen-fighters">Zen Fighters</a></li>
     <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
     <li><a href="#masters">Masters</a></li>
@@ -182,7 +208,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
       <div class="btns">
         <a class="btn" href="#videos">▶ Watch gameplay</a>
-        <a class="btn alt" href="#heroes">Meet the heroes</a>
+        <a class="btn alt" href="#zen-fighters">Zen Fighters: free</a>
       </div>
     </div>
     <div class="cd" aria-live="polite">
@@ -194,7 +220,7 @@ footer img{width:44px;height:44px;border-radius:10px}
         <div class="tile"><span class="n" data-u="m">--</span><span class="u">minutes</span></div>
         <div class="tile"><span class="n" data-u="s">--</span><span class="u">seconds</span></div>
       </div>
-      <p class="note">Free demo, one-time unlock for the full game. No ads.</p>
+      <p class="note">Free demo, one-time unlock for the full game. No ads. Zen Fighters is free from the start.</p>
       <a class="btn gp" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
     </div>
   </div>
@@ -227,6 +253,27 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p><b>The Two Eyes</b> · game-screen version</p>
     </div>
   </div>
+</div></section>
+
+<section class="band zf" id="zen-fighters"><div class="in">
+  <div class="top">
+    <div>
+      <h2>Zen Fighters</h2>
+      <div class="free"><b>Free from the start</b><span>No unlock needed. Pick it from the title menu the moment you install.</span></div>
+      <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma! It's part of the free demo, so everyone can play the whole thing, ladder, boss and all, without buying anything.</p>
+      <ul class="pts">
+        <li><b>7</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, each with a fighting style of their own.</span></li>
+        <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach.</span></li>
+        <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
+        <li><b>&#9775;</b><span><i>Real moves.</i> Mix punches and kicks into 3-hit combos, hold for a Zen Wave, double-tap back to roll out of danger, and fill the gauge for a Shaolin super.</span></li>
+      </ul>
+    </div>
+    <div class="film">
+      <video src="vid/zf_intro.mp4" poster="img/zf_intro_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Zen Fighters</b> &middot; intro film, 10 seconds</p>
+    </div>
+  </div>
+  <div class="zgrid" id="zlist"></div>
 </div></section>
 
 <section class="band waves" id="story"><div class="in story">
@@ -302,14 +349,14 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="ft"><div class="big">4</div><h3>Kung fu skills</h3><p>Crane Kick, Snake Strike, Panther Dash and Tiger Slam, each learned from the animal that taught it.</p></div>
     <div class="ft"><div class="big">2</div><h3>Players</h3><p>Two players on one device: bring a friend.</p></div>
     <div class="ft"><div class="big">∞</div><h3>Zen</h3><p>Meditate in the lookout tree, read the koans and find a little calm between fights.</p></div>
-    <div class="ft"><div class="big">+</div><h3>Side trips</h3><p>Mine cart rides, deep sea dives, mini games and secret places off the main road.</p></div>
+    <div class="ft"><div class="big">+</div><h3>Side trips</h3><p>Mine cart rides, deep sea dives, mini games, secret places, and Zen Fighters, the arcade fighting game that is free from the start.</p></div>
   </div>
 </div></section>
 
 <section class="band launch" id="launch"><div class="in">
   <div>
     <h2>Launch day: 25 December 2026</h2>
-    <p>Let's Go Daruma! arrives on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase.</p>
+    <p>Let's Go Daruma! arrives on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase. Zen Fighters is included free from the start.</p>
     <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
   </div>
   <div class="tiles" data-cd>
@@ -383,6 +430,16 @@ const B = [
 ];
 document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
+
+const ZS = [
+  ['zf_title', 'Insert coin: the Zen Fighters title screen'],
+  ['zf_select', 'Choose your fighter'],
+  ['zf_fight', 'Daruma against the Tiger in a crystal cavern'],
+  ['zf_super', 'A full gauge: the super begins'],
+  ['zf_blast', 'The Shaolin super lands'],
+  ['zf_boss', 'Final boss: the Monkey King on Monkey Island']
+];
+document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
 const SH = [
   ['g2_tree_blossom', 'A tree house in the blossom village'],
