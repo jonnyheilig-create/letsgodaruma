@@ -263,7 +263,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma! It's part of the free demo, so everyone can play the whole thing, ladder, boss and all, without buying anything.</p>
       <ul class="pts">
         <li><b>7</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, each with a fighting style of their own.</span></li>
-        <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach.</span></li>
+        <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach. Fight by day, at golden hour or under the moon, with real-time light on every fighter and lanterns you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
         <li><b>&#9775;</b><span><i>Real moves.</i> Mix punches and kicks into 3-hit combos, hold for a Zen Wave, double-tap back to roll out of danger, and fill the gauge for a Shaolin super.</span></li>
       </ul>
@@ -432,12 +432,12 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
 
 const ZS = [
-  ['zf_title', 'Insert coin: the Zen Fighters title screen'],
-  ['zf_select', 'Choose your fighter'],
-  ['zf_fight', 'Daruma against the Tiger in a crystal cavern'],
-  ['zf_super', 'A full gauge: the super begins'],
-  ['zf_blast', 'The Shaolin super lands'],
-  ['zf_boss', 'Final boss: the Monkey King on Monkey Island']
+  ['zf_sunset', 'Golden hour in the meadow: the sun sinks as the round goes on'],
+  ['zf_night', 'Night in the forest, lit by moonlight and lanterns'],
+  ['zf_rain', 'Rain in the ghost hollow, with puddles that mirror the fight'],
+  ['zf_temple', 'Moonbeams through the Shaolin Temple windows'],
+  ['zf_combo', 'A 6-hit combo on Sunset Beach'],
+  ['zf_result', 'Victory: the winner gets the last word']
 ];
 document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
