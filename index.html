@@ -433,6 +433,11 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
 
 const ZS = [
+  ['zf_vs', 'The VS screen: portraits slam together in a burst of light'],
+  ['zf_beach', 'Sunset Beach: palms and beach grass blowing in the sea breeze'],
+  ['zf_daynight', 'Day turns to night as the fight goes on'],
+  ['zf_tiger', 'Prayer flags and snowy pines at the Tiger Temple'],
+  ['zf_bonus', 'Bonus stage: 20 seconds to smash five stone Daruma statues'],
   ['zf_sunset', 'Golden hour in the meadow: the sun sinks as the round goes on'],
   ['zf_night', 'Night in the forest, lit by moonlight and lanterns'],
   ['zf_rain', 'Rain in the ghost hollow, with puddles that mirror the fight'],
@@ -441,7 +446,8 @@ const ZS = [
   ['zf_aura', 'Launched by the Aura Blast, falling in blue flame'],
   ['zf_throw', 'The THROW: across the screen on a rush of wind'],
   ['zf_stomp', 'The air stomp shakes the Shaolin Temple floor'],
-  ['zf_result', 'Victory: the winner gets the last word']
+  ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter'],
+  ['zf_rank', 'Top-30 arcade ranking: put your initials on the board']
 ];
 document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
