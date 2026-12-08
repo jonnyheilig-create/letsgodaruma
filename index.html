@@ -265,7 +265,8 @@ footer img{width:44px;height:44px;border-radius:10px}
         <li><b>7</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, each with a fighting style of their own.</span></li>
         <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach. Fight by day, at golden hour or under the moon, with real-time light on every fighter and lanterns you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
-        <li><b>&#9775;</b><span><i>Real moves.</i> Mix punches and kicks into 3-hit combos, hold for a Zen Wave, double-tap back to roll out of danger, and fill the gauge for a Shaolin super.</span></li>
+        <li><b>&#9775;</b><span><i>Real moves.</i> Mix punches and kicks into combos, throw a fireball, unleash HUNDRED FISTS and HUNDRED KICKS, double jump, slam down with an air stomp, and fling your opponent across the screen with the THROW button. Fill the gauge for the Aura Blast, which launches your opponent sky-high in blue flame.</span></li>
+        <li><b>&#10022;</b><span><i>Smooth and polished.</i> Full walk animation for every fighter, a combo counter and announcer, and game options for difficulty, time, speed and time of day, plus a training mode.</span></li>
       </ul>
     </div>
     <div class="film">
@@ -437,11 +438,15 @@ const ZS = [
   ['zf_rain', 'Rain in the ghost hollow, with puddles that mirror the fight'],
   ['zf_temple', 'Moonbeams through the Shaolin Temple windows'],
   ['zf_combo', 'A 6-hit combo on Sunset Beach'],
+  ['zf_aura', 'Launched by the Aura Blast, falling in blue flame'],
+  ['zf_throw', 'The THROW: across the screen on a rush of wind'],
+  ['zf_stomp', 'The air stomp shakes the Shaolin Temple floor'],
   ['zf_result', 'Victory: the winner gets the last word']
 ];
 document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
 const SH = [
+  ['g2_stomp', 'New: the butt stomp smashes bricks in one hit'],
   ['g2_tree_blossom', 'A tree house in the blossom village'],
   ['g2_tree_snow', 'A snowy tree house in the mountains'],
   ['g2_tree_inside', 'Inside a tree house'],
