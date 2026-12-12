@@ -93,6 +93,21 @@ nav li{flex:none}
 .koans{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .koans span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--soft)}
 /* heroes */
+.frogs{background:linear-gradient(180deg,#0f2a30 0%,#0c1f26 100%);border-top:3px solid #1f4a52;border-bottom:3px solid #1f4a52}
+.ftop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;margin-bottom:32px}
+.ftop .lead{margin-bottom:14px}
+.ftop .tale{color:var(--soft);margin:0 0 12px;max-width:62ch}
+.ftop .tale b{color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.fc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.fc .pic{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 85%,#fff) 0%,var(--c) 70%);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.fc .pic img{width:88%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.fc .tx{padding:16px 16px 18px}
+.fc h3{font-size:21px}
+.fc .role{font-weight:800;color:var(--gold);margin:6px 0 8px;font-size:14px}
+.fc p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.ftop{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
@@ -192,6 +207,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#zen-fighters">Zen Fighters</a></li>
     <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
+    <li><a href="#frog-cousins">Frogs</a></li>
     <li><a href="#masters">Masters</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
     <li><a href="#screens">Screens</a></li>
@@ -263,6 +279,16 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p><b>The making of</b> · square version</p>
     </div>
   </div>
+  <div class="vids film">
+    <div class="vid main">
+      <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Every Now and Zen</b> · a soap opera parody, 39 seconds. Love, betrayal and a lot of meditating. It also plays on the tree house TV in the game.</p>
+    </div>
+    <div class="vid">
+      <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Hime's Noodle Hut</b> · commercial, 10 seconds. Even the animal masters can't resist a bowl.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band zf" id="zen-fighters"><div class="in">
@@ -329,6 +355,43 @@ footer img{width:44px;height:44px;border-radius:10px}
         <p class="role">Sweet bo master</p>
         <p>Kind, quick and very good with a staff. Her smile is soft. Her bo is not.</p>
       </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band frogs" id="frog-cousins"><div class="in">
+  <div class="ftop">
+    <div>
+      <h2>The Frog Cousins</h2>
+      <p class="lead">Five frogs, five villages, one family business: fish.</p>
+      <p class="tale">For ninety-nine years, <b>Grandpa Gamaguchi</b> ran the only fish stall in the land. When he finally retired to a quiet lily pad, he couldn't decide which grandchild should take over, so he gave every one of them a pond.</p>
+      <p class="tale">Now five cousins run five fish markets, one at the koi pond at the bottom of every village, and each one insists theirs is the best. They pay top coin for anything you catch, tell terrible jokes for free, and send each other letters by carrier koi. Bring them a Golden Koi and watch their eyes bulge. Bring them a Dragon Koi and catch them before they faint.</p>
+    </div>
+    <div class="vid">
+      <video src="vid/frog_cousins.mp4" poster="img/frog_cousins_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Frog Cousins Fish Markets</b> · commercial, 10 seconds</p>
+    </div>
+  </div>
+  <div class="fgrid">
+    <article class="fc" style="--c:#f2b632">
+      <div class="pic"><img src="img/frog_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Raja</h3><p class="role">Kingdom Bazaar · goldfish</p><p>The showman of the family. Wears his jewelled turban to bed, winks at every customer and pays for your fish with a flourish.</p></div>
+    </article>
+    <article class="fc" style="--c:#7cc472">
+      <div class="pic"><img src="img/frog_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Moss</h3><p class="role">Vine Hollow · carp</p><p>So relaxed he chews on a leaf all day. He has never once hurried, not even for a Golden Koi. Especially not for a Golden Koi.</p></div>
+    </article>
+    <article class="fc" style="--c:#e8624a">
+      <div class="pic"><img src="img/frog_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Hong</h3><p class="role">Three Kingdoms Market · red koi</p><p>The loudest frog in three kingdoms. He shouts every price, every joke and every "ribbit". He means well. Loudly.</p></div>
+    </article>
+    <article class="fc" style="--c:#a8dcf5">
+      <div class="pic"><img src="img/frog_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Yuki</h3><p class="role">Himalaya Pass · kohaku koi</p><p>Always a little cold, never without his scarf. Swears the pond is warmer than it looks. Has knitted a scarf for every cousin; nobody wears them.</p></div>
+    </article>
+    <article class="fc" style="--c:#a98bd6">
+      <div class="pic"><img src="img/frog_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
     </article>
   </div>
 </div></section>
