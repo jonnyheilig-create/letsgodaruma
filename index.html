@@ -149,6 +149,21 @@ nav li{flex:none}
 @media(max-width:1000px){.souvs{grid-template-columns:repeat(3,minmax(0,1fr))}.secret{grid-column:span 2}}
 @media(max-width:760px){.souvs{grid-template-columns:repeat(2,minmax(0,1fr))}.secret{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}.secret .tally{display:none}}
 @media(prefers-reduced-motion:reduce){.secret .lock{animation:none}}
+.ghost{background:radial-gradient(ellipse at 70% 0%,#2a2a5a 0%,#141030 55%,#0c0a1e 100%);border-top:3px solid #3a3a7a;border-bottom:3px solid #3a3a7a}
+.sh .who img.px{image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(160,200,255,.55)) drop-shadow(4px 5px 0 rgba(0,0,0,.35));animation:gfloat 3.2s ease-in-out infinite}
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.gt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.gtl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.gtl li{background:rgba(40,36,90,.55);border:2px solid #3a3a7a;border-radius:8px;padding:12px 16px}
+.gtl b{display:block;color:#bfe0ff;font-size:17px;margin-bottom:3px}
+.gtl span{color:var(--soft);font-size:15px;line-height:1.5}
+.gtg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gtg figure{margin:0;background:#141030;border:3px solid #3a3a7a;border-radius:6px;padding:6px}
+.gtg img{width:100%;aspect-ratio:8/7;object-fit:cover;display:block;border-radius:3px}
+.gtg figcaption{font-size:14px;color:var(--soft);padding:6px 2px 0}
+@media(max-width:900px){.gt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gtg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sh .who img.px{animation:none}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
@@ -251,6 +266,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#heroes">Heroes</a></li>
     <li><a href="#masters">Masters</a></li>
     <li><a href="#frog-cousins">Frogs</a></li>
+    <li><a href="#ghost-town">Ghost Town</a></li>
     <li><a href="#souvenirs">Souvenirs</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
     <li><a href="#screens">Screens</a></li>
@@ -472,6 +488,32 @@ footer img{width:44px;height:44px;border-radius:10px}
       <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
     </article>
+  </div>
+</div></section>
+
+<section class="band ghost" id="ghost-town"><div class="in">
+  <div class="sh">
+    <div class="who"><img class="px" src="img/g_ghost.webp" alt="A ghost villager floating with both arms stretched out in front of him" loading="lazy"></div>
+    <div>
+      <h2>Ghost Town</h2>
+      <p class="say"><b>Ghost:</b>Booo... sorry, force of habit. Welcome to Yurei Village! Population: technically zero.</p>
+      <p class="lead">On the road to Hungry Ghost Hollow lies a village where it is always midnight. Everyone floats, everyone glows, and nobody can hold a coin, so please slide them over gently.</p>
+    </div>
+  </div>
+  <div class="gt">
+    <ul class="gtl">
+      <li><b>Lucky Ghost</b><span>The village casino. Neon, lanterns and a ghost mascot who is very excited to see you. Play for prizes. BOO-NANZA!</span></li>
+      <li><b>Grave Whack</b><span>Ghosts pop out of the graves. Whack the naughty red-eyed ones, grab the gold ones, and do NOT whack the friendly lantern ghosts. They bruise easily.</span></li>
+      <li><b>Sleepy Inn</b><span>Warm tea for the living, and a coffin-bed for 100 coins. Very comfy. Dreams included.</span></li>
+      <li><b>Soul Food Stall</b><span>Dumplings made of steam, ginger and regret.</span></li>
+      <li><b>Ghost tales</b><span>"I died of embarrassment in the year 1403. I am still not over it." Talk to everyone; the locals have had centuries to work on their stories.</span></li>
+    </ul>
+    <div class="gtg">
+      <figure><img src="img/yurei_street.webp" alt="The hero among glowing ghost villagers in Yurei Village" loading="lazy"><figcaption>Do not mind the glowing. We are all very well lit.</figcaption></figure>
+      <figure><img src="img/yurei_casino.webp" alt="The Lucky Ghost casino with its neon sign" loading="lazy"><figcaption>The Lucky Ghost casino</figcaption></figure>
+      <figure><img src="img/yurei_games.webp" alt="Ghosts drifting past the games house and the koi pond" loading="lazy"><figcaption>It is always midnight here. It saves on clocks.</figcaption></figure>
+      <figure><img src="img/yurei_grave.webp" alt="Grave Whack: a hammer over rows of graves as ghosts pop up" loading="lazy"><figcaption>Grave Whack: spare the orange ones!</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
