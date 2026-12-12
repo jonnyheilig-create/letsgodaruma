@@ -131,6 +131,24 @@ nav li{flex:none}
 .vids.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.vids.ads,.vids.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids.ads .wide{grid-column:1/-1}}
 @media(max-width:520px){.vids.three{grid-template-columns:minmax(0,1fr)}}
+.souvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{background:var(--card);border:3px solid var(--line);border-radius:8px;padding:12px 14px 16px;display:flex;flex-direction:column}
+.sv .art{position:relative;height:160px;border-radius:6px;background:radial-gradient(circle at 50% 62%,#3b2d5c 0%,#1b1230 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;margin-bottom:12px}
+.sv .art img{max-height:132px;max-width:92%;width:auto;height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.sv .no{position:absolute;left:8px;top:6px;font-weight:800;font-size:13px;color:var(--gold)}
+.sv h3{font-size:19px}
+.sv .where{font-weight:800;color:var(--gold);font-size:13px;margin:6px 0 8px}
+.sv p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.secret{grid-column:span 3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(90deg,#3a1d06,#6a3a08 50%,#3a1d06);border:3px solid var(--gold);border-radius:10px;padding:20px 24px;margin:0;box-shadow:0 0 0 4px #0b0718,0 0 34px rgba(242,182,50,.35)}
+.secret .lock{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3a1d06;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:30px;box-shadow:0 0 0 4px #0b0718;animation:glowp 2.4s ease-in-out infinite}
+@keyframes glowp{0%,100%{box-shadow:0 0 0 4px #0b0718,0 0 0 rgba(242,182,50,0)}50%{box-shadow:0 0 0 4px #0b0718,0 0 22px rgba(255,214,90,.9)}}
+.secret b{display:block;font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:clamp(20px,2.3vw,28px);line-height:1.15;color:#fff3c8;margin-bottom:8px}
+.secret span{color:#f4dcae;font-size:16px}
+.secret .tally{text-align:center;font-weight:800;color:#f4dcae;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.secret .tally span{display:block;font-family:"Dela Gothic One",sans-serif;font-size:34px;color:var(--gold);line-height:1;letter-spacing:0}
+@media(max-width:1000px){.souvs{grid-template-columns:repeat(3,minmax(0,1fr))}.secret{grid-column:span 2}}
+@media(max-width:760px){.souvs{grid-template-columns:repeat(2,minmax(0,1fr))}.secret{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}.secret .tally{display:none}}
+@media(prefers-reduced-motion:reduce){.secret .lock{animation:none}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
@@ -233,6 +251,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#heroes">Heroes</a></li>
     <li><a href="#masters">Masters</a></li>
     <li><a href="#frog-cousins">Frogs</a></li>
+    <li><a href="#souvenirs">Souvenirs</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
     <li><a href="#screens">Screens</a></li>
     <li><a href="#launch">Launch</a></li>
@@ -280,7 +299,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="vids one">
       <div class="vid">
         <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Gameplay</b> &middot; one minute of short bursts: villages, side-scrolling fights, boss battles, the mine cart and the deep sea, Shaolin Temple, Monkey Island, the tree houses, mini games, Dreamland and Zen Fighters.</p>
+        <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
       </div>
     </div>
   </div>
@@ -453,6 +472,102 @@ footer img{width:44px;height:44px;border-radius:10px}
       <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
     </article>
+  </div>
+</div></section>
+
+<section class="band waves" id="souvenirs"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"></div>
+    <div>
+      <h2>Souvenirs</h2>
+      <p class="say"><b>Hoji:</b>Thirteen treasures are hidden along the road east. Find them all and... well. You'll see.</p>
+      <p class="lead">Each one waits in a stage: up a tall tree, behind a cracked cave wall or on a high ledge. Bring them home to the Souvenir Lodge and they sit on your shelves.</p>
+    </div>
+  </div>
+  <div class="souvs">
+    <article class="sv">
+      <div class="art"><span class="no">1</span><img src="img/souv_daruma.webp" width="110" height="110" alt="White Daruma Doll" loading="lazy"></div>
+      <h3>White Daruma Doll</h3>
+      <p class="where">Crane Meadow &middot; at the top of a tall tree</p>
+      <p>Blank eyes, waiting for a wish. Paint in one eye when you make it, the other when it comes true. He has been waiting a while.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">2</span><img src="img/souv_cat.webp" width="101" height="139" alt="Lucky Money Cat" loading="lazy"></div>
+      <h3>Lucky Money Cat</h3>
+      <p class="where">Crane Meadow &middot; behind a cracked cave wall</p>
+      <p>One paw up, forever waving customers in. The shopkeepers of Kingdom Bazaar swear by him. He swears by coins.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">3</span><img src="img/souv_bagua.webp" width="120" height="120" alt="Bagua Mirror" loading="lazy"></div>
+      <h3>Bagua Mirror</h3>
+      <p class="where">Crane Meadow &middot; on a high ledge</p>
+      <p>Eight sides, eight trigrams, and no bad luck allowed through the door. Hang it facing out. Never at the neighbours.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">4</span><img src="img/souv_shrine.webp" width="125" height="115" alt="Mini Shinto Shrine" loading="lazy"></div>
+      <h3>Mini Shinto Shrine</h3>
+      <p class="where">Snake Hollow &middot; at the top of a tall tree</p>
+      <p>A very small god lives here. Very quiet. Leave him a grain of rice and a polite bow; he notices.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">5</span><img src="img/souv_gong.webp" width="144" height="130" alt="Mini Bronze Gong" loading="lazy"></div>
+      <h3>Mini Bronze Gong</h3>
+      <p class="where">Snake Hollow &middot; behind a cracked cave wall</p>
+      <p>BONNNG! Struck once at dawn by a monk who wanted everyone else to be awake too. The neighbours love it.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">6</span><img src="img/souv_fan.webp" width="202" height="130" alt="Decorative Fan" loading="lazy"></div>
+      <h3>Decorative Fan</h3>
+      <p class="where">Snake Hollow &middot; on a high ledge</p>
+      <p>Plum blossoms and gold leaf. In most hands it cools a summer afternoon. In Hime's hands it is a weapon.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">7</span><img src="img/souv_kungfu.webp" width="101" height="158" alt="Kung Fu Master Figure" loading="lazy"></div>
+      <h3>Kung Fu Master Figure</h3>
+      <p class="where">Bamboo After Dark &middot; at the top of a tall tree</p>
+      <p>An old master frozen on one leg in crane stance. He has held the pose for three hundred years and still won't say why.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">8</span><img src="img/souv_noodle.webp" width="120" height="125" alt="Steaming Noodle Bowl" loading="lazy"></div>
+      <h3>Steaming Noodle Bowl</h3>
+      <p class="where">Bamboo After Dark &middot; behind a cracked cave wall</p>
+      <p>Still hot, somehow. Do not ask how. Do not ask Hime either; she will only make you another bowl.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">9</span><img src="img/souv_tea.webp" width="125" height="86" alt="Tea Set" loading="lazy"></div>
+      <h3>Tea Set</h3>
+      <p class="where">Bamboo After Dark &middot; on a high ledge</p>
+      <p>For guests who stay a long, long time. Hoji says the wisdom is in the second cup. The third cup is just tea.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">10</span><img src="img/souv_sword.webp" width="144" height="91" alt="Samurai Sword" loading="lazy"></div>
+      <h3>Samurai Sword</h3>
+      <p class="where">Stone Tiger Temple &middot; behind a cracked cave wall</p>
+      <p>Folded a thousand times, polished a thousand more. For display only. Mostly.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">11</span><img src="img/souv_nunchaku.webp" width="101" height="125" alt="Nunchucks" loading="lazy"></div>
+      <h3>Nunchucks</h3>
+      <p class="where">Stone Tiger Temple &middot; at the top of a tall tree</p>
+      <p>Whirl carefully. Ask Hoji about his forehead.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">12</span><img src="img/souv_tv.webp" width="187" height="154" alt="TV & Game Console" loading="lazy"></div>
+      <h3>TV & Game Console</h3>
+      <p class="where">Hungry Ghost Hollow &middot; behind a cracked cave wall</p>
+      <p>Press START to avoid meditation. Some say this little console can do more than it lets on...</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">13</span><img src="img/souv_incense.webp" width="101" height="245" alt="Burning Incense" loading="lazy"></div>
+      <h3>Burning Incense</h3>
+      <p class="where">Hungry Ghost Hollow &middot; at the top of a tall tree</p>
+      <p>Smells like inner peace and sandalwood. Burns for exactly as long as your patience does.</p>
+    </article>
+    <div class="secret">
+    <div class="lock" aria-hidden="true">?</div>
+    <div><b>Collect all 13 and an incredibly awesome secret unlocks.</b><span>We're not saying what it is. Only that it is big, it is worth every tree you climb, and nobody who has found it has put it down since.</span></div>
+    <div class="tally" aria-hidden="true"><span>13</span>souvenirs</div>
+  </div>
   </div>
 </div></section>
 
