@@ -170,6 +170,8 @@ nav li{flex:none}
 .sh .who img.gh{margin-left:-10px;filter:drop-shadow(0 0 10px rgba(140,190,255,.75)) drop-shadow(4px 5px 0 rgba(0,0,0,.3));animation:gfloat 3.2s ease-in-out infinite}
 .sh .who img.gh:first-child{margin-left:0}
 @media(max-width:620px){.sh .who.ghosts{height:128px}}
+.sh .who img.doll{height:58%;margin-left:4px;transform-origin:50% 92%;animation:dwob 3.6s ease-in-out infinite}
+@keyframes dwob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.sh .who img.sig,.sh .who img.gh{animation:none}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -364,7 +366,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band zf" id="zen-fighters"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"></div>
+    <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"><img class="sig doll" src="img/sig_doll_monkey.webp" alt="The Monkey King's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>Zen Fighters</h2>
       <p class="say"><b>Monkey King:</b>Beat all seven of them. Then come and find me on Monkey Island.</p>
@@ -445,7 +447,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band waves" id="masters"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"></div>
+    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_crane.webp" alt="The Crane Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>The animal masters</h2>
       <p class="say"><b>Crane Master:</b>Each of us guards a stage. Ask us a question we cannot answer, and we will teach you our style.</p>
@@ -622,7 +624,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band" id="bestiary"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"></div>
+    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"><img class="sig doll" src="img/sig_doll_snake.webp" alt="The Snake Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>Bestiary</h2>
       <p class="say"><b>Snake Master:</b>Sssso many troublemakers on the road east. Here are my notesss. Mossstly accurate.</p>
@@ -634,7 +636,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band waves" id="screens"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"></div>
+    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_panther.webp" alt="The Panther Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>Screenshots</h2>
       <p class="say"><b>Panther Master:</b>Look closely. I see everything, even in the dark.</p>
@@ -647,7 +649,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band" id="inside"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_tiger_win.webp" alt="The Tiger Master roaring" loading="lazy"></div>
+    <div class="who"><img src="img/g_tiger_win.webp" alt="The Tiger Master roaring" loading="lazy"><img class="sig doll" src="img/sig_doll_tiger.webp" alt="The Tiger Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>What's inside</h2>
       <p class="say"><b>Tiger Master:</b>Six stages, five towns, four kung fu skills. And noodles. So many noodles.</p>
