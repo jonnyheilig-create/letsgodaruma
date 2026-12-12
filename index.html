@@ -51,7 +51,13 @@ nav li a:hover{color:var(--ink);background:var(--card)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,24,.92) 0%,rgba(11,7,24,.55) 42%,rgba(11,7,24,0) 70%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
 .hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;min-height:min(86svh,800px);padding-block:80px 56px}
 .sun{width:92px;height:92px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--gold);display:grid;place-items:center;margin-bottom:22px}
-.sun img{width:74px;height:74px;object-fit:contain}
+.sun{position:relative}
+.sun img{width:74px;height:74px;object-fit:contain;transform-origin:50% 92%;animation:rock 3.4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.sun .heart{position:absolute;left:50%;top:-4px;width:14px;height:13px;margin-left:-7px;pointer-events:none;animation:heartup 2.6s ease-out forwards}
+.sun .heart svg{display:block;width:100%;height:100%}
+@keyframes heartup{0%{opacity:0;transform:translate(0,6px) scale(.4)}15%{opacity:1;transform:translate(var(--dx1),-6px) scale(1)}60%{opacity:.85;transform:translate(var(--dx2),-38px) scale(1.05)}100%{opacity:0;transform:translate(var(--dx3),-70px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.sun img{animation:none}.sun .heart{display:none}}
 .hero h1{font-size:clamp(46px,7.4vw,96px);text-shadow:4px 4px 0 var(--red2),8px 8px 0 #0b0718}
 .hero h1 b{display:block;color:var(--gold);font-weight:400}
 .tag{font-size:20px;font-weight:700;margin:18px 0 26px;max-width:30ch}
@@ -101,17 +107,35 @@ nav li{flex:none}
 .fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .fc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .fc .pic{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 85%,#fff) 0%,var(--c) 70%);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.fc .pic img{width:88%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.fc .pic img{width:auto;height:90%;max-width:92%;object-fit:contain;display:block;margin-bottom:4%;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25))}
 .fc .tx{padding:16px 16px 18px}
 .fc h3{font-size:21px}
 .fc .role{font-weight:800;color:var(--gold);margin:6px 0 8px;font-size:14px}
 .fc p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
 @media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.ftop{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:end;margin:0 0 34px}
+.sh .who{height:clamp(160px,17vw,236px);display:flex;align-items:flex-end;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
+.sh .who img{height:100%;width:auto;display:block}
+.sh h2{margin-bottom:12px}
+.say{position:relative;display:inline-block;background:#fbf3e4;color:#2a1a10;border:3px solid #0b0718;border-radius:16px;padding:10px 16px 11px;font-weight:700;font-size:16px;line-height:1.45;max-width:52ch;box-shadow:4px 4px 0 rgba(0,0,0,.35);margin:0 0 14px}
+.say::before{content:"";position:absolute;left:-15px;bottom:14px;border:9px solid transparent;border-right:12px solid #0b0718}
+.say::after{content:"";position:absolute;left:-9px;bottom:16px;border:7px solid transparent;border-right:9px solid #fbf3e4}
+.say b{color:var(--red2);font-weight:900;margin-right:6px}
+.sh .lead{margin-bottom:0}
+@media(max-width:620px){.sh{grid-template-columns:minmax(0,1fr)}.sh .who{height:150px}.say::before{left:22px;top:-18px;bottom:auto;border:9px solid transparent;border-bottom:12px solid #0b0718}.say::after{left:24px;top:-12px;bottom:auto;border:7px solid transparent;border-bottom:9px solid #fbf3e4}}
+.vgroup{margin:0 0 40px}
+.vgroup h3{font-size:22px;margin:0 0 14px;color:var(--gold)}
+.vids.one{grid-template-columns:minmax(0,1fr);max-width:920px}
+.vids.ads{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.9fr);align-items:start}
+.vids.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.vids.ads,.vids.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids.ads .wide{grid-column:1/-1}}
+@media(max-width:520px){.vids.three{grid-template-columns:minmax(0,1fr)}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
 .hc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hc .pic img.full{inset:auto 0 6% 0;margin:0 auto;width:auto;height:88%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.28))}
 .hc .pic .dl{position:absolute;right:10px;bottom:-26px;width:34%;height:auto;inset:auto 10px -14px auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
 .hc .tx{padding:24px 22px 24px}
 .hc .role{font-weight:800;color:var(--gold);margin:6px 0 10px}
@@ -207,8 +231,8 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#zen-fighters">Zen Fighters</a></li>
     <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
-    <li><a href="#frog-cousins">Frogs</a></li>
     <li><a href="#masters">Masters</a></li>
+    <li><a href="#frog-cousins">Frogs</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
     <li><a href="#screens">Screens</a></li>
     <li><a href="#launch">Launch</a></li>
@@ -243,59 +267,70 @@ footer img{width:44px;height:44px;border-radius:10px}
 </header>
 
 <section class="band" id="videos"><div class="in">
-  <h2>See it move</h2>
-  <p class="lead">Real gameplay from the current build: stages, villages, a tree house, the mine cart, the deep sea, Shaolin Temple, Monkey Island, the arcades and a boss fight. Plus the latest commercials, the story of how the game was made, and a short animated film.</p>
-  <div class="vids">
-    <div class="vid main">
-      <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Gameplay reel</b> · 67 seconds, with the theme song</p>
-    </div>
-    <div class="vid">
-      <video src="vid/reel_en.mp4" poster="img/reel_en_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Commercial</b> · English</p>
-    </div>
-    <div class="vid">
-      <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Reklam</b> · Türkçe</p>
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"></div>
+    <div>
+      <h2>See it move</h2>
+      <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
+      <p class="lead">Gameplay from the current build, then the commercials and the short films.</p>
     </div>
   </div>
-  <div class="vids film">
-    <div class="vid main">
-      <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>The Two Eyes</b> · animated short, 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
-    </div>
-    <div class="vid">
-      <video src="vid/film_twoeyes_8x7.mp4" poster="img/film_twoeyes_8x7_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>The Two Eyes</b> · game-screen version</p>
-    </div>
-  </div>
-  <div class="vids film">
-    <div class="vid main">
-      <video src="vid/making_of.mp4" poster="img/making_of_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>The making of Let's Go Daruma!</b> · 45 seconds. From one picture in August 2025 and a hero drawn in code, through 1,050 builds, to the game today.</p>
-    </div>
-    <div class="vid">
-      <video src="vid/making_of_square.mp4" poster="img/making_of_square_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>The making of</b> · square version</p>
+  <div class="vgroup">
+    <h3>Gameplay</h3>
+    <div class="vids one">
+      <div class="vid">
+        <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Gameplay</b> &middot; one minute of short bursts: villages, side-scrolling fights, boss battles, the mine cart and the deep sea, Shaolin Temple, Monkey Island, the tree houses, mini games, Dreamland and Zen Fighters.</p>
+      </div>
     </div>
   </div>
-  <div class="vids film">
-    <div class="vid main">
-      <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Every Now and Zen</b> · a soap opera parody, 39 seconds. Love, betrayal and a lot of meditating. It also plays on the tree house TV in the game.</p>
+  <div class="vgroup">
+    <h3>Commercials</h3>
+    <div class="vids ads">
+      <div class="vid">
+        <video src="vid/reel_en.mp4" poster="img/reel_en_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Commercial</b> &middot; English</p>
+      </div>
+      <div class="vid">
+        <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Reklam</b> &middot; T&uuml;rk&ccedil;e</p>
+      </div>
+      <div class="vid wide">
+        <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Hime's Noodle Hut</b> &middot; 10 seconds. Even the animal masters can't resist a bowl.</p>
+      </div>
     </div>
-    <div class="vid">
-      <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Hime's Noodle Hut</b> · commercial, 10 seconds. Even the animal masters can't resist a bowl.</p>
+  </div>
+  <div class="vgroup">
+    <h3>Short films</h3>
+    <div class="vids three">
+      <div class="vid">
+        <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The Two Eyes</b> &middot; 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/making_of.mp4" poster="img/making_of_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The making of Let's Go Daruma!</b> &middot; 45 seconds. From one picture in August 2025 and a hero drawn in code, through 1,050 builds, to the game today.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Every Now and Zen</b> &middot; 39 seconds. A soap opera parody: love, betrayal and a lot of meditating. It also plays on the tree house TV.</p>
+      </div>
     </div>
   </div>
 </div></section>
 
 <section class="band zf" id="zen-fighters"><div class="in">
-  <div class="top">
+  <div class="sh">
+    <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"></div>
     <div>
       <h2>Zen Fighters</h2>
-      <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
+      <p class="say"><b>Monkey King:</b>Beat all seven of them. Then come and find me on Monkey Island.</p>
+    </div>
+  </div>
+  <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
+  <div class="top">
+    <div>
       <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma! It comes with the full game and is open from the moment you unlock it: the whole ladder, the final boss and all, no need to play through the story first.</p>
       <ul class="pts">
         <li><b>7</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, each with a fighting style of their own.</span></li>
@@ -329,11 +364,17 @@ footer img{width:44px;height:44px;border-radius:10px}
 </div></section>
 
 <section class="band" id="heroes"><div class="in">
-  <h2>Three heroes</h2>
-  <p class="lead">Pick a hero, or play two at once in local co-op. Each one also has a Daruma doll form.</p>
+  <div class="sh">
+    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"></div>
+    <div>
+      <h2>Three heroes</h2>
+      <p class="say"><b>Daruma:</b>Pick one of us, or grab a friend and pick two. Each of us turns into a Daruma doll, too.</p>
+      <p class="lead">The Sigma heroes: play as Daruma, Hoji or Hime, alone or two at once in local co-op.</p>
+    </div>
+  </div>
   <div class="heroes">
     <article class="hc" style="--c:#7cc6f7">
-      <div class="pic"><img src="img/hero_daruma.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
+      <div class="pic"><img class="full" src="img/g_daruma_idle.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
       <div class="tx">
         <h3>Daruma</h3>
         <p class="role">Bo staff master</p>
@@ -341,7 +382,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       </div>
     </article>
     <article class="hc" style="--c:#f2b632">
-      <div class="pic"><img src="img/hero_hoji.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
+      <div class="pic"><img class="full" src="img/g_hoji_idle.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
       <div class="tx">
         <h3>Hoji</h3>
         <p class="role">Tea-sipping master · Easy mode</p>
@@ -349,7 +390,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       </div>
     </article>
     <article class="hc" style="--c:#f5a6c8">
-      <div class="pic"><img src="img/hero_hime.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
+      <div class="pic"><img class="full" src="img/g_hime_idle.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
       <div class="tx">
         <h3>Hime</h3>
         <p class="role">Sweet bo master</p>
@@ -359,11 +400,30 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
+
+<section class="band waves" id="masters"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"></div>
+    <div>
+      <h2>The animal masters</h2>
+      <p class="say"><b>Crane Master:</b>Each of us guards a stage. Ask us a question we cannot answer, and we will teach you our style.</p>
+      <p class="lead">Every stage ends with a master. This is how Kung Fu began. Probably.</p>
+    </div>
+  </div>
+  <div class="masters" id="mlist"></div>
+</div></section>
+
 <section class="band frogs" id="frog-cousins"><div class="in">
   <div class="ftop">
     <div>
-      <h2>The Frog Cousins</h2>
-      <p class="lead">Five frogs, five villages, one family business: fish.</p>
+      <div class="sh">
+        <div class="who"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin, holding a goldfish" loading="lazy"></div>
+        <div>
+          <h2>The Frog Cousins</h2>
+          <p class="say"><b>Raja:</b>Fresh fish, top coin! Come and see us at the koi pond in every village.</p>
+          <p class="lead">Five frogs, five villages, one family business: fish.</p>
+        </div>
+      </div>
       <p class="tale">For ninety-nine years, <b>Grandpa Gamaguchi</b> ran the only fish stall in the land. When he finally retired to a quiet lily pad, he couldn't decide which grandchild should take over, so he gave every one of them a pond.</p>
       <p class="tale">Now five cousins run five fish markets, one at the koi pond at the bottom of every village, and each one insists theirs is the best. They pay top coin for anything you catch, tell terrible jokes for free, and send each other letters by carrier koi. Bring them a Golden Koi and watch their eyes bulge. Bring them a Dragon Koi and catch them before they faint.</p>
     </div>
@@ -374,49 +434,61 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
   <div class="fgrid">
     <article class="fc" style="--c:#f2b632">
-      <div class="pic"><img src="img/frog_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
+      <div class="pic"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Raja</h3><p class="role">Kingdom Bazaar · goldfish</p><p>The showman of the family. Wears his jewelled turban to bed, winks at every customer and pays for your fish with a flourish.</p></div>
     </article>
     <article class="fc" style="--c:#7cc472">
-      <div class="pic"><img src="img/frog_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
+      <div class="pic"><img src="img/frogfull_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Moss</h3><p class="role">Vine Hollow · carp</p><p>So relaxed he chews on a leaf all day. He has never once hurried, not even for a Golden Koi. Especially not for a Golden Koi.</p></div>
     </article>
     <article class="fc" style="--c:#e8624a">
-      <div class="pic"><img src="img/frog_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
+      <div class="pic"><img src="img/frogfull_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Hong</h3><p class="role">Three Kingdoms Market · red koi</p><p>The loudest frog in three kingdoms. He shouts every price, every joke and every "ribbit". He means well. Loudly.</p></div>
     </article>
     <article class="fc" style="--c:#a8dcf5">
-      <div class="pic"><img src="img/frog_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
+      <div class="pic"><img src="img/frogfull_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Yuki</h3><p class="role">Himalaya Pass · kohaku koi</p><p>Always a little cold, never without his scarf. Swears the pond is warmer than it looks. Has knitted a scarf for every cousin; nobody wears them.</p></div>
     </article>
     <article class="fc" style="--c:#a98bd6">
-      <div class="pic"><img src="img/frog_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
+      <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
       <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
     </article>
   </div>
 </div></section>
 
-<section class="band waves" id="masters"><div class="in">
-  <h2>The animal masters</h2>
-  <p class="lead">Every stage ends with a master. Beat one with a question it cannot answer and it teaches you its style. This is how Kung Fu began. Probably.</p>
-  <div class="masters" id="mlist"></div>
-</div></section>
-
 <section class="band" id="bestiary"><div class="in">
-  <h2>Bestiary</h2>
-  <p class="lead">Yokai, oni and other troublemakers from the road east. Field notes are not entirely serious.</p>
+  <div class="sh">
+    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"></div>
+    <div>
+      <h2>Bestiary</h2>
+      <p class="say"><b>Snake Master:</b>Sssso many troublemakers on the road east. Here are my notesss. Mossstly accurate.</p>
+      <p class="lead">Yokai, oni and other troublemakers. Field notes are not entirely serious.</p>
+    </div>
+  </div>
   <div class="beasts" id="blist"></div>
 </div></section>
 
 <section class="band waves" id="screens"><div class="in">
-  <h2>Screenshots</h2>
-  <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
+  <div class="sh">
+    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"></div>
+    <div>
+      <h2>Screenshots</h2>
+      <p class="say"><b>Panther Master:</b>Look closely. I see everything, even in the dark.</p>
+      <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
+    </div>
+  </div>
   <div class="carnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
   <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>What's inside</h2>
+<section class="band" id="inside"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_tiger_win.webp" alt="The Tiger Master roaring" loading="lazy"></div>
+    <div>
+      <h2>What's inside</h2>
+      <p class="say"><b>Tiger Master:</b>Six stages, five towns, four kung fu skills. And noodles. So many noodles.</p>
+    </div>
+  </div>
   <div class="feats">
     <div class="ft"><div class="big">6</div><h3>Stages</h3><p>From Crane Meadow and Bamboo After Dark to Hungry Ghost Hollow and the Cave of Nine Years.</p></div>
     <div class="ft"><div class="big">5</div><h3>Towns</h3><p>Kingdom Bazaar, Vine Hollow, Three Kingdoms Market, Himalaya Pass and Song Mountain Gate. Shops, inns and very chatty locals.</p></div>
@@ -429,7 +501,13 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band launch" id="launch"><div class="in">
   <div>
-    <h2>Launch day: 25 December 2026</h2>
+    <div class="sh lsh">
+      <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"></div>
+      <div>
+        <h2>Launch day: 25 December 2026</h2>
+        <p class="say"><b>Hime:</b>See you on Christmas Day! Bring a friend for co-op.</p>
+      </div>
+    </div>
     <p>Let's Go Daruma! arrives on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
     <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
   </div>
@@ -550,5 +628,24 @@ car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDe
 }
 </script>
 
+<script>
+/* the Daruma doll in the header: little hearts float up over its head every few seconds */
+(function () {
+  var sun = document.querySelector('.hero .sun'); if (!sun || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var cols = ['#ff5a8a', '#ff8ab0', '#ffd23a', '#ff6a6a'];
+  function puff() {
+    var n = 1 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < n; i++) (function (i) { setTimeout(function () {
+      var h = document.createElement('span'), r = function (a) { return Math.round((Math.random() - 0.5) * a) + 'px'; };
+      h.className = 'heart'; h.style.setProperty('--dx1', r(10)); h.style.setProperty('--dx2', r(26)); h.style.setProperty('--dx3', r(40));
+      var sc = 0.7 + Math.random() * 0.6; h.style.width = Math.round(14 * sc) + 'px'; h.style.height = Math.round(13 * sc) + 'px';
+      h.innerHTML = '<svg viewBox="0 0 14 13" aria-hidden="true"><path d="M7 12.5C3 9.4 0 7 0 3.9 0 1.7 1.7 0 3.8 0 5.2 0 6.3.8 7 1.9 7.7.8 8.8 0 10.2 0 12.3 0 14 1.7 14 3.9 14 7 11 9.4 7 12.5Z" fill="' + cols[(Math.random() * cols.length) | 0] + '" stroke="#fff" stroke-width="1"/></svg>';
+      sun.appendChild(h); setTimeout(function () { h.remove(); }, 2800);
+    }, i * 380); })(i);
+    setTimeout(puff, 2600 + Math.random() * 2200);
+  }
+  setTimeout(puff, 1200);
+})();
+</script>
 </body>
 </html>
