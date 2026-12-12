@@ -164,6 +164,13 @@ nav li{flex:none}
 @media(max-width:900px){.gt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.gtg{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.sh .who img.px{animation:none}}
+.sh .who img.sig{height:62%;margin-left:-2px;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015,1.03)}}
+.sh .who.ghosts{filter:none}
+.sh .who img.gh{margin-left:-10px;filter:drop-shadow(0 0 10px rgba(140,190,255,.75)) drop-shadow(4px 5px 0 rgba(0,0,0,.3));animation:gfloat 3.2s ease-in-out infinite}
+.sh .who img.gh:first-child{margin-left:0}
+@media(max-width:620px){.sh .who.ghosts{height:128px}}
+@media(prefers-reduced-motion:reduce){.sh .who img.sig,.sh .who img.gh{animation:none}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
@@ -303,7 +310,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band" id="videos"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"></div>
+    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
     <div>
       <h2>See it move</h2>
       <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
@@ -400,7 +407,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band" id="heroes"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"></div>
+    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"><img class="sig" src="img/sig_daruma_med.webp" alt="Daruma meditating, in the Sigma style" loading="lazy"></div>
     <div>
       <h2>Three heroes</h2>
       <p class="say"><b>Daruma:</b>Pick one of us, or grab a friend and pick two. Each of us turns into a Daruma doll, too.</p>
@@ -493,7 +500,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band ghost" id="ghost-town"><div class="in">
   <div class="sh">
-    <div class="who"><img class="px" src="img/g_ghost.webp" alt="A ghost villager floating with both arms stretched out in front of him" loading="lazy"></div>
+    <div class="who ghosts"><img class="gh" src="img/sig_ghost_m.webp" style="height:100%;animation-delay:-0.0s" alt="A ghost man with a topknot and headband" loading="lazy"><img class="gh" src="img/sig_ghost_f.webp" style="height:93%;animation-delay:-0.8s" alt="A ghost woman with long black hair and a red bow" loading="lazy"><img class="gh" src="img/sig_ghost_k.webp" style="height:86%;animation-delay:-1.6s" alt="A ghost kid holding a red lantern" loading="lazy"><img class="gh" src="img/sig_ghost_e.webp" style="height:100%;animation-delay:-2.4s" alt="A old ghost with a long white beard and a blue flame" loading="lazy"></div>
     <div>
       <h2>Ghost Town</h2>
       <p class="say"><b>Ghost:</b>Booo... sorry, force of habit. Welcome to Yurei Village! Population: technically zero.</p>
@@ -519,7 +526,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 
 <section class="band waves" id="souvenirs"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"></div>
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
     <div>
       <h2>Souvenirs</h2>
       <p class="say"><b>Hoji:</b>Thirteen treasures are hidden along the road east. Find them all and... well. You'll see.</p>
@@ -659,7 +666,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 <section class="band launch" id="launch"><div class="in">
   <div>
     <div class="sh lsh">
-      <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"></div>
+      <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
       <div>
         <h2>Launch day: 25 December 2026</h2>
         <p class="say"><b>Hime:</b>See you on Christmas Day! Bring a friend for co-op.</p>
