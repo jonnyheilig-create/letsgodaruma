@@ -310,6 +310,40 @@ footer img{width:44px;height:44px;border-radius:10px}
 .zf .how{margin:18px 0 0;font-size:15px;color:var(--soft)}
 @media(max-width:900px){.zf .top{grid-template-columns:minmax(0,1fr);gap:28px}.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+/* b1242 site: leaner pages */
+.vid.dj{border-color:#5ae8ff;box-shadow:0 0 0 3px #2a1248,0 0 28px rgba(90,232,255,.25)}
+.vids.lead2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media(max-width:860px){.vids.lead2{grid-template-columns:minmax(0,1fr)}}
+.djplay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-size:22px;background:#0b0718;border:3px solid #5ae8ff;border-radius:10px;padding:26px 16px;text-align:center}
+.djplay span{width:64px;height:64px;border-radius:50%;background:#ff5ae8;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 0 0 4px #0b0718,0 0 0 7px #5ae8ff}
+.djplay small{font:700 14px "M PLUS Rounded 1c",sans-serif;color:var(--soft)}
+.djplay:hover span{background:#5ae8ff}
+.clip:not(.open)>.bc:nth-child(n+10),.clip:not(.open)>.sv:nth-of-type(n+7){display:none}
+.more{display:block;margin:22px auto 0;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 0 #a8770f}
+.more:hover{background:#ffd062}
+/* Noodles n' Chill */
+.chill{background:linear-gradient(180deg,#1b1030 0%,#2a1630 100%)}
+.nc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}}
+.tv{background:#3a2418;border-radius:22px;padding:18px 18px 46px;box-shadow:inset 0 0 0 4px #5a3a24,0 18px 40px rgba(0,0,0,.45);position:relative}
+.tv::after{content:"";position:absolute;right:26px;bottom:14px;width:18px;height:18px;border-radius:50%;background:#1a0e08;box-shadow:-30px 0 0 #1a0e08,-60px 2px 0 -5px #e8321f}
+.scr{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;cursor:pointer}
+.scr img{position:absolute;left:0;top:0;width:118%;height:118%;max-width:none;object-fit:cover;opacity:0;transition:opacity 2.5s ease;will-change:transform,opacity}
+.scr img.on{opacity:1}
+.scr .ttl{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:clamp(20px,3.4vw,40px);color:#fff5e0;text-shadow:3px 3px 0 #b81f12,0 0 18px rgba(0,0,0,.6);transition:opacity 1.5s;pointer-events:none}
+.scr .ttl small{display:block;font:700 clamp(12px,1.5vw,16px) "M PLUS Rounded 1c",sans-serif;text-shadow:0 1px 4px #000;letter-spacing:.08em;margin-top:6px}
+.scr .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(232,50,31,.92);color:#fff;border:0;font-size:32px;padding-left:6px;cursor:pointer;box-shadow:0 0 0 5px rgba(255,255,255,.85)}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45));pointer-events:none}
+.ncb{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--soft);font-size:15px}
+.ncb button{font:800 15px "M PLUS Rounded 1c",sans-serif;background:var(--gold);color:var(--bg);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-width:92px}
+.ncb .bar{flex:1;height:6px;background:#140d24;border-radius:3px;overflow:hidden}
+.ncb .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.trk{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.trk li{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.trk li b{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold)}
+.trk li span{flex:1}
+.trk li em{font-style:normal;color:var(--soft);font-size:14px}
+.trk li.now{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
 </style>
 
@@ -318,15 +352,10 @@ footer img{width:44px;height:44px;border-radius:10px}
   <ul>
     <li><a href="#videos">Videos</a></li>
     <li><a href="#zen-fighters">Zen Fighters</a></li>
-    <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
-    <li><a href="#masters">Masters</a></li>
-    <li><a href="#village-life">Village life</a></li>
-    <li><a href="#frog-cousins">Frogs</a></li>
-    <li><a href="#ghost-town">Ghost Town</a></li>
-    <li><a href="#souvenirs">Souvenirs</a></li>
+    <li><a href="#village-life">Villages</a></li>
+    <li><a href="#noodles">Noodles n' Chill</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
-    <li><a href="#screens">Screens</a></li>
     <li><a href="#manual">Manual</a></li>
     <li><a href="#launch">Launch</a></li>
   </ul>
@@ -365,12 +394,15 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <h2>See it move</h2>
       <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
-      <p class="lead">Gameplay from the current build, then the commercials and the short films.</p>
+      <p class="lead">The new challenger, real gameplay, then the commercials and the short films.</p>
     </div>
   </div>
-  <div class="vgroup">
-    <h3>Gameplay</h3>
-    <div class="vids one">
+  <div class="vgroup" id="new-challenger">
+    <div class="vids lead2">
+      <div class="vid dj">
+        <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>Here comes a new challenger</b> &middot; 80 seconds. DJ Grandpa joins Zen Fighters: drum arrows, parries, the Bass Drop and a super that rains arrows.</p>
+      </div>
       <div class="vid">
         <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
         <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
@@ -424,16 +456,14 @@ footer img{width:44px;height:44px;border-radius:10px}
   <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
   <div class="top">
     <div>
-      <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma! It comes with the full game and is open from the moment you unlock it: the whole ladder, the final boss and all, no need to play through the story first.</p>
+      <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma!</p>
       <ul class="pts">
         <li><b>9</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him) and the new challenger, <span style="color:#5ae8ff;font-weight:800">DJ Grandpa</span>, playable from the start.</span></li>
         <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach. Fight by day, at golden hour or under the moon, with real-time light on every fighter and lanterns you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
         <li><b>&#9775;</b><span><i>Real moves.</i> Chain punches and kicks into combos and cancel them into specials. Throw the Zen Wave, pull your opponent into HUNDRED FISTS and HUNDRED KICKS, double jump, air stomp and THROW.</span></li>
-        <li><b>&#10037;</b><span><i>A special for everyone.</i> Ice Ball, Rainbow Blast, Tea Tsunami, Crane Kick, Venom Spit, Triple Shadow Charge, the Turbo Tiger Butt Stomp, Banana Tsunami and the Bass Drop.</span></li>
-        <li><b>&#38899;</b><span><i>Supers.</i> Fill the gauge: the five animals blaze over 少林功夫, then each fighter's own emblem and kanji slam in for a signature finish.</span></li>
-        <li><b>&#10022;</b><span><i>Smooth and polished.</i> Full walk animation for every fighter, a combo counter and announcer, and game options for difficulty, time, speed and time of day, plus a training mode.</span></li>
-      </ul>
+                <li><b>&#38899;</b><span><i>Supers.</i> Fill the gauge: the five animals blaze over 少林功夫, then each fighter's own emblem and kanji slam in for a signature finish.</span></li>
+              </ul>
     </div>
     <div class="film">
       <video src="vid/zf_intro.mp4" poster="img/zf_intro_poster.jpg" controls playsinline preload="metadata"></video>
@@ -455,10 +485,8 @@ footer img{width:44px;height:44px;border-radius:10px}
         <li><b>すごいな!</b> "Sugoi na!" in rainbow neon when he wins. Then he laughs. Then he dances. Or naps.</li>
       </ul>
     </div>
-    <div class="film">
-      <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
-      <p><b>Here comes a new challenger</b> &middot; DJ Grandpa trailer, 80 seconds</p>
-    </div>
+    <a class="djplay" href="#new-challenger"><span>&#9654;</span>Watch the trailer<small>80 seconds</small></a>
+  </div>
   </div>
   <div class="zgrid" id="zlist"></div>
 </div></section>
@@ -568,6 +596,33 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
+<section class="band chill" id="noodles"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating" loading="lazy"></div>
+    <div>
+      <h2>Noodles n' Chill</h2>
+      <p class="say"><b>Hime:</b>Rain on the window, a bowl of ramen, nowhere to be. Best channel on the tree house TV. I may be biased.</p>
+      <p class="lead">A lo-fi channel on the tree house TV. Slow pans over steaming bowls, soft cross-fades and two rainy-day study songs. Press play and take a break.</p>
+    </div>
+  </div>
+  <div class="nc">
+    <div>
+      <div class="tv"><div class="scr" id="ncS" role="button" tabindex="0" aria-label="Play Noodles n' Chill">
+        <div class="ttl" id="ncT">NOODLES N' CHILL<small>lo-fi beats to slurp to</small></div>
+        <button class="big" id="ncBig" type="button" aria-label="Play">&#9654;</button>
+      </div></div>
+      <div class="ncb"><button type="button" id="ncP">&#9654; Play</button><div class="bar"><i id="ncBar"></i></div><span id="ncTm">0:00 / 3:54</span></div>
+    </div>
+    <div>
+      <ol class="trk" id="ncL">
+        <li data-i="0"><b>01</b><span>Rainy Day Study</span><em>1:53</em></li>
+        <li data-i="1"><b>02</b><span>Rainy Day Study II</span><em>2:01</em></li>
+      </ol>
+      <p style="color:var(--soft);font-size:15px;margin:14px 2px 0">Both songs play once, one after the other. In the game the channel keeps going for as long as you leave the TV on.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band frogs" id="frog-cousins"><div class="in">
   <div class="ftop">
     <div>
@@ -630,8 +685,6 @@ footer img{width:44px;height:44px;border-radius:10px}
     </ul>
     <div class="gtg">
       <figure><img src="img/yurei_street.webp" alt="The hero among glowing ghost villagers in Yurei Village" loading="lazy"><figcaption>Do not mind the glowing. We are all very well lit.</figcaption></figure>
-      <figure><img src="img/yurei_arcade.webp" alt="The Lucky Ghost Arcade with its neon sign" loading="lazy"><figcaption>The Lucky Ghost Arcade</figcaption></figure>
-      <figure><img src="img/yurei_games.webp" alt="Ghosts drifting past the games house and the koi pond" loading="lazy"><figcaption>It is always midnight here. It saves on clocks.</figcaption></figure>
       <figure><img src="img/yurei_grave.webp" alt="Grave Whack: a hammer over rows of graves as ghosts pop up" loading="lazy"><figcaption>Grave Whack: spare the orange ones!</figcaption></figure>
     </div>
   </div>
@@ -646,7 +699,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p class="lead">Each one waits in a stage: up a tall tree, behind a cracked cave wall or on a high ledge. Bring them home to the Souvenir Lodge and they sit on your shelves.</p>
     </div>
   </div>
-  <div class="souvs">
+  <div class="souvs clip" id="slist">
     <article class="sv">
       <div class="art"><span class="no">1</span><img src="img/souv_daruma.webp" width="110" height="110" alt="White Daruma Doll" loading="lazy"></div>
       <h3>White Daruma Doll</h3>
@@ -731,6 +784,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="tally" aria-hidden="true"><span>13</span>souvenirs</div>
   </div>
   </div>
+  <button class="more" type="button" data-for="slist">Show all 13</button>
 </div></section>
 
 <section class="band" id="bestiary"><div class="in">
@@ -742,7 +796,8 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p class="lead">Yokai, oni and other troublemakers. Field notes are not entirely serious.</p>
     </div>
   </div>
-  <div class="beasts" id="blist"></div>
+  <div class="beasts clip" id="blist"></div>
+  <button class="more" type="button" data-for="blist">Show all 31</button>
 </div></section>
 
 <section class="band waves" id="screens"><div class="in">
@@ -883,66 +938,23 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
 const ZS = [
   ['zf2_select', 'Nine fighters: DJ Grandpa joins the roster'],
   ['zf2_dj_parry', 'A drum arrow, parried: rainbow PARRY! and a block'],
-  ['zf2_dj_13hits', 'A 13-hit combo cancelled into the Bass Drop'],
-  ['zf2_dj_bass', 'WUB WUB: the Bass Drop lands'],
-  ['zf2_dj_super', 'DJ Grandpa\'s super: the record and the kanji 音'],
-  ['zf2_dj_rain', 'Four seconds of raining arrows, every one parryable'],
-  ['zf2_dj_fly', 'He can fly. Landing not included'],
-  ['zf2_dj_result', 'すごいな! on the winner\'s card'],
-  ['zf2_su_daruma', 'Daruma\'s super: 不屈, unbreakable'],
   ['zf2_su_hime', 'Hime\'s super: 虹, rainbow'],
-  ['zf2_su_tiger', 'The Tiger\'s super: 虎'],
-  ['zf2_sp_daruma', 'Daruma\'s Ice Ball: FROZEN!'],
   ['zf2_sp_hoji', 'Hoji\'s Tea Tsunami: SOAKED! SPLAT!'],
-  ['zf2_sp_monkey', 'The Monkey King\'s Banana Tsunami: BANANA-RAMA!'],
-  ['zf2_sp_crane', 'The Crane Kick, three hops high'],
-  ['zf_vs', 'The VS screen: portraits slam together in a burst of light'],
-  ['zf_beach', 'Sunset Beach: palms and beach grass blowing in the sea breeze'],
   ['zf_daynight', 'Day turns to night as the fight goes on'],
-  ['zf_tiger', 'Prayer flags and snowy pines at the Tiger Temple'],
-  ['zf_bonus', 'Bonus stage: 20 seconds to smash five stone Daruma statues'],
-  ['zf_sunset', 'Golden hour in the meadow: the sun sinks as the round goes on'],
-  ['zf_night', 'Night in the forest, lit by moonlight and lanterns'],
-  ['zf_rain', 'Rain in the ghost hollow, with puddles that mirror the fight'],
-  ['zf_temple', 'Moonbeams through the Shaolin Temple windows'],
-  ['zf_throw', 'The THROW: across the screen on a rush of wind'],
-  ['zf_stomp', 'The air stomp shakes the Shaolin Temple floor'],
-  ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter'],
-  ['zf_rank', 'Top-30 arcade ranking: put your initials on the board']
+  ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter']
 ];
 document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
 const SH = [
   ['g3_v0', 'Kingdom Bazaar'],
-  ['g3_v1', 'Vine Hollow'],
-  ['g3_v2', 'Three Kingdoms Market at night'],
-  ['g3_v3', 'Himalaya Pass'],
-  ['g3_v4', 'Song Mountain Gate'],
   ['g3_v5', 'Yurei Village: always midnight'],
   ['g3_in_0_0', 'A village home: noodles, a clock and a napping cat'],
-  ['g3_in_0_1', 'The village shop'],
-  ['g3_in_0_2', 'The tea house'],
-  ['g3_in_0_4', 'The games hall'],
-  ['g3_in_0_5', 'The dojo'],
-  ['g3_in_5_0', 'A Yurei home. The family is a little see-through'],
   ['g3_arc_duck', 'The Lucky Duck Arcade, with its own Zen Fighters cabinet'],
-  ['g3_arc_ghost', 'The Lucky Ghost Arcade'],
-  ['g2_stomp', 'The butt stomp smashes bricks in one hit'],
-  ['g2_tree_blossom', 'A tree house in the blossom village'],
   ['g2_tree_snow', 'A snowy tree house in the mountains'],
-  ['g2_tree_inside', 'Inside a tree house'],
-  ['g2_palace_garden', 'The palace garden'],
-  ['g2_fridge', 'Fridge snack time'],
-  ['g2_lodge_dance', 'Dancing in the Souvenir Lodge'],
   ['g2_beach', 'The beach dance party'],
-  ['g2_crane_bell', 'Crane Meadow: oni crowd the stage bell'],
-  ['g2_lookout', 'Meditating at the lookout'],
-  ['g3_sauna_d0', 'The sauna, with the regulars'],
   ['g3_sauna_y5', 'The Yurei Village sauna: the regulars are ghosts'],
-  ['g3_onsen_0', 'The hot springs, far left of every village'],
   ['g2_cart', 'Mine Cart Run'],
   ['g2_sea_hero', 'Deep Sea Dive'],
-  ['g2_temple', 'Entering the Shaolin Temple'],
   ['g2_giant', 'The dragon meets the Giant Daruma']
 ];
 const car = document.getElementById('car');
@@ -1011,6 +1023,56 @@ fb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.cha
 addEventListener('resize', show);
 const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { show(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(fb);
 }
+</script>
+<script>
+/* Noodles n' Chill: ten pictures pan slowly and cross-fade while the two songs play once, back to back */
+(function () {
+  var scr = document.getElementById('ncS'); if (!scr) return;
+  var N = 10, ims = [], i, songs = ['aud/rainy_day_study_1.mp3', 'aud/rainy_day_study_2.mp3'], au = new Audio(), cur = -1, on = false, pic = 0, picT = 0, last = 0, raf = 0;
+  var LEN = [113.1, 121.4], TOT = LEN[0] + LEN[1], PIC = 11;
+  for (i = 0; i < N; i++) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = 'img/chill/c' + i + '.jpg'; scr.insertBefore(im, scr.firstChild); ims.push(im); }
+  ims[0].classList.add('on');
+  var pb = document.getElementById('ncP'), big = document.getElementById('ncBig'), bar = document.getElementById('ncBar'), tm = document.getElementById('ncTm'), ttl = document.getElementById('ncT'), li = document.querySelectorAll('#ncL li');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function pan(k, u) {      // each picture drifts one way: left-right, up, down, in turns
+    var d = k % 4, x = 0, y = 0, sc = 1;
+    if (d === 0) x = -15 * u; else if (d === 1) { x = -15 + 15 * u; y = -8; } else if (d === 2) { x = -8; y = -15 * u; } else { x = -7; y = -7; sc = 1 + 0.06 * u; }
+    ims[k].style.transform = reduce ? 'translate(-7%,-7%)' : 'translate(' + x + '%,' + y + '%) scale(' + sc + ')';
+  }
+  function show(k) { ims.forEach(function (m, j) { m.classList.toggle('on', j === k); }); }
+  function tick(now) {
+    var dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+    picT += dt;
+    if (picT >= PIC) { picT = 0; var nx = (pic + 1) % N; pan(nx, 0); pic = nx; show(pic); }
+    pan(pic, Math.min(1, picT / (PIC + 2.5)));
+    var prev = (pic + N - 1) % N; if (picT < 2.5) pan(prev, Math.min(1, (PIC + picT) / (PIC + 2.5)));
+    var t = (cur > 0 ? LEN[0] : 0) + (au.currentTime || 0);
+    bar.style.width = (100 * t / TOT).toFixed(2) + '%'; tm.textContent = fmt(t) + ' / ' + fmt(TOT);
+    if (on) raf = requestAnimationFrame(tick);
+  }
+  function mark() { li.forEach(function (l, j) { l.classList.toggle('now', j === cur); }); }
+  function play(k) {
+    if (k !== undefined && k !== cur) { cur = k; au.src = songs[k]; mark(); }
+    if (cur < 0) { cur = 0; au.src = songs[0]; mark(); }
+    au.play().then(function () { on = true; last = 0; big.hidden = true; pb.innerHTML = '&#10074;&#10074; Pause'; ttl.style.opacity = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }).catch(function () { });
+  }
+  function pause() { au.pause(); on = false; pb.innerHTML = '&#9654; Play'; big.hidden = false; cancelAnimationFrame(raf); }
+  au.addEventListener('ended', function () {
+    if (cur === 0) { play(1); return; }
+    pause(); cur = -1; mark(); ttl.style.opacity = 1; ttl.innerHTML = 'THANKS FOR CHILLING<small>press play to listen again</small>'; bar.style.width = '100%';
+  });
+  function toggle() { if (on) pause(); else play(); }
+  pb.onclick = toggle; big.onclick = function (e) { e.stopPropagation(); play(); };
+  scr.onclick = toggle; scr.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  li.forEach(function (l) { l.onclick = function () { play(+l.dataset.i); }; });
+  pan(0, 0);
+})();
+/* show-all buttons for the bestiary and the souvenirs */
+document.querySelectorAll('button.more').forEach(function (b) {
+  b.onclick = function () { var g = document.getElementById(b.dataset.for); var o = g.classList.toggle('open'); b.textContent = o ? 'Show fewer' : b.dataset.t; if (!o) g.scrollIntoView({ block: 'start' }); };
+  b.dataset.t = b.textContent;
+});
 </script>
 </body>
 </html>
