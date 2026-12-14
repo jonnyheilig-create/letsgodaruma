@@ -272,6 +272,33 @@ footer img{width:44px;height:44px;border-radius:10px}
 .zf ul.pts li i{font-style:normal;color:var(--ink);font-weight:800}
 .zf .film{background:var(--card);border:3px solid var(--gold);border-radius:6px;padding:10px}
 .zf .film video{width:100%;display:block;background:#000;border-radius:3px;aspect-ratio:16/9}
+.djc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:40px 0 8px;background:linear-gradient(135deg,#2a1248,#14233e);border:3px solid #5ae8ff;border-radius:10px;padding:22px;box-shadow:0 0 0 4px #0b0718,0 0 34px rgba(90,232,255,.25)}
+.djc .art img{width:100%;height:auto;border-radius:8px;border:3px solid #0b0718;box-shadow:0 0 0 3px #ff5ae8}
+.djc .tag{font-family:"Press Start 2P",monospace;font-size:11px;color:#5ae8ff;letter-spacing:.06em;margin:0 0 10px}
+.djc h3{font-size:clamp(30px,3.4vw,44px);text-shadow:3px 3px 0 #a01a8a,6px 6px 0 #0b0718}
+.djc .role{color:var(--gold);font-weight:800;margin:8px 0 10px}
+.djc p{color:var(--soft);margin:0 0 10px}
+.djc ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px;display:grid;gap:6px}
+.djc ul b{color:var(--ink)}
+.djc .film{margin:0}
+.vlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vc{background:var(--card);border:3px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:16px 18px 18px}
+.vc .pic{height:200px;display:flex;align-items:flex-end;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 30%,#1b1230) 0%,#1b1230 70%);border-radius:8px;margin-bottom:14px;padding:10px}
+.vc .pic img{max-height:100%;width:auto;max-width:100%;filter:drop-shadow(3px 5px 0 rgba(0,0,0,.35))}
+.vc .pic img.px{image-rendering:pixelated;height:150px}
+.vc .pic.duo img{max-height:90%}
+.vc h3{font-size:22px}
+.vc .role{color:var(--gold);font-weight:800;font-size:14px;margin:6px 0 8px}
+.vc p{color:var(--soft);font-size:15.5px;margin:0}
+.vl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.vbox{background:#0b0718;border:2px dashed var(--gold);border-radius:10px;padding:16px 18px}
+.vbox p{color:var(--soft);font-size:15.5px;margin:6px 0 12px}
+.vbox .bath,.vbox .ani{display:flex;align-items:flex-end;justify-content:space-between;gap:4px}
+.vbox .bath img,.vbox .ani img{flex:0 1 auto;min-width:0;max-width:13%;object-fit:contain}
+.vbox .bath img{height:96px;width:auto}
+.vbox .ani img{width:auto;height:auto!important;max-height:84px}
+@media(max-width:900px){.vlg,.vl2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.djc{grid-template-columns:minmax(0,1fr)}.djc .art{max-width:300px}}
 .zf .film p{margin:10px 4px 2px;font-size:15px;color:var(--soft)}
 .zf .film p b{color:var(--ink)}
 .zgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 0;padding:0}
@@ -294,6 +321,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
     <li><a href="#masters">Masters</a></li>
+    <li><a href="#village-life">Village life</a></li>
     <li><a href="#frog-cousins">Frogs</a></li>
     <li><a href="#ghost-town">Ghost Town</a></li>
     <li><a href="#souvenirs">Souvenirs</a></li>
@@ -390,7 +418,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"><img class="sig doll" src="img/sig_doll_monkey.webp" alt="The Monkey King's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>Zen Fighters</h2>
-      <p class="say"><b>Monkey King:</b>Beat all seven of them. Then come and find me on Monkey Island.</p>
+      <p class="say"><b>Monkey King:</b>Beat all eight of them. Then come and find me on Monkey Island.</p>
     </div>
   </div>
   <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
@@ -398,16 +426,38 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma! It comes with the full game and is open from the moment you unlock it: the whole ladder, the final boss and all, no need to play through the story first.</p>
       <ul class="pts">
-        <li><b>7</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, each with a fighting style of their own.</span></li>
+        <li><b>9</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him) and the new challenger, <span style="color:#5ae8ff;font-weight:800">DJ Grandpa</span>, playable from the start.</span></li>
         <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach. Fight by day, at golden hour or under the moon, with real-time light on every fighter and lanterns you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
-        <li><b>&#9775;</b><span><i>Real moves.</i> Mix punches and kicks into combos, throw a fireball, unleash HUNDRED FISTS and HUNDRED KICKS, double jump, slam down with an air stomp, and fling your opponent across the screen with the THROW button. Fill the gauge for the Aura Blast, which launches your opponent sky-high in blue flame.</span></li>
+        <li><b>&#9775;</b><span><i>Real moves.</i> Chain punches and kicks into combos and cancel them into specials. Throw the Zen Wave, pull your opponent into HUNDRED FISTS and HUNDRED KICKS, double jump, air stomp and THROW.</span></li>
+        <li><b>&#10037;</b><span><i>A special for everyone.</i> Ice Ball, Rainbow Blast, Tea Tsunami, Crane Kick, Venom Spit, Triple Shadow Charge, the Turbo Tiger Butt Stomp, Banana Tsunami and the Bass Drop.</span></li>
+        <li><b>&#38899;</b><span><i>Supers.</i> Fill the gauge: the five animals blaze over 少林功夫, then each fighter's own emblem and kanji slam in for a signature finish.</span></li>
         <li><b>&#10022;</b><span><i>Smooth and polished.</i> Full walk animation for every fighter, a combo counter and announcer, and game options for difficulty, time, speed and time of day, plus a training mode.</span></li>
       </ul>
     </div>
     <div class="film">
       <video src="vid/zf_intro.mp4" poster="img/zf_intro_poster.jpg" controls playsinline preload="metadata"></video>
       <p><b>Zen Fighters</b> &middot; intro film, 10 seconds</p>
+    </div>
+  </div>
+  <div class="djc">
+    <div class="art"><img src="img/vl_dj_close.webp" alt="DJ Grandpa in headphones and glowing shades" loading="lazy"></div>
+    <div class="tx">
+      <p class="tag">HERE COMES A NEW CHALLENGER</p>
+      <h3>DJ Grandpa</h3>
+      <p class="role">Turntable Tai Chi · playable from the start</p>
+      <p>Seventy years of kung fu, seven of DJing. He points at you, says something wise in Japanese, and then the beat drops. So do you.</p>
+      <ul>
+        <li><b>Drum arrows:</b> his Zen Wave is an arrow off the Lion Drum. Press its direction just as it lands to <b>PARRY</b>: a drum thump, a block, and the arrow bursts into light.</li>
+        <li><b>Bass Drop:</b> WUB WUB. The perfect end to a 13-hit combo.</li>
+        <li><b>He can fly:</b> jump, up, up. Attack in the air and he falls out of the sky. OOF.</li>
+        <li><b>Super:</b> a spinning record and the kanji 音, then arrows rain down for four seconds. Parry every one, if you can.</li>
+        <li><b>すごいな!</b> "Sugoi na!" in rainbow neon when he wins. Then he laughs. Then he dances. Or naps.</li>
+      </ul>
+    </div>
+    <div class="film">
+      <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+      <p><b>Here comes a new challenger</b> &middot; DJ Grandpa trailer, 80 seconds</p>
     </div>
   </div>
   <div class="zgrid" id="zlist"></div>
@@ -476,6 +526,46 @@ footer img{width:44px;height:44px;border-radius:10px}
     </div>
   </div>
   <div class="masters" id="mlist"></div>
+</div></section>
+
+<section class="band waves" id="village-life"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji" loading="lazy"><img class="sig doll" src="img/sig_hoji_med.webp" alt="Hoji meditating" loading="lazy"></div>
+    <div>
+      <h2>Village life</h2>
+      <p class="say"><b>Hoji:</b>Every village has a tea house, a hot spring and a cat on a cushion. I checked. Twice.</p>
+      <p class="lead">Between the stages, six villages to wander: every door opens, every cat can be petted, and the locals have opinions.</p>
+    </div>
+  </div>
+  <div class="vlg">
+    <article class="vc" style="--c:#c88aff">
+      <div class="pic"><img src="img/vl_madame.webp" alt="Madame Daikon at her table with her crystal ball" loading="lazy"></div>
+      <h3>Madame Daikon</h3><p class="role">Seer of all seven villages (there are six)</p>
+      <p>Her ball came from a market stall and her spirit guide is a radish. She is a complete phony, until the real spirits cut in mid-reading with true advice for exactly where you are in your journey. Then she spooks herself silly. Find her FORTUNES shop in every village.</p>
+    </article>
+    <article class="vc" style="--c:#ff5ae8">
+      <div class="pic duo"><img src="img/vl_dj_happy.webp" alt="DJ Grandpa dancing" loading="lazy"><img src="img/vl_drum.webp" alt="The lion dance drum" loading="lazy"></div>
+      <h3>DJ Grandpa and the Lion Drum</h3><p class="role">Dojo master · Lion Drum champion</p>
+      <p>Sixty years the strictest master in the land, until he found a pair of headphones. Now he teaches kung fu on a lion dance drum under a disco ball. Hit the arrows on the beat, mash the gold bars, hold the pink ones. Now he is a Zen Fighter too.</p>
+    </article>
+    <article class="vc" style="--c:#f2b632">
+      <div class="pic"><img class="px" src="img/vl_sage.webp" alt="The Monkey Sage meditating on his rock" loading="lazy"></div>
+      <h3>The Monkey Sage</h3><p class="role">Grand Sage of Monkey Island (not the Monkey King)</p>
+      <p>Three hundred years on the same rock, he says. The rock says forty. His wisdom can only be knocked loose: bop him on the head for another lesson, mostly about bananas. Ten little coins hang over his head. Rumour says there is something golden.</p>
+    </article>
+  </div>
+  <div class="vl2">
+    <div class="vbox">
+      <h3>The sauna regulars</h3>
+      <p>Far left of every village: hot pools, a shower hut and a sauna where eight locals never leave the benches. Keep the heat in the green and they look comfy. Too hot and they puff and turn red. Too cold and they shiver. In Yurei Village the regulars are ghosts.</p>
+      <div class="bath"><img src="img/vl_bath_m0.webp" alt="" loading="lazy"><img src="img/vl_bath_f0.webp" alt="" loading="lazy"><img src="img/vl_bath_m1.webp" alt="" loading="lazy"><img src="img/vl_bath_f1.webp" alt="" loading="lazy"><img src="img/vl_bath_m2.webp" alt="" loading="lazy"><img src="img/vl_bath_f2.webp" alt="" loading="lazy"><img src="img/vl_bath_m3.webp" alt="" loading="lazy"><img src="img/vl_bath_f3.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="vbox">
+      <h3>Village animals</h3>
+      <p>Cats nap on cushions, shibas and huskies follow you around, hens peck, the rooster struts, monkeys hop through Vine Hollow and a yak stands in the snow at Himalaya Pass looking unimpressed. Pet them. They like it. Mostly.</p>
+      <div class="ani"><img src="img/vl_a_dog0_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_cat0_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_hen1_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_chick_walk.webp" alt="" loading="lazy" style="height:30px"><img src="img/vl_a_rooster_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_monkey_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_dog3_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_yak.webp" alt="" loading="lazy" style="height:84px"></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band frogs" id="frog-cousins"><div class="in">
@@ -692,7 +782,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <h2>The game manual</h2>
       <p class="say"><b>Hime:</b>Every hero should read the manual. I read it twice. Then I hit things with my staff.</p>
-      <p class="lead">Forty-two pages, straight from the bookshelf in the Souvenir Lodge: the story, every control, the heroes, bosses, villages, mini games, frogs, souvenirs, the bestiary and Zen Fighters. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
+      <p class="lead">Forty-six pages, straight from the bookshelf in the Souvenir Lodge: the story, every control, the heroes, bosses, villages inside and out, the sauna regulars, mini games, frogs, souvenirs, the bestiary, Zen Fighters with every special and super, and the new challenger, DJ Grandpa. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
     </div>
   </div>
   <div class="fbwrap">
@@ -791,6 +881,21 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
 
 const ZS = [
+  ['zf2_select', 'Nine fighters: DJ Grandpa joins the roster'],
+  ['zf2_dj_parry', 'A drum arrow, parried: rainbow PARRY! and a block'],
+  ['zf2_dj_13hits', 'A 13-hit combo cancelled into the Bass Drop'],
+  ['zf2_dj_bass', 'WUB WUB: the Bass Drop lands'],
+  ['zf2_dj_super', 'DJ Grandpa\'s super: the record and the kanji 音'],
+  ['zf2_dj_rain', 'Four seconds of raining arrows, every one parryable'],
+  ['zf2_dj_fly', 'He can fly. Landing not included'],
+  ['zf2_dj_result', 'すごいな! on the winner\'s card'],
+  ['zf2_su_daruma', 'Daruma\'s super: 不屈, unbreakable'],
+  ['zf2_su_hime', 'Hime\'s super: 虹, rainbow'],
+  ['zf2_su_tiger', 'The Tiger\'s super: 虎'],
+  ['zf2_sp_daruma', 'Daruma\'s Ice Ball: FROZEN!'],
+  ['zf2_sp_hoji', 'Hoji\'s Tea Tsunami: SOAKED! SPLAT!'],
+  ['zf2_sp_monkey', 'The Monkey King\'s Banana Tsunami: BANANA-RAMA!'],
+  ['zf2_sp_crane', 'The Crane Kick, three hops high'],
   ['zf_vs', 'The VS screen: portraits slam together in a burst of light'],
   ['zf_beach', 'Sunset Beach: palms and beach grass blowing in the sea breeze'],
   ['zf_daynight', 'Day turns to night as the fight goes on'],
@@ -800,8 +905,6 @@ const ZS = [
   ['zf_night', 'Night in the forest, lit by moonlight and lanterns'],
   ['zf_rain', 'Rain in the ghost hollow, with puddles that mirror the fight'],
   ['zf_temple', 'Moonbeams through the Shaolin Temple windows'],
-  ['zf_combo', 'A 6-hit combo on Sunset Beach'],
-  ['zf_aura', 'Launched by the Aura Blast, falling in blue flame'],
   ['zf_throw', 'The THROW: across the screen on a rush of wind'],
   ['zf_stomp', 'The air stomp shakes the Shaolin Temple floor'],
   ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter'],
@@ -810,7 +913,21 @@ const ZS = [
 document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
 
 const SH = [
-  ['g2_stomp', 'New: the butt stomp smashes bricks in one hit'],
+  ['g3_v0', 'Kingdom Bazaar'],
+  ['g3_v1', 'Vine Hollow'],
+  ['g3_v2', 'Three Kingdoms Market at night'],
+  ['g3_v3', 'Himalaya Pass'],
+  ['g3_v4', 'Song Mountain Gate'],
+  ['g3_v5', 'Yurei Village: always midnight'],
+  ['g3_in_0_0', 'A village home: noodles, a clock and a napping cat'],
+  ['g3_in_0_1', 'The village shop'],
+  ['g3_in_0_2', 'The tea house'],
+  ['g3_in_0_4', 'The games hall'],
+  ['g3_in_0_5', 'The dojo'],
+  ['g3_in_5_0', 'A Yurei home. The family is a little see-through'],
+  ['g3_arc_duck', 'The Lucky Duck Arcade, with its own Zen Fighters cabinet'],
+  ['g3_arc_ghost', 'The Lucky Ghost Arcade'],
+  ['g2_stomp', 'The butt stomp smashes bricks in one hit'],
   ['g2_tree_blossom', 'A tree house in the blossom village'],
   ['g2_tree_snow', 'A snowy tree house in the mountains'],
   ['g2_tree_inside', 'Inside a tree house'],
@@ -820,7 +937,9 @@ const SH = [
   ['g2_beach', 'The beach dance party'],
   ['g2_crane_bell', 'Crane Meadow: oni crowd the stage bell'],
   ['g2_lookout', 'Meditating at the lookout'],
-  ['g2_sauna', 'The sauna mini game'],
+  ['g3_sauna_d0', 'The sauna, with the regulars'],
+  ['g3_sauna_y5', 'The Yurei Village sauna: the regulars are ghosts'],
+  ['g3_onsen_0', 'The hot springs, far left of every village'],
   ['g2_cart', 'Mine Cart Run'],
   ['g2_sea_hero', 'Deep Sea Dive'],
   ['g2_temple', 'Entering the Shaolin Temple'],
@@ -856,7 +975,7 @@ car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDe
 </script>
 <script>
 {
-const N = 42, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
+const N = 46, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
 const fb = document.getElementById('fb'), L = document.getElementById('fbL'), R = document.getElementById('fbR'), leaf = document.getElementById('leaf'), LF = document.getElementById('leafF'), LB = document.getElementById('leafB');
 const prev = document.getElementById('fbP'), next = document.getElementById('fbX'), lab = document.getElementById('fbN');
 const one = () => matchMedia('(max-width:700px)').matches;
