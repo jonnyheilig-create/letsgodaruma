@@ -345,11 +345,25 @@ footer img{width:44px;height:44px;border-radius:10px}
 .trk li em{font-style:normal;color:var(--soft);font-size:14px}
 .trk li.now{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
+.studio{background:var(--bg2);border-block:3px solid var(--line)}
+.studio .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.studio .logo{width:100%;height:auto;max-width:420px;border-radius:10px;background:#000;border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,8px 8px 0 4px rgba(0,0,0,.45)}
+.studio .me{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.studio .me img{flex:none;width:112px;height:112px;object-fit:cover;object-position:50% 0;border-radius:50%;background:var(--gold);border:4px solid var(--red)}
+.studio .me h2{margin:0}
+.studio .me .k{font-weight:800;color:var(--gold);font-size:15px;margin:0 0 4px}
+.studio p{max-width:62ch}
+.studio .poses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;max-width:520px;margin:8px 0 20px}
+.studio .poses img{width:100%;height:150px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.35))}
+.studio .contact{font-weight:700;margin:0}
+@media(max-width:860px){.studio .in{grid-template-columns:minmax(0,1fr)}.studio .logo{max-width:240px;margin-inline:auto}}
+@media(max-width:600px){.studio .me img{width:84px;height:84px}.studio .poses img{height:110px}}
 </style>
 
 <nav aria-label="Sections"><div class="in">
   <a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let's Go Daruma!</span></a>
   <ul>
+    <li><a href="#studio">Studio</a></li>
     <li><a href="#videos">Videos</a></li>
     <li><a href="#zen-fighters">Zen Fighters</a></li>
     <li><a href="#heroes">Heroes</a></li>
@@ -387,6 +401,26 @@ footer img{width:44px;height:44px;border-radius:10px}
     </div>
   </div>
 </header>
+
+<section class="band studio" id="studio"><div class="in">
+  <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
+  <div>
+    <div class="me">
+      <img src="img/studio_jon_portrait.webp" alt="Pixel-art portrait of Jonathan Heilig in a patched denim jacket" width="523" height="640">
+      <div><p class="k">Made by</p><h2>Lion Dance Games</h2></div>
+    </div>
+    <p>Lion Dance Games is a one-person studio: Jonathan Heilig, an author, illustrator and English teacher.</p>
+    <p>Let's Go Daruma! began as his picture book, <i>Daruma's Incredibly Awesome Story</i>. When he first wrote it, he wanted to hire coders and start a game studio, but the budget and the time weren't there while he was raising his young daughters. With today's tools, he finally built the whole game from scratch, on his own.</p>
+    <div class="poses">
+      <img src="img/studio_jon_standing.webp" alt="Pixel-art Jonathan standing in his denim jacket and Daruma T-shirt" loading="lazy" width="192" height="520">
+      <img src="img/studio_jon_cheering.webp" alt="Pixel-art Jonathan cheering with a raised fist" loading="lazy" width="293" height="520">
+      <img src="img/studio_jon_dizzy.webp" alt="Pixel-art Jonathan dizzy, with stars circling his head" loading="lazy" width="220" height="520">
+      <img src="img/studio_jon_daruma.webp" alt="Jonathan drawn as a Daruma doll" loading="lazy" width="387" height="520">
+    </div>
+    <p>Huge thanks to our team of testers, whose notes and playing time shaped every update before launch.</p>
+    <p class="contact">Press and creators: <a href="mailto:press@letsgodaruma.com">press@letsgodaruma.com</a></p>
+  </div>
+</div></section>
 
 <section class="band" id="videos"><div class="in">
   <div class="sh">
