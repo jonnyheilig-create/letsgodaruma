@@ -9,6 +9,79 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.webp">
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>document.documentElement.classList.add("js")</script>
+<style id="v2">
+/* ===== v2 (Dec 2026): more style - gold-foil titles, kanji watermarks and seals, super cut-in bands, the Zen Fighters roster, falling blossoms ===== */
+section[data-k]{position:relative;overflow:clip}
+section[data-k]::before{content:attr(data-k);position:absolute;top:clamp(8px,2.4vw,34px);right:max(2.5vw,8px);font:400 clamp(110px,21vw,300px)/1 "Dela Gothic One",serif;color:transparent;-webkit-text-stroke:2px rgba(242,182,50,.16);pointer-events:none;z-index:0;letter-spacing:-.04em}
+section[data-k]>.in{position:relative;z-index:1}
+section[data-k] h2{display:inline-block;background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 30%,#f2b632 52%,#d9821a 66%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 #b81f12) drop-shadow(3px 3px 0 #0b0718);padding-right:.08em}
+section[data-k] .sh h2::after,section[data-k]>.in>div>h2::after{content:var(--k);display:inline-grid;place-items:center;width:.9em;height:.9em;margin-left:.3em;vertical-align:.18em;font-size:.42em;color:#fff3e0;background:#c8281a;border:3px solid #f6dfb8;border-radius:6px;transform:rotate(-6deg);-webkit-text-fill-color:#fff3e0;filter:none;box-shadow:0 0 0 2px #7a1208}
+/* the super cut-in bands between sections */
+.cutin{position:relative;z-index:3;height:clamp(150px,19vw,230px);margin:-22px 0;transform:skewY(-3.2deg);background:linear-gradient(180deg,rgba(10,40,140,.97),rgba(4,16,70,.98) 50%,rgba(10,40,140,.97));border-block:3px solid #9fe0ff;box-shadow:0 0 0 3px #0b0718,0 14px 30px rgba(0,0,0,.45);overflow:visible}
+.cutin::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(140,210,255,.22) 9px 10px,transparent 10px 23px,rgba(140,210,255,.12) 23px 24px);background-size:100% 120px;mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:ciLines 1.6s linear infinite;opacity:.8}
+.cutin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--px,78%) 60%,color-mix(in srgb,var(--c) 55%,transparent),transparent 55%);mix-blend-mode:screen}
+@keyframes ciLines{to{background-position:240px 0}}
+.cutin .ci{position:relative;z-index:1;height:100%;max-width:1240px;margin:0 auto;transform:skewY(3.2deg);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:0 max(5vw,16px)}
+.cutin.l .ci{grid-template-columns:auto minmax(0,1fr)}
+.cutin.l .ci img{order:-1}
+.cutin img{height:clamp(200px,25vw,330px);align-self:end;width:auto;max-width:none;margin-bottom:-6px;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 70%,transparent)) drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+.cutin q{display:block;quotes:none;font:400 clamp(20px,3vw,38px)/1.12 "Dela Gothic One",sans-serif;color:#fff;text-shadow:3px 3px 0 #0b0718,0 0 20px color-mix(in srgb,var(--c) 70%,transparent);max-width:24ch}
+.cutin cite{display:inline-block;margin-top:10px;font:normal 11px/1 "Press Start 2P",monospace;color:#0b0718;background:var(--c);padding:7px 10px 6px;border-radius:3px;letter-spacing:.06em}
+/* falling blossoms over the hero */
+.petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petals i{position:absolute;top:-6%;width:11px;height:9px;background:radial-gradient(circle at 30% 30%,#fff0f6,#ff9ac8 70%,#e86aa8);border-radius:80% 0 80% 0;opacity:.85;animation:petal linear infinite}
+@keyframes petal{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-40px,55vh) rotate(220deg)}100%{transform:translate(20px,110vh) rotate(420deg)}}
+.hero .in{position:relative;z-index:2}
+/* ===== the roster ===== */
+.roster{margin:46px 0 8px}
+.rs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:14px}
+.rs-kick{margin:0;font:normal clamp(13px,1.6vw,18px)/1 "Press Start 2P",monospace;color:#fff;background:linear-gradient(90deg,#c8281a,#ff6a2a);padding:10px 14px 9px;border:3px solid #0b0718;box-shadow:4px 4px 0 #f2b632;transform:skew(-8deg)}
+.rs-sub{margin:0;color:var(--soft)}
+.rs-stage{position:relative}
+.rs-card{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:end;margin:0 0 18px;padding:clamp(16px,2.4vw,30px);border:3px solid var(--c);border-radius:12px;overflow:hidden;
+ background:radial-gradient(ellipse at 22% 70%,color-mix(in srgb,var(--c) 42%,transparent),transparent 58%),radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--c2) 32%,transparent),transparent 55%),linear-gradient(160deg,#120a24,#0a0716);box-shadow:0 0 0 4px #0b0718,0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.rs-card::before{content:"";position:absolute;left:-10%;right:40%;top:56%;height:120px;transform:skewY(-8deg);background:linear-gradient(180deg,rgba(10,40,140,.75),rgba(4,16,70,.85));border-block:2px solid rgba(159,224,255,.7);z-index:0}
+.rs-card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.035) 22px 24px);pointer-events:none}
+.rs-art{position:relative;z-index:1;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:clamp(300px,36vw,470px)}
+.rs-por{width:min(100%,420px);height:auto;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--c) 65%,transparent)) drop-shadow(6px 8px 0 rgba(0,0,0,.5));margin-bottom:calc(-1*clamp(16px,2.4vw,30px) - 3px)}
+.rs-doll{position:absolute;left:0;bottom:6px;width:clamp(70px,8vw,104px);height:auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45));animation:dollBob 2.6s ease-in-out infinite}
+@keyframes dollBob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.rs-tx{position:relative;z-index:1;padding-bottom:4px}
+.rs-tag{margin:0 0 8px;font:normal 11px/1.4 "Press Start 2P",monospace;color:var(--c);letter-spacing:.05em}
+.bdg{display:inline-block;margin-left:10px;padding:4px 7px 3px;font:normal 9px/1 "Press Start 2P",monospace;color:#0b0718;background:#fff;border-radius:3px;vertical-align:1px;animation:bdg 1s steps(2) infinite}
+@keyframes bdg{50%{background:var(--c)}}
+.rs-name{font-size:clamp(40px,6vw,76px)!important;line-height:.95;background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 34%,var(--c) 70%,#fff2c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #0b0718) drop-shadow(0 0 16px color-mix(in srgb,var(--c) 45%,transparent))}
+.rs-style{margin:6px 0 12px;font-weight:800;color:#fff;font-size:18px}
+.rs-bio{margin:0 0 14px;color:var(--soft);max-width:60ch}
+.rs-trl{white-space:nowrap;font-weight:800}
+.rs-moves{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rs-moves li{display:flex;flex-direction:column;gap:2px;background:rgba(11,7,24,.7);border:2px solid color-mix(in srgb,var(--c) 70%,#0b0718);border-radius:8px;padding:6px 10px 7px}
+.rs-moves span{font:normal 8px/1.3 "Press Start 2P",monospace;color:var(--c);letter-spacing:.04em}
+.rs-moves b{color:#fff;font-size:15px}
+.rs-st{display:grid;grid-template-columns:auto auto;justify-content:start;gap:7px 14px;align-items:center;margin:0 0 18px}
+.rs-st span{font:normal 10px/1 "Press Start 2P",monospace;color:var(--soft)}
+.rs-st em{display:flex;gap:4px}
+.rs-st i{width:26px;height:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transform:skew(-20deg)}
+.rs-st i.on{background:linear-gradient(90deg,var(--c),#fff);border-color:#fff;box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent)}
+.rs-card .say{max-width:46ch}
+.rs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rs-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;margin:0;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#140d24),#0b0718 75%);border:3px solid #3b2d5c;border-radius:8px;overflow:hidden;color:#fff;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.rs-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;transition:transform .25s}
+.rs-tile>span:not(.bdg){font:normal clamp(8px,.9vw,10px)/1.3 "Press Start 2P",monospace;padding:7px 6px 8px;background:#0b0718;border-top:3px solid var(--c);text-align:center}
+.rs-tile .bdg{position:absolute;top:6px;right:6px;margin:0;box-shadow:0 0 0 2px #0b0718}
+.rs-tile:hover,.rs-tile:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent);outline:none}
+.rs-tile:hover img{transform:scale(1.07)}
+.rs-tile[aria-selected="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-4px)}
+.rs-tile[aria-selected="true"]::after{content:"P1";position:absolute;top:6px;left:6px;font:normal 9px/1 "Press Start 2P",monospace;background:#e8321f;color:#fff;padding:4px 5px 3px;border-radius:3px}
+.js .rs-card{display:none}
+.js .rs-card.on{display:grid;animation:rsIn .45s cubic-bezier(.2,.9,.3,1.2)}
+.js .rs-card.on .rs-por{animation:porIn .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rsIn{from{opacity:0;transform:translateX(-24px)}}
+@keyframes porIn{from{opacity:0;transform:translateX(60px) scale(.92)}}
+@media(max-width:820px){.rs-card::before{top:20%;right:-10%;height:110px}.rs-card{grid-template-columns:1fr}.rs-art{min-height:0}.rs-por{width:min(78%,360px);margin-bottom:0}.rs-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rs-tile span{display:none}.cutin q{font-size:clamp(17px,4.6vw,24px)}.cutin img{height:clamp(170px,44vw,250px)}}
+@media(prefers-reduced-motion:reduce){.petals,.cutin::before{animation:none!important}.petals{display:none}.rs-doll,.bdg{animation:none}}
+</style>
 </head>
 <body>
 <title>Let's Go Daruma!</title>
@@ -376,6 +449,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 </div></nav>
 
 <header class="hero" id="top">
+  <div class="petals" aria-hidden="true"><i style="left:32.4%;animation-duration:10.2s;animation-delay:-10.4s;transform:scale(0.64)"></i><i style="left:53.6%;animation-duration:11.9s;animation-delay:-0.9s;transform:scale(0.90)"></i><i style="left:3.7%;animation-duration:12.5s;animation-delay:-1.1s;transform:scale(0.65)"></i><i style="left:42.5%;animation-duration:15.6s;animation-delay:-2.0s;transform:scale(0.73)"></i><i style="left:62.7%;animation-duration:16.6s;animation-delay:-9.2s;transform:scale(0.84)"></i><i style="left:97.6%;animation-duration:9.4s;animation-delay:-13.7s;transform:scale(0.77)"></i><i style="left:14.4%;animation-duration:9.9s;animation-delay:-4.9s;transform:scale(1.09)"></i><i style="left:18.1%;animation-duration:13.7s;animation-delay:-10.2s;transform:scale(0.82)"></i><i style="left:54.8%;animation-duration:9.5s;animation-delay:-1.0s;transform:scale(0.72)"></i><i style="left:68.0%;animation-duration:12.4s;animation-delay:-5.0s;transform:scale(0.95)"></i><i style="left:45.3%;animation-duration:11.4s;animation-delay:-12.7s;transform:scale(1.02)"></i><i style="left:24.4%;animation-duration:13.6s;animation-delay:-8.4s;transform:scale(1.13)"></i><i style="left:72.9%;animation-duration:11.3s;animation-delay:-15.7s;transform:scale(0.67)"></i><i style="left:41.8%;animation-duration:15.1s;animation-delay:-2.4s;transform:scale(0.89)"></i><i style="left:3.9%;animation-duration:14.3s;animation-delay:-12.2s;transform:scale(0.94)"></i><i style="left:87.5%;animation-duration:11.5s;animation-delay:-11.1s;transform:scale(0.96)"></i><i style="left:58.0%;animation-duration:12.6s;animation-delay:-13.4s;transform:scale(1.17)"></i><i style="left:47.4%;animation-duration:14.3s;animation-delay:-1.0s;transform:scale(1.02)"></i><i style="left:64.7%;animation-duration:16.9s;animation-delay:-13.2s;transform:scale(0.77)"></i><i style="left:38.6%;animation-duration:14.3s;animation-delay:-0.4s;transform:scale(0.88)"></i><i style="left:16.8%;animation-duration:9.9s;animation-delay:-0.9s;transform:scale(1.06)"></i><i style="left:12.9%;animation-duration:11.0s;animation-delay:-6.3s;transform:scale(1.12)"></i></div>
   <img class="art" src="img/keyart.webp" alt="Daruma, Hoji and Hime with their animal masters under a festival sky">
   <div class="in band">
     <div>
@@ -402,7 +476,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </header>
 
-<section class="band studio" id="studio"><div class="in">
+<section data-k="師" style="--k:'師'" class="band studio" id="studio"><div class="in">
   <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
   <div>
     <div class="me">
@@ -422,7 +496,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band" id="videos"><div class="in">
+<section data-k="映" style="--k:'映'" class="band" id="videos"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
     <div>
@@ -479,12 +553,12 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band zf" id="zen-fighters"><div class="in">
+<section data-k="禅" style="--k:'禅'" class="band zf" id="zen-fighters"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"><img class="sig doll" src="img/sig_doll_monkey.webp" alt="The Monkey King's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
       <h2>Zen Fighters</h2>
-      <p class="say"><b>Monkey King:</b>Beat all eight of them. Then come and find me on Monkey Island.</p>
+      <p class="say"><b>Monkey King:</b>Beat all of them. Then come and find me on Monkey Island.</p>
     </div>
   </div>
   <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
@@ -492,7 +566,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma!</p>
       <ul class="pts">
-        <li><b>9</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him) and the new challenger, <span style="color:#5ae8ff;font-weight:800">DJ Grandpa</span>, playable from the start.</span></li>
+        <li><b>10</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him) and two new challengers, <span style="color:#5ae8ff;font-weight:800">DJ Grandpa</span> and <span style="color:#ffc84a;font-weight:800">Queen Padma</span>, playable from the start.</span></li>
         <li><b>9</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple and Sunset Beach. Fight by day, at golden hour or under the moon, with real-time light on every fighter and lanterns you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
         <li><b>&#9775;</b><span><i>Real moves.</i> Chain punches and kicks into combos and cancel them into specials. Throw the Zen Wave, pull your opponent into HUNDRED FISTS and HUNDRED KICKS, double jump, air stomp and THROW.</span></li>
@@ -504,28 +578,137 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p><b>Zen Fighters</b> &middot; intro film, 10 seconds</p>
     </div>
   </div>
-  <div class="djc">
-    <div class="art"><img src="img/vl_dj_close.webp" alt="DJ Grandpa in headphones and glowing shades" loading="lazy"></div>
-    <div class="tx">
-      <p class="tag">HERE COMES A NEW CHALLENGER</p>
-      <h3>DJ Grandpa</h3>
-      <p class="role">Turntable Tai Chi · playable from the start</p>
-      <p>Seventy years of kung fu, seven of DJing. He points at you, says something wise in Japanese, and then the beat drops. So do you.</p>
-      <ul>
-        <li><b>Drum arrows:</b> his Zen Wave is an arrow off the Lion Drum. Press its direction just as it lands to <b>PARRY</b>: a drum thump, a block, and the arrow bursts into light.</li>
-        <li><b>Bass Drop:</b> WUB WUB. The perfect end to a 13-hit combo.</li>
-        <li><b>He can fly:</b> jump, up, up. Attack in the air and he falls out of the sky. OOF.</li>
-        <li><b>Super:</b> a spinning record and the kanji 音, then arrows rain down for four seconds. Parry every one, if you can.</li>
-        <li><b>すごいな!</b> "Sugoi na!" in rainbow neon when he wins. Then he laughs. Then he dances. Or naps.</li>
-      </ul>
+  <div class="roster" id="roster">
+    <div class="rs-head"><p class="rs-kick">SELECT YOUR FIGHTER</p><p class="rs-sub">Ten fighters, every one with their own style, specials and super. Tap a fighter.</p></div>
+    <div class="rs-stage">
+  <article class="rs-card" id="fighter-daruma" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_daruma.webp" alt="Daruma, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_daruma.webp" alt="Daruma's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 01 / 10 &middot; ALL-ROUNDER</p>
+      <h3 class="rs-name">Daruma</h3>
+      <p class="rs-style">Staff of the Bodhi</p>
+      <p class="rs-bio">The prince with too many questions. He walked east with a bundle and a bo staff, and every animal master he beat taught him a move. Now he uses all of them at once. Balanced, stubborn and very hard to knock over. He is a Daruma doll, after all.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Bodhi Sweep</b></li><li><span>Down + Skill</span><b>Rising Staff</b></li><li><span>Special</span><b>Ice Ball</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Daruma:</b>Fall down seven times, stand up eight. You only fell once.</p>
     </div>
-    <a class="djplay" href="#new-challenger"><span>&#9654;</span>Watch the trailer<small>80 seconds</small></a>
-  </div>
+  </article>
+  <article class="rs-card" id="fighter-hime" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_hime.webp" alt="Hime, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_hime.webp" alt="Hime's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 02 / 10 &middot; ZONER</p>
+      <h3 class="rs-name">Hime</h3>
+      <p class="rs-style">Rainbow Sleeve Wand</p>
+      <p class="rs-bio">Kind, quick and very good with a staff. Her smile is soft. Her bo is not. In Zen Fighters she keeps you at a rainbow&#x27;s length, and her Sleeve Shield catches a blow and answers it with a ribbon of colour.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Rainbow Ribbon</b></li><li><span>Down + Skill</span><b>Sleeve Shield (parry)</b></li><li><span>Special</span><b>Rainbow Blast</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Hime:</b>A princess bows to no one. Least of all to you.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-hoji" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_hoji.webp" alt="Hoji, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_hoji.webp" alt="Hoji's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 03 / 10 &middot; TRICKSTER</p>
+      <h3 class="rs-name">Hoji</h3>
+      <p class="rs-style">Flowing Gourd Fist</p>
+      <p class="rs-bio">Never goes anywhere without his teapot. He rolls, he drops in from above, and when he is bored he floods the whole stage with tea. He looks half asleep. He is not.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Gourd Roll</b></li><li><span>Down + Skill</span><b>Gourd Drop (overhead)</b></li><li><span>Special</span><b>Tea Tsunami</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Hoji:</b>Hmph. Was that a fight? I thought it was a nap.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-eagle" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_eagle.webp" alt="Crane, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_eagle.webp" alt="Crane's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 04 / 10 &middot; KEEP-AWAY</p>
+      <h3 class="rs-name">Crane</h3>
+      <p class="rs-style">White Wing Karate</p>
+      <p class="rs-bio">Master of Crane Meadow and the first guardian on the road east. Patient as a heron on one leg: he hops away, waits for you to come closer, then strikes once with his beak. Once is usually enough.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Wing Hop</b></li><li><span>Down + Skill</span><b>Crane Beak</b></li><li><span>Special</span><b>Crane Kick</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Crane:</b>One wing, one leg, one strike. That is all it takes.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-cobra" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_cobra.webp" alt="Snake, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_cobra.webp" alt="Snake's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 05 / 10 &middot; SPEEDSTER</p>
+      <h3 class="rs-name">Snake</h3>
+      <p class="rs-style">Hooded Venom Fist</p>
+      <p class="rs-bio">Master of Snake Hollow. Quick as a whip and hard to pin down, he slides under your attacks and spits venom from across the stage. Lightest hitter in the roster, toughest skin.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Venom Strikes</b></li><li><span>Down + Skill</span><b>Serpent Slide</b></li><li><span>Special</span><b>Venom Spit</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em></div>
+      <p class="say"><b>Snake:</b>Sssstay down. The venom does the rest.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-panther" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_panther.webp" alt="Panther, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_panther.webp" alt="Panther's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 06 / 10 &middot; RUSHDOWN</p>
+      <h3 class="rs-name">Panther</h3>
+      <p class="rs-style">Shadow Claw</p>
+      <p class="rs-bio">Guardian of Bamboo After Dark and the fastest fighter there is. He pounces from your shadow, rakes you with his claws and is gone before the lanterns stop swinging.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Shadow Pounce (overhead)</b></li><li><span>Down + Skill</span><b>Claw Rush</b></li><li><span>Special</span><b>Triple Shadow Charge</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em></div>
+      <p class="say"><b>Panther:</b>I was in your shadow the whole fight.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-tiger" data-id="tiger" style="--c:#ffb020;--c2:#c85a10">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_tiger.webp" alt="Tiger, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_tiger.webp" alt="Tiger's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 07 / 10 &middot; POWERHOUSE</p>
+      <h3 class="rs-name">Tiger</h3>
+      <p class="rs-style">Iron Stripe Brawler</p>
+      <p class="rs-bio">The Hungry Tiger of the Stone Tiger Temple. Slow, loud and the hardest hitter in the game. His Tiger Charge shrugs off one blow on the way in, and his special ends with the most famous move in kung fu: the butt stomp.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Tiger Charge (shrugs a blow)</b></li><li><span>Down + Skill</span><b>Tiger Claw Slam</b></li><li><span>Special</span><b>Turbo Tiger Butt Stomp</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em><span>Defence</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Tiger:</b>ROAR! Come back when you have earned your stripes!</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-monkey" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_monkey.webp" alt="Monkey King, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_monkey.webp" alt="Monkey King's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 08 / 10 &middot; BOSS<span class="bdg">BOSS</span></p>
+      <h3 class="rs-name">Monkey King</h3>
+      <p class="rs-style">Ruyi Golden Staff</p>
+      <p class="rs-bio">The Great Sage Equal to Heaven waits at the top of the ladder on Monkey Island. He jumps three times, swings a golden staff and buries the stage in bananas. Beat him and he joins your roster.</p>
+      <ul class="rs-moves"><li><span>Triple jump</span><b>Up, up, up</b></li><li><span>Staff</span><b>Ruyi Golden Staff</b></li><li><span>Special</span><b>Banana Tsunami</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Monkey King:</b>The Great Sage Equal to Heaven bows to no one!</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-djg" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_djg.webp" alt="DJ Grandpa, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_djg.webp" alt="DJ Grandpa's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 09 / 10 &middot; GRANDMASTER<span class="bdg">NEW</span></p>
+      <h3 class="rs-name">DJ Grandpa</h3>
+      <p class="rs-style">Turntable Tai Chi</p>
+      <p class="rs-bio">Seventy years of kung fu, seven of DJing. His Zen Wave is an arrow off the Lion Drum, his Bass Drop ends a 13-hit combo, and when he jumps, up, up, he flies. Then the beat drops. So do you. <a class="rs-trl" href="#new-challenger">&#9654; Watch his trailer</a></p>
+      <ul class="rs-moves"><li><span>Zen Wave</span><b>Drum arrows (parry them!)</b></li><li><span>Special</span><b>Bass Drop</b></li><li><span>Up, up</span><b>He flies</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>DJ Grandpa:</b>Seventy years of kung fu, seven of DJing. Both of them on beat.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-padma" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_padma.webp" alt="Queen Padma, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_padma.webp" alt="Queen Padma's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 10 / 10 &middot; ARCHER<span class="bdg">NEW</span></p>
+      <h3 class="rs-name">Queen Padma</h3>
+      <p class="rs-style">Royal Lotus Archery</p>
+      <p class="rs-bio">Daruma&#x27;s mother followed her son&#x27;s footsteps east, bow drawn. She looses a Flaming Lotus that bursts into petals, fires her charged Zen Wave straight off the bow, and her Lotus Parry sends punches flying and arrows home to whoever threw them.</p>
+      <ul class="rs-moves"><li><span>Special</span><b>Flaming Lotus</b></li><li><span>Down + Punch</span><b>Lotus Parry (reflects)</b></li><li><span>Back + Skill</span><b>Sari Sweep</b></li><li><span>Down + Skill</span><b>Lotus Rise</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Queen Padma:</b>Sit up straight, dear. A queen notices posture.</p>
+    </div>
+  </article>
+    </div>
+    <div class="rs-grid" role="tablist" aria-label="Zen Fighters roster"><button class="rs-tile" type="button" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a" aria-label="Daruma"><img src="img/zfp_daruma.webp" alt="" loading="lazy"><span>Daruma</span></button><button class="rs-tile" type="button" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff" aria-label="Hime"><img src="img/zfp_hime.webp" alt="" loading="lazy"><span>Hime</span></button><button class="rs-tile" type="button" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8" aria-label="Hoji"><img src="img/zfp_hoji.webp" alt="" loading="lazy"><span>Hoji</span></button><button class="rs-tile" type="button" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8" aria-label="Crane"><img src="img/zfp_eagle.webp" alt="" loading="lazy"><span>Crane</span></button><button class="rs-tile" type="button" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a" aria-label="Snake"><img src="img/zfp_cobra.webp" alt="" loading="lazy"><span>Snake</span></button><button class="rs-tile" type="button" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a" aria-label="Panther"><img src="img/zfp_panther.webp" alt="" loading="lazy"><span>Panther</span></button><button class="rs-tile" type="button" data-id="tiger" style="--c:#ffb020;--c2:#c85a10" aria-label="Tiger"><img src="img/zfp_tiger.webp" alt="" loading="lazy"><span>Tiger</span></button><button class="rs-tile" type="button" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Monkey King"><img src="img/zfp_monkey.webp" alt="" loading="lazy"><span>Monkey King</span><span class="bdg">BOSS</span></button><button class="rs-tile" type="button" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8" aria-label="DJ Grandpa"><img src="img/zfp_djg.webp" alt="" loading="lazy"><span>DJ Grandpa</span><span class="bdg">NEW</span></button><button class="rs-tile" type="button" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a" aria-label="Queen Padma"><img src="img/zfp_padma.webp" alt="" loading="lazy"><span>Queen Padma</span><span class="bdg">NEW</span></button></div>
   </div>
   <div class="zgrid" id="zlist"></div>
 </div></section>
 
-<section class="band waves" id="story"><div class="in story">
+<div class="cutin l" style="--c:#ff7ad8;--px:22%" aria-hidden="false"><div class="ci"><div><q>A princess bows to no one. Least of all to you.</q><cite>HIME</cite></div><img src="img/zfp_hime.webp" alt="HIME" loading="lazy" width="560" height="669"></div></div>
+<section data-k="話" style="--k:'話'" class="band waves" id="story"><div class="in story">
   <div class="doll"><img src="img/doll_daruma.webp" alt="A red Daruma doll"></div>
   <div>
     <h2>The story</h2>
@@ -540,7 +723,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band" id="heroes"><div class="in">
+<section data-k="勇" style="--k:'勇'" class="band" id="heroes"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"><img class="sig" src="img/sig_daruma_med.webp" alt="Daruma meditating, in the Sigma style" loading="lazy"></div>
     <div>
@@ -578,7 +761,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 </div></section>
 
 
-<section class="band waves" id="masters"><div class="in">
+<section data-k="技" style="--k:'技'" class="band waves" id="masters"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_crane.webp" alt="The Crane Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
@@ -590,7 +773,8 @@ footer img{width:44px;height:44px;border-radius:10px}
   <div class="masters" id="mlist"></div>
 </div></section>
 
-<section class="band waves" id="village-life"><div class="in">
+<div class="cutin" style="--c:#ffb020;--px:78%" aria-hidden="false"><div class="ci"><div><q>ROAR! Come back when you have earned your stripes!</q><cite>TIGER</cite></div><img src="img/zfp_tiger.webp" alt="TIGER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="村" style="--k:'村'" class="band waves" id="village-life"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji" loading="lazy"><img class="sig doll" src="img/sig_hoji_med.webp" alt="Hoji meditating" loading="lazy"></div>
     <div>
@@ -630,7 +814,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band chill" id="noodles"><div class="in">
+<section data-k="麺" style="--k:'麺'" class="band chill" id="noodles"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating" loading="lazy"></div>
     <div>
@@ -657,7 +841,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band frogs" id="frog-cousins"><div class="in">
+<section data-k="蛙" style="--k:'蛙'" class="band frogs" id="frog-cousins"><div class="in">
   <div class="ftop">
     <div>
       <div class="sh">
@@ -700,7 +884,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band ghost" id="ghost-town"><div class="in">
+<section data-k="霊" style="--k:'霊'" class="band ghost" id="ghost-town"><div class="in">
   <div class="sh">
     <div class="who ghosts"><img class="gh" src="img/sig_ghost_m.webp" style="height:100%;animation-delay:-0.0s" alt="A ghost man with a topknot and headband" loading="lazy"><img class="gh" src="img/sig_ghost_f.webp" style="height:93%;animation-delay:-0.8s" alt="A ghost woman with long black hair and a red bow" loading="lazy"><img class="gh" src="img/sig_ghost_k.webp" style="height:86%;animation-delay:-1.6s" alt="A ghost kid holding a red lantern" loading="lazy"><img class="gh" src="img/sig_ghost_e.webp" style="height:100%;animation-delay:-2.4s" alt="A old ghost with a long white beard and a blue flame" loading="lazy"></div>
     <div>
@@ -724,7 +908,8 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band waves" id="souvenirs"><div class="in">
+<div class="cutin l" style="--c:#a86aff;--px:22%" aria-hidden="false"><div class="ci"><div><q>I was in your shadow the whole fight.</q><cite>PANTHER</cite></div><img src="img/zfp_panther.webp" alt="PANTHER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="宝" style="--k:'宝'" class="band waves" id="souvenirs"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
     <div>
@@ -821,7 +1006,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <button class="more" type="button" data-for="slist">Show all 13</button>
 </div></section>
 
-<section class="band" id="bestiary"><div class="in">
+<section data-k="妖" style="--k:'妖'" class="band" id="bestiary"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"><img class="sig doll" src="img/sig_doll_snake.webp" alt="The Snake Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
@@ -834,7 +1019,8 @@ footer img{width:44px;height:44px;border-radius:10px}
   <button class="more" type="button" data-for="blist">Show all 31</button>
 </div></section>
 
-<section class="band waves" id="screens"><div class="in">
+<div class="cutin" style="--c:#5ae8ff;--px:78%" aria-hidden="false"><div class="ci"><div><q>Back in my day we fought uphill both ways. With headphones on.</q><cite>DJ GRANDPA</cite></div><img src="img/zfp_djg.webp" alt="DJ GRANDPA" loading="lazy" width="560" height="669"></div></div>
+<section data-k="画" style="--k:'画'" class="band waves" id="screens"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_panther.webp" alt="The Panther Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
@@ -847,7 +1033,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
 </div></section>
 
-<section class="band" id="inside"><div class="in">
+<section data-k="遊" style="--k:'遊'" class="band" id="inside"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_tiger_win.webp" alt="The Tiger Master roaring" loading="lazy"><img class="sig doll" src="img/sig_doll_tiger.webp" alt="The Tiger Master's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
@@ -865,13 +1051,13 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band waves" id="manual"><div class="in">
+<section data-k="書" style="--k:'書'" class="band waves" id="manual"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
     <div>
       <h2>The game manual</h2>
       <p class="say"><b>Hime:</b>Every hero should read the manual. I read it twice. Then I hit things with my staff.</p>
-      <p class="lead">Forty-six pages, straight from the bookshelf in the Souvenir Lodge: the story, every control, the heroes, bosses, villages inside and out, the sauna regulars, mini games, frogs, souvenirs, the bestiary, Zen Fighters with every special and super, and the new challenger, DJ Grandpa. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
+      <p class="lead">Fifty-two pages, straight from the bookshelf in the Souvenir Lodge: the story, every control, the heroes, bosses, villages inside and out, the sauna regulars, mini games, frogs, souvenirs, the bestiary, Zen Fighters with every fighter's story, special and super, and the new challengers, DJ Grandpa and Queen Padma. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
     </div>
   </div>
   <div class="fbwrap">
@@ -885,7 +1071,8 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section class="band launch" id="launch"><div class="in">
+<div class="cutin l" style="--c:#ffc84a;--px:22%" aria-hidden="false"><div class="ci"><div><q>Lovely effort. Now go and eat something.</q><cite>QUEEN PADMA</cite></div><img src="img/zfp_padma.webp" alt="QUEEN PADMA" loading="lazy" width="560" height="669"></div></div>
+<section data-k="祭" style="--k:'祭'" class="band launch" id="launch"><div class="in">
   <div>
     <div class="sh lsh">
       <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
@@ -970,10 +1157,13 @@ document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
   `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
 
 const ZS = [
-  ['zf2_select', 'Nine fighters: DJ Grandpa joins the roster'],
+  ['zf2_select', 'DJ Grandpa on the character select'],
   ['zf2_dj_parry', 'A drum arrow, parried: rainbow PARRY! and a block'],
   ['zf2_su_hime', 'Hime\'s super: 虹, rainbow'],
   ['zf2_sp_hoji', 'Hoji\'s Tea Tsunami: SOAKED! SPLAT!'],
+  ['zf_padma_lotus', 'Queen Padma\'s Flaming Lotus, wrapped in fire'],
+  ['zf_padma_parry', 'Her Lotus Parry turns the Tiger\'s punch back'],
+  ['zf_padma_wave', 'Charged Zen Waves collide: hers off the bow, Hoji\'s off the gourd'],
   ['zf_daynight', 'Day turns to night as the fight goes on'],
   ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter']
 ];
@@ -1021,7 +1211,7 @@ car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDe
 </script>
 <script>
 {
-const N = 46, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
+const N = 52, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
 const fb = document.getElementById('fb'), L = document.getElementById('fbL'), R = document.getElementById('fbR'), leaf = document.getElementById('leaf'), LF = document.getElementById('leafF'), LB = document.getElementById('leafB');
 const prev = document.getElementById('fbP'), next = document.getElementById('fbX'), lab = document.getElementById('fbN');
 const one = () => matchMedia('(max-width:700px)').matches;
@@ -1107,6 +1297,14 @@ document.querySelectorAll('button.more').forEach(function (b) {
   b.onclick = function () { var g = document.getElementById(b.dataset.for); var o = g.classList.toggle('open'); b.textContent = o ? 'Show fewer' : b.dataset.t; if (!o) g.scrollIntoView({ block: 'start' }); };
   b.dataset.t = b.textContent;
 });
+</script>
+<script>
+(function(){var R=document.getElementById('roster');if(!R)return;var cards=R.querySelectorAll('.rs-card'),tiles=R.querySelectorAll('.rs-tile');
+function pick(id,scroll){cards.forEach(function(c){c.classList.toggle('on',c.dataset.id===id)});tiles.forEach(function(t){t.setAttribute('aria-selected',t.dataset.id===id?'true':'false')});
+ if(scroll){var c=R.querySelector('.rs-card.on');if(c&&c.getBoundingClientRect().top<60)c.scrollIntoView({behavior:'smooth',block:'start'})}}
+tiles.forEach(function(t){t.setAttribute('role','tab');t.addEventListener('click',function(){pick(t.dataset.id,true)})});
+var h=(location.hash||'').replace('#fighter-','');pick(document.getElementById('fighter-'+h)?h:'padma',false);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#fighter-','');if(document.getElementById('fighter-'+h))pick(h,false)});})();
 </script>
 </body>
 </html>
