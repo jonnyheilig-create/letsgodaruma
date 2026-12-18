@@ -332,7 +332,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-
 footer .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800}
 footer img{width:44px;height:44px;border-radius:10px}
 /* zen fighters */
-.zf{background:radial-gradient(ellipse at 80% 0%,#3a1530 0%,transparent 55%),#0e0919;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.zf{background:repeating-linear-gradient(115deg,rgba(232,50,31,.07) 0 2px,transparent 2px 26px),radial-gradient(ellipse at 50% 0%,rgba(120,20,30,.6),transparent 60%),#14070c;border-top:3px solid #e8321f;border-bottom:3px solid #e8321f}
+.hero h1.logo{margin:0 0 6px;line-height:0}.hero h1.logo img{display:block;width:min(440px,88vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.part{display:table;font-family:"Press Start 2P",monospace;font-size:11px;letter-spacing:.1em;background:#e8321f;color:#fff;padding:8px 12px 7px;border-radius:3px;margin:0 0 18px;box-shadow:3px 3px 0 #0b0718}
+.part.p1{background:var(--gold);color:#0b0718}
 .zf .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .zf h2{font-size:clamp(40px,6vw,72px);color:var(--gold);text-shadow:4px 4px 0 var(--red2),8px 8px 0 #0b0718}
 .free{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--gold);color:#140d24;border:3px solid #fff;box-shadow:5px 5px 0 var(--red2);border-radius:4px;padding:10px 16px;margin:6px 0 22px;transform:rotate(-1.5deg)}
@@ -436,14 +439,14 @@ footer img{width:44px;height:44px;border-radius:10px}
 <nav aria-label="Sections"><div class="in">
   <a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let's Go Daruma!</span></a>
   <ul>
-    <li><a href="#studio">Studio</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#zen-fighters">Zen Fighters</a></li>
+    <li><a href="#story">Story</a></li>
     <li><a href="#heroes">Heroes</a></li>
     <li><a href="#village-life">Villages</a></li>
-    <li><a href="#noodles">Noodles n' Chill</a></li>
     <li><a href="#bestiary">Bestiary</a></li>
+    <li><a href="#zen-fighters">Zen Fighters</a></li>
+    <li><a href="#videos">Videos</a></li>
     <li><a href="#manual">Manual</a></li>
+    <li><a href="#studio">Studio</a></li>
     <li><a href="#launch">Launch</a></li>
   </ul>
 </div></nav>
@@ -454,7 +457,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <div class="in band">
     <div>
       <div class="sun"><img src="img/doll_daruma.webp" alt=""></div>
-      <h1>Let's Go <b>Daruma!</b></h1>
+      <h1 class="logo"><img src="img/logo.webp" alt="Let's Go Daruma!" width="1000" height="446"></h1>
       <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
       <div class="btns">
         <a class="btn" href="#videos">▶ Watch gameplay</a>
@@ -476,84 +479,306 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </header>
 
-<section data-k="師" style="--k:'師'" class="band studio" id="studio"><div class="in">
-  <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
+<section data-k="話" style="--k:'話'" class="band waves" id="story"><div class="in story">
+  <div class="doll"><img src="img/doll_daruma.webp" alt="A red Daruma doll"></div>
   <div>
-    <div class="me">
-      <img src="img/studio_jon_portrait.webp" alt="Pixel-art portrait of Jonathan Heilig in a patched denim jacket" width="523" height="640">
-      <div><p class="k">Made by</p><h2>Lion Dance Games</h2></div>
+    <p class="part p1">PART ONE &middot; THE JOURNEY</p>
+    <h2>The story</h2>
+    <div class="scroll">
+      <p>Long ago, in a kingdom beyond the western edge of Asia, a prince was born. His wide blue eyes and big smile made everyone happy. His name was Daruma.</p>
+      <p>Daruma loved to meditate. He also loved climbing trees. He was a very busy prince.</p>
+      <p>Then one day, in a nearby forest, a tree fell. CRACK! The sound carried a question: does a falling tree make a sound if nobody hears it?</p>
+      <p>More questions came. What is the sound of one hand? Who am I? When am I? His calm was gone. His trusty bo staff, however, was still around.</p>
+      <p>So Daruma packed a little bundle, grabbed his staff, and walked east toward the rising sun to find the answers.</p>
     </div>
-    <p>Lion Dance Games is a one-person studio: Jonathan Heilig, an author, illustrator and English teacher.</p>
-    <p>Let's Go Daruma! began as his picture book, <i>Daruma's Incredibly Awesome Story</i>. When he first wrote it, he wanted to hire coders and start a game studio, but the budget and the time weren't there while he was raising his young daughters. With today's tools, he finally built the whole game from scratch, on his own.</p>
-    <div class="poses">
-      <img src="img/studio_jon_standing.webp" alt="Pixel-art Jonathan standing in his denim jacket and Daruma T-shirt" loading="lazy" width="192" height="520">
-      <img src="img/studio_jon_cheering.webp" alt="Pixel-art Jonathan cheering with a raised fist" loading="lazy" width="293" height="520">
-      <img src="img/studio_jon_dizzy.webp" alt="Pixel-art Jonathan dizzy, with stars circling his head" loading="lazy" width="220" height="520">
-      <img src="img/studio_jon_daruma.webp" alt="Jonathan drawn as a Daruma doll" loading="lazy" width="387" height="520">
-    </div>
-    <p>Huge thanks to our team of testers, whose notes and playing time shaped every update before launch.</p>
-    <p class="contact">Press and creators: <a href="mailto:press@letsgodaruma.com">press@letsgodaruma.com</a></p>
+    <div class="koans"><span>An empty cup can hold new tea.</span><span>Fall seven times, rise eight.</span><span>Nine years of sitting.</span></div>
   </div>
 </div></section>
 
-<section data-k="映" style="--k:'映'" class="band" id="videos"><div class="in">
+<section data-k="勇" style="--k:'勇'" class="band" id="heroes"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
+    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"><img class="sig" src="img/sig_daruma_med.webp" alt="Daruma meditating, in the Sigma style" loading="lazy"></div>
     <div>
-      <h2>See it move</h2>
-      <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
-      <p class="lead">The new challenger, real gameplay, then the commercials and the short films.</p>
+      <h2>Three heroes</h2>
+      <p class="say"><b>Daruma:</b>Pick one of us, or pick two and swap whenever you like. Each of us turns into a Daruma doll, too.</p>
+      <p class="lead">The Sigma heroes: play as Daruma, Hoji or Hime, or take two along with Solo Swap and switch between them any time.</p>
     </div>
   </div>
-  <div class="vgroup" id="new-challenger">
-    <div class="vids lead2">
-      <div class="vid dj">
-        <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
-        <p><b>Here comes a new challenger</b> &middot; 80 seconds. DJ Grandpa joins Zen Fighters: drum arrows, parries, the Bass Drop and a super that rains arrows.</p>
+  <div class="heroes">
+    <article class="hc" style="--c:#7cc6f7">
+      <div class="pic"><img class="full" src="img/g_daruma_idle.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
+      <div class="tx">
+        <h3>Daruma</h3>
+        <p class="role">Bo staff master</p>
+        <p>The prince with too many questions. He walks east with a bundle and a staff, and every animal he beats teaches him a new move.</p>
       </div>
-      <div class="vid">
-        <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
+    </article>
+    <article class="hc" style="--c:#f2b632">
+      <div class="pic"><img class="full" src="img/g_hoji_idle.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
+      <div class="tx">
+        <h3>Hoji</h3>
+        <p class="role">Tea-sipping master · Easy mode</p>
+        <p>Never goes anywhere without his teapot. Easy mode hero for a calmer journey. Ask him about his forehead.</p>
       </div>
+    </article>
+    <article class="hc" style="--c:#f5a6c8">
+      <div class="pic"><img class="full" src="img/g_hime_idle.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
+      <div class="tx">
+        <h3>Hime</h3>
+        <p class="role">Sweet bo master</p>
+        <p>Kind, quick and very good with a staff. Her smile is soft. Her bo is not.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+
+<section data-k="技" style="--k:'技'" class="band waves" id="masters"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_crane.webp" alt="The Crane Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>The animal masters</h2>
+      <p class="say"><b>Crane Master:</b>Each of us guards a stage. Ask us a question we cannot answer, and we will teach you our style.</p>
+      <p class="lead">Every stage ends with a master. This is how Kung Fu began. Probably.</p>
     </div>
   </div>
-  <div class="vgroup">
-    <h3>Commercials</h3>
-    <div class="vids ads">
-      <div class="vid">
-        <video src="vid/reel_en.mp4" poster="img/reel_en_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Commercial</b> &middot; English</p>
-      </div>
-      <div class="vid">
-        <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Reklam</b> &middot; T&uuml;rk&ccedil;e</p>
-      </div>
-      <div class="vid wide">
-        <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Hime's Noodle Hut</b> &middot; 10 seconds. Even the animal masters can't resist a bowl.</p>
-      </div>
+  <div class="masters" id="mlist"></div>
+</div></section>
+
+<div class="cutin" style="--c:#ffb020;--px:78%" aria-hidden="false"><div class="ci"><div><q>ROAR! Come back when you have earned your stripes!</q><cite>TIGER</cite></div><img src="img/zfp_tiger.webp" alt="TIGER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="村" style="--k:'村'" class="band waves" id="village-life"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji" loading="lazy"><img class="sig doll" src="img/sig_hoji_med.webp" alt="Hoji meditating" loading="lazy"></div>
+    <div>
+      <h2>Village life</h2>
+      <p class="say"><b>Hoji:</b>Every village has a tea house, a hot spring and a cat on a cushion. I checked. Twice.</p>
+      <p class="lead">Between the stages, six villages to wander: every door opens, every cat can be petted, and the locals have opinions.</p>
     </div>
   </div>
-  <div class="vgroup">
-    <h3>Short films</h3>
-    <div class="vids three">
-      <div class="vid">
-        <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>The Two Eyes</b> &middot; 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
-      </div>
-      <div class="vid">
-        <video src="vid/making_of.mp4" poster="img/making_of_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>The making of Let's Go Daruma!</b> &middot; 45 seconds. From one picture in August 2025 and a hero drawn in code, through 1,050 builds, to the game today.</p>
-      </div>
-      <div class="vid">
-        <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
-        <p><b>Every Now and Zen</b> &middot; 39 seconds. A soap opera parody: love, betrayal and a lot of meditating. It also plays on the tree house TV.</p>
-      </div>
+  <div class="vlg">
+    <article class="vc" style="--c:#c88aff">
+      <div class="pic"><img src="img/vl_madame.webp" alt="Madame Daikon at her table with her crystal ball" loading="lazy"></div>
+      <h3>Madame Daikon</h3><p class="role">Seer of all seven villages (there are six)</p>
+      <p>Her ball came from a market stall and her spirit guide is a radish. She is a complete phony, until the real spirits cut in mid-reading with true advice for exactly where you are in your journey. Then she spooks herself silly. Find her FORTUNES shop in every village.</p>
+    </article>
+    <article class="vc" style="--c:#ff5ae8">
+      <div class="pic"><img src="img/vl_drum.webp" alt="The lion dance drum" loading="lazy"></div>
+      <h3>The Lion Drum</h3><p class="role">Rhythm game &middot; in every dojo</p>
+      <p>Hit the arrows on the beat, mash the gold bars, hold the pink ones, and climb from EASY to HARD. The old master in headphones keeps time. Loudly.</p>
+    </article>
+    <article class="vc" style="--c:#f2b632">
+      <div class="pic"><img class="px" src="img/vl_sage.webp" alt="The Monkey Sage meditating on his rock" loading="lazy"></div>
+      <h3>The Monkey Sage</h3><p class="role">Grand Sage of Monkey Island (not the Monkey King)</p>
+      <p>Three hundred years on the same rock, he says. The rock says forty. His wisdom can only be knocked loose: bop him on the head for another lesson, mostly about bananas. Ten little coins hang over his head. Rumour says there is something golden.</p>
+    </article>
+  </div>
+  <div class="vl2">
+    <div class="vbox">
+      <h3>The sauna regulars</h3>
+      <p>Far left of every village: hot pools, a shower hut and a sauna where eight locals never leave the benches. Keep the heat in the green and they look comfy. Too hot and they puff and turn red. Too cold and they shiver. In Yurei Village the regulars are ghosts.</p>
+      <div class="bath"><img src="img/vl_bath_m0.webp" alt="" loading="lazy"><img src="img/vl_bath_f0.webp" alt="" loading="lazy"><img src="img/vl_bath_m1.webp" alt="" loading="lazy"><img src="img/vl_bath_f1.webp" alt="" loading="lazy"><img src="img/vl_bath_m2.webp" alt="" loading="lazy"><img src="img/vl_bath_f2.webp" alt="" loading="lazy"><img src="img/vl_bath_m3.webp" alt="" loading="lazy"><img src="img/vl_bath_f3.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="vbox">
+      <h3>Village animals</h3>
+      <p>Cats nap on cushions, shibas and huskies follow you around, hens peck, the rooster struts, monkeys hop through Vine Hollow and a yak stands in the snow at Himalaya Pass looking unimpressed. Pet them. They like it. Mostly.</p>
+      <div class="ani"><img src="img/vl_a_dog0_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_cat0_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_hen1_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_chick_walk.webp" alt="" loading="lazy" style="height:30px"><img src="img/vl_a_rooster_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_monkey_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_dog3_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_yak.webp" alt="" loading="lazy" style="height:84px"></div>
     </div>
   </div>
+</div></section>
+
+<section data-k="蛙" style="--k:'蛙'" class="band frogs" id="frog-cousins"><div class="in">
+  <div class="ftop">
+    <div>
+      <div class="sh">
+        <div class="who"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin, holding a goldfish" loading="lazy"></div>
+        <div>
+          <h2>The Frog Cousins</h2>
+          <p class="say"><b>Raja:</b>Fresh fish, top coin! Come and see us at the koi pond in every village.</p>
+          <p class="lead">Five frogs, five villages, one family business: fish.</p>
+        </div>
+      </div>
+      <p class="tale">For ninety-nine years, <b>Grandpa Gamaguchi</b> ran the only fish stall in the land. When he finally retired to a quiet lily pad, he couldn't decide which grandchild should take over, so he gave every one of them a pond.</p>
+      <p class="tale">Now five cousins run five fish markets, one at the koi pond at the bottom of every village, and each one insists theirs is the best. They pay top coin for anything you catch, tell terrible jokes for free, and send each other letters by carrier koi. Bring them a Golden Koi and watch their eyes bulge. Bring them a Dragon Koi and catch them before they faint.</p>
+    </div>
+    <div class="vid">
+      <video src="vid/frog_cousins.mp4" poster="img/frog_cousins_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Frog Cousins Fish Markets</b> · commercial, 10 seconds</p>
+    </div>
+  </div>
+  <div class="fgrid">
+    <article class="fc" style="--c:#f2b632">
+      <div class="pic"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Raja</h3><p class="role">Kingdom Bazaar · goldfish</p><p>The showman of the family. Wears his jewelled turban to bed, winks at every customer and pays for your fish with a flourish.</p></div>
+    </article>
+    <article class="fc" style="--c:#7cc472">
+      <div class="pic"><img src="img/frogfull_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Moss</h3><p class="role">Vine Hollow · carp</p><p>So relaxed he chews on a leaf all day. He has never once hurried, not even for a Golden Koi. Especially not for a Golden Koi.</p></div>
+    </article>
+    <article class="fc" style="--c:#e8624a">
+      <div class="pic"><img src="img/frogfull_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Hong</h3><p class="role">Three Kingdoms Market · red koi</p><p>The loudest frog in three kingdoms. He shouts every price, every joke and every "ribbit". He means well. Loudly.</p></div>
+    </article>
+    <article class="fc" style="--c:#a8dcf5">
+      <div class="pic"><img src="img/frogfull_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Yuki</h3><p class="role">Himalaya Pass · kohaku koi</p><p>Always a little cold, never without his scarf. Swears the pond is warmer than it looks. Has knitted a scarf for every cousin; nobody wears them.</p></div>
+    </article>
+    <article class="fc" style="--c:#a98bd6">
+      <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section data-k="霊" style="--k:'霊'" class="band ghost" id="ghost-town"><div class="in">
+  <div class="sh">
+    <div class="who ghosts"><img class="gh" src="img/sig_ghost_m.webp" style="height:100%;animation-delay:-0.0s" alt="A ghost man with a topknot and headband" loading="lazy"><img class="gh" src="img/sig_ghost_f.webp" style="height:93%;animation-delay:-0.8s" alt="A ghost woman with long black hair and a red bow" loading="lazy"><img class="gh" src="img/sig_ghost_k.webp" style="height:86%;animation-delay:-1.6s" alt="A ghost kid holding a red lantern" loading="lazy"><img class="gh" src="img/sig_ghost_e.webp" style="height:100%;animation-delay:-2.4s" alt="A old ghost with a long white beard and a blue flame" loading="lazy"></div>
+    <div>
+      <h2>Ghost Town</h2>
+      <p class="say"><b>Ghost:</b>Booo... sorry, force of habit. Welcome to Yurei Village! Population: technically zero.</p>
+      <p class="lead">On the road to Hungry Ghost Hollow lies a village where it is always midnight. Everyone floats, everyone glows, and nobody can hold a coin, so please slide them over gently.</p>
+    </div>
+  </div>
+  <div class="gt">
+    <ul class="gtl">
+      <li><b>Lucky Ghost</b><span>The village arcade. Neon, lanterns and a ghost mascot who is very excited to see you. Win tickets, trade them for prizes. Boo!</span></li>
+      <li><b>Grave Whack</b><span>Ghosts pop out of the graves. Whack the naughty red-eyed ones, grab the gold ones, and do NOT whack the friendly lantern ghosts. They bruise easily.</span></li>
+      <li><b>Sleepy Inn</b><span>Warm tea for the living, and a coffin-bed for 100 coins. Very comfy. Dreams included.</span></li>
+      <li><b>Soul Food Stall</b><span>Dumplings made of steam, ginger and regret.</span></li>
+      <li><b>Ghost tales</b><span>"I died of embarrassment in the year 1403. I am still not over it." Talk to everyone; the locals have had centuries to work on their stories.</span></li>
+    </ul>
+    <div class="gtg">
+      <figure><img src="img/yurei_street.webp" alt="The hero among glowing ghost villagers in Yurei Village" loading="lazy"><figcaption>Do not mind the glowing. We are all very well lit.</figcaption></figure>
+      <figure><img src="img/yurei_grave.webp" alt="Grave Whack: a hammer over rows of graves as ghosts pop up" loading="lazy"><figcaption>Grave Whack: spare the orange ones!</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section data-k="宝" style="--k:'宝'" class="band waves" id="souvenirs"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
+    <div>
+      <h2>Souvenirs</h2>
+      <p class="say"><b>Hoji:</b>Thirteen treasures are hidden along the road east. Find them all and... well. You'll see.</p>
+      <p class="lead">Each one waits in a stage: up a tall tree, behind a cracked cave wall or on a high ledge. Bring them home to the Souvenir Lodge and they sit on your shelves.</p>
+    </div>
+  </div>
+  <div class="souvs clip" id="slist">
+    <article class="sv">
+      <div class="art"><span class="no">1</span><img src="img/souv_daruma.webp" width="110" height="110" alt="White Daruma Doll" loading="lazy"></div>
+      <h3>White Daruma Doll</h3>
+      <p class="where">Crane Meadow &middot; at the top of a tall tree</p>
+      <p>Blank eyes, waiting for a wish. Paint in one eye when you make it, the other when it comes true. He has been waiting a while.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">2</span><img src="img/souv_cat.webp" width="101" height="139" alt="Lucky Money Cat" loading="lazy"></div>
+      <h3>Lucky Money Cat</h3>
+      <p class="where">Crane Meadow &middot; behind a cracked cave wall</p>
+      <p>One paw up, forever waving customers in. The shopkeepers of Kingdom Bazaar swear by him. He swears by coins.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">3</span><img src="img/souv_bagua.webp" width="120" height="120" alt="Bagua Mirror" loading="lazy"></div>
+      <h3>Bagua Mirror</h3>
+      <p class="where">Crane Meadow &middot; on a high ledge</p>
+      <p>Eight sides, eight trigrams, and no bad luck allowed through the door. Hang it facing out. Never at the neighbours.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">4</span><img src="img/souv_shrine.webp" width="125" height="115" alt="Mini Shinto Shrine" loading="lazy"></div>
+      <h3>Mini Shinto Shrine</h3>
+      <p class="where">Snake Hollow &middot; at the top of a tall tree</p>
+      <p>A very small god lives here. Very quiet. Leave him a grain of rice and a polite bow; he notices.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">5</span><img src="img/souv_gong.webp" width="144" height="130" alt="Mini Bronze Gong" loading="lazy"></div>
+      <h3>Mini Bronze Gong</h3>
+      <p class="where">Snake Hollow &middot; behind a cracked cave wall</p>
+      <p>BONNNG! Struck once at dawn by a monk who wanted everyone else to be awake too. The neighbours love it.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">6</span><img src="img/souv_fan.webp" width="202" height="130" alt="Decorative Fan" loading="lazy"></div>
+      <h3>Decorative Fan</h3>
+      <p class="where">Snake Hollow &middot; on a high ledge</p>
+      <p>Plum blossoms and gold leaf. In most hands it cools a summer afternoon. In Hime's hands it is a weapon.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">7</span><img src="img/souv_kungfu.webp" width="101" height="158" alt="Kung Fu Master Figure" loading="lazy"></div>
+      <h3>Kung Fu Master Figure</h3>
+      <p class="where">Bamboo After Dark &middot; at the top of a tall tree</p>
+      <p>An old master frozen on one leg in crane stance. He has held the pose for three hundred years and still won't say why.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">8</span><img src="img/souv_noodle.webp" width="120" height="125" alt="Steaming Noodle Bowl" loading="lazy"></div>
+      <h3>Steaming Noodle Bowl</h3>
+      <p class="where">Bamboo After Dark &middot; behind a cracked cave wall</p>
+      <p>Still hot, somehow. Do not ask how. Do not ask Hime either; she will only make you another bowl.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">9</span><img src="img/souv_tea.webp" width="125" height="86" alt="Tea Set" loading="lazy"></div>
+      <h3>Tea Set</h3>
+      <p class="where">Bamboo After Dark &middot; on a high ledge</p>
+      <p>For guests who stay a long, long time. Hoji says the wisdom is in the second cup. The third cup is just tea.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">10</span><img src="img/souv_sword.webp" width="144" height="91" alt="Samurai Sword" loading="lazy"></div>
+      <h3>Samurai Sword</h3>
+      <p class="where">Stone Tiger Temple &middot; behind a cracked cave wall</p>
+      <p>Folded a thousand times, polished a thousand more. For display only. Mostly.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">11</span><img src="img/souv_nunchaku.webp" width="101" height="125" alt="Nunchucks" loading="lazy"></div>
+      <h3>Nunchucks</h3>
+      <p class="where">Stone Tiger Temple &middot; at the top of a tall tree</p>
+      <p>Whirl carefully. Ask Hoji about his forehead.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">12</span><img src="img/souv_tv.webp" width="187" height="154" alt="TV & Game Console" loading="lazy"></div>
+      <h3>TV & Game Console</h3>
+      <p class="where">Hungry Ghost Hollow &middot; behind a cracked cave wall</p>
+      <p>Press START to avoid meditation. Some say this little console can do more than it lets on...</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">13</span><img src="img/souv_incense.webp" width="101" height="245" alt="Burning Incense" loading="lazy"></div>
+      <h3>Burning Incense</h3>
+      <p class="where">Hungry Ghost Hollow &middot; at the top of a tall tree</p>
+      <p>Smells like inner peace and sandalwood. Burns for exactly as long as your patience does.</p>
+    </article>
+    <div class="secret">
+    <div class="lock" aria-hidden="true">?</div>
+    <div><b>Collect all 13 and an incredibly awesome secret unlocks.</b><span>We're not saying what it is. Only that it is big, it is worth every tree you climb, and nobody who has found it has put it down since.</span></div>
+    <div class="tally" aria-hidden="true"><span>13</span>souvenirs</div>
+  </div>
+  </div>
+  <button class="more" type="button" data-for="slist">Show all 13</button>
+</div></section>
+
+<section data-k="妖" style="--k:'妖'" class="band" id="bestiary"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"><img class="sig doll" src="img/sig_doll_snake.webp" alt="The Snake Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>Bestiary</h2>
+      <p class="say"><b>Snake Master:</b>Sssso many troublemakers on the road east. Here are my notesss. Mossstly accurate.</p>
+      <p class="lead">Yokai, oni and other troublemakers. Field notes are not entirely serious.</p>
+    </div>
+  </div>
+  <div class="beasts clip" id="blist"></div>
+  <button class="more" type="button" data-for="blist">Show all 31</button>
+</div></section>
+
+<div class="cutin l" style="--c:#a86aff;--px:22%" aria-hidden="false"><div class="ci"><div><q>I was in your shadow the whole fight.</q><cite>PANTHER</cite></div><img src="img/zfp_panther.webp" alt="PANTHER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="画" style="--k:'画'" class="band waves" id="screens"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_panther.webp" alt="The Panther Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>Screenshots</h2>
+      <p class="say"><b>Panther Master:</b>Look closely. I see everything, even in the dark.</p>
+      <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
+    </div>
+  </div>
+  <div class="carnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+  <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
 </div></section>
 
 <section data-k="禅" style="--k:'禅'" class="band zf" id="zen-fighters"><div class="in">
+  <p class="part">PART TWO &middot; THE ARCADE FIGHTING GAME</p>
   <div class="sh">
     <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"><img class="sig doll" src="img/sig_doll_monkey.webp" alt="The Monkey King's Sigma animal Daruma doll" loading="lazy"></div>
     <div>
@@ -566,7 +791,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma!</p>
       <ul class="pts">
-        <li><b>11</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him) and three new challengers, <span style="color:#5ae8ff;font-weight:800">DJ Grandpa</span>, <span style="color:#ffc84a;font-weight:800">Queen Padma</span> and the <span style="color:#ffd23a;font-weight:800">Lucky Cat</span>, playable from the start.</span></li>
+        <li><b>11</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him), DJ Grandpa, Queen Padma and the Lucky Cat.</span></li>
         <li><b>12</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple, Sunset Beach, the Palace Balcony, the neon Disco Dojo and Kitty's Dreamland. Fight by day, at golden hour or under the moon, with real-time light on every fighter and stone lanterns, Daruma statues and candles you can smash.</span></li>
         <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
         <li><b>&#9775;</b><span><i>Real moves.</i> Chain punches and kicks into combos and cancel them into specials. Throw the Zen Wave, pull your opponent into HUNDRED FISTS and HUNDRED KICKS, double jump, air stomp and THROW. Win the match and you turn into your doll. Ommm.</span></li>
@@ -680,7 +905,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <article class="rs-card" id="fighter-djg" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8">
     <div class="rs-art"><img class="rs-por" src="img/zfp_djg.webp" alt="DJ Grandpa, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_djg.webp" alt="DJ Grandpa's Sigma Daruma doll" loading="lazy"></div>
     <div class="rs-tx">
-      <p class="rs-tag">FIGHTER 09 / 11 &middot; GRANDMASTER<span class="bdg">NEW</span></p>
+      <p class="rs-tag">FIGHTER 09 / 11 &middot; GRANDMASTER</p>
       <h3 class="rs-name">DJ Grandpa</h3>
       <p class="rs-style">Turntable Tai Chi</p>
       <p class="rs-bio">Seventy years of kung fu, seven of DJing. His Zen Wave is an arrow off the Lion Drum, his Bass Drop ends a 13-hit combo, and when he jumps, up, up, he flies. Then the beat drops. So do you. <a class="rs-trl" href="#new-challenger">&#9654; Watch his trailer</a></p>
@@ -692,7 +917,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <article class="rs-card" id="fighter-padma" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a">
     <div class="rs-art"><img class="rs-por" src="img/zfp_padma.webp" alt="Queen Padma, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_padma.webp" alt="Queen Padma's Sigma Daruma doll" loading="lazy"></div>
     <div class="rs-tx">
-      <p class="rs-tag">FIGHTER 10 / 11 &middot; ARCHER<span class="bdg">NEW</span></p>
+      <p class="rs-tag">FIGHTER 10 / 11 &middot; ARCHER</p>
       <h3 class="rs-name">Queen Padma</h3>
       <p class="rs-style">Royal Lotus Archery</p>
       <p class="rs-bio">Daruma&#x27;s mother followed her son&#x27;s footsteps east, bow drawn. She looses a Flaming Lotus that bursts into petals, fires her charged Zen Wave straight off the bow, and her Lotus Parry sends punches flying and arrows home to whoever threw them.</p>
@@ -704,7 +929,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <article class="rs-card" id="fighter-cat" data-id="cat" style="--c:#ffd23a;--c2:#ff8a1a">
     <div class="rs-art"><img class="rs-por" src="img/zfp_cat.webp" alt="Lucky Cat, painted portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_cat.webp" alt="Lucky Cat's Sigma Daruma doll" loading="lazy"></div>
     <div class="rs-tx">
-      <p class="rs-tag">FIGHTER 11 / 11 &middot; LUCKY CHARM<span class="bdg">NEW</span></p>
+      <p class="rs-tag">FIGHTER 11 / 11 &middot; LUCKY CHARM</p>
       <h3 class="rs-name">Lucky Cat</h3>
       <p class="rs-style">Beckoning Paw Kung Fu</p>
       <p class="rs-bio">The porcelain money cat from the shop counter jumped down, still waving. He hops from pose to pose like the statue he is, throws gold coins instead of Zen Waves, and his Lucky Koban bursts like a treasure chest. He meows. A lot.</p>
@@ -714,114 +939,65 @@ footer img{width:44px;height:44px;border-radius:10px}
     </div>
   </article>
     </div>
-    <div class="rs-grid" role="tablist" aria-label="Zen Fighters roster"><button class="rs-tile" type="button" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a" aria-label="Daruma"><img src="img/zfp_daruma.webp" alt="" loading="lazy"><span>Daruma</span></button><button class="rs-tile" type="button" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff" aria-label="Hime"><img src="img/zfp_hime.webp" alt="" loading="lazy"><span>Hime</span></button><button class="rs-tile" type="button" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8" aria-label="Hoji"><img src="img/zfp_hoji.webp" alt="" loading="lazy"><span>Hoji</span></button><button class="rs-tile" type="button" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8" aria-label="Crane"><img src="img/zfp_eagle.webp" alt="" loading="lazy"><span>Crane</span></button><button class="rs-tile" type="button" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a" aria-label="Snake"><img src="img/zfp_cobra.webp" alt="" loading="lazy"><span>Snake</span></button><button class="rs-tile" type="button" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a" aria-label="Panther"><img src="img/zfp_panther.webp" alt="" loading="lazy"><span>Panther</span></button><button class="rs-tile" type="button" data-id="tiger" style="--c:#ffb020;--c2:#c85a10" aria-label="Tiger"><img src="img/zfp_tiger.webp" alt="" loading="lazy"><span>Tiger</span></button><button class="rs-tile" type="button" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Monkey King"><img src="img/zfp_monkey.webp" alt="" loading="lazy"><span>Monkey King</span><span class="bdg">BOSS</span></button><button class="rs-tile" type="button" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8" aria-label="DJ Grandpa"><img src="img/zfp_djg.webp" alt="" loading="lazy"><span>DJ Grandpa</span><span class="bdg">NEW</span></button><button class="rs-tile" type="button" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a" aria-label="Queen Padma"><img src="img/zfp_padma.webp" alt="" loading="lazy"><span>Queen Padma</span><span class="bdg">NEW</span></button><button class="rs-tile" type="button" data-id="cat" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Lucky Cat"><img src="img/zfp_cat.webp" alt="" loading="lazy"><span>Lucky Cat</span><span class="bdg">NEW</span></button></div>
+    <div class="rs-grid" role="tablist" aria-label="Zen Fighters roster"><button class="rs-tile" type="button" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a" aria-label="Daruma"><img src="img/zfp_daruma.webp" alt="" loading="lazy"><span>Daruma</span></button><button class="rs-tile" type="button" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff" aria-label="Hime"><img src="img/zfp_hime.webp" alt="" loading="lazy"><span>Hime</span></button><button class="rs-tile" type="button" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8" aria-label="Hoji"><img src="img/zfp_hoji.webp" alt="" loading="lazy"><span>Hoji</span></button><button class="rs-tile" type="button" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8" aria-label="Crane"><img src="img/zfp_eagle.webp" alt="" loading="lazy"><span>Crane</span></button><button class="rs-tile" type="button" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a" aria-label="Snake"><img src="img/zfp_cobra.webp" alt="" loading="lazy"><span>Snake</span></button><button class="rs-tile" type="button" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a" aria-label="Panther"><img src="img/zfp_panther.webp" alt="" loading="lazy"><span>Panther</span></button><button class="rs-tile" type="button" data-id="tiger" style="--c:#ffb020;--c2:#c85a10" aria-label="Tiger"><img src="img/zfp_tiger.webp" alt="" loading="lazy"><span>Tiger</span></button><button class="rs-tile" type="button" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Monkey King"><img src="img/zfp_monkey.webp" alt="" loading="lazy"><span>Monkey King</span><span class="bdg">BOSS</span></button><button class="rs-tile" type="button" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8" aria-label="DJ Grandpa"><img src="img/zfp_djg.webp" alt="" loading="lazy"><span>DJ Grandpa</span></button><button class="rs-tile" type="button" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a" aria-label="Queen Padma"><img src="img/zfp_padma.webp" alt="" loading="lazy"><span>Queen Padma</span></button><button class="rs-tile" type="button" data-id="cat" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Lucky Cat"><img src="img/zfp_cat.webp" alt="" loading="lazy"><span>Lucky Cat</span></button></div>
   </div>
   <div class="zgrid" id="zlist"></div>
 </div></section>
 
 <div class="cutin l" style="--c:#ff7ad8;--px:22%" aria-hidden="false"><div class="ci"><div><q>A princess bows to no one. Least of all to you.</q><cite>HIME</cite></div><img src="img/zfp_hime.webp" alt="HIME" loading="lazy" width="560" height="669"></div></div>
-<section data-k="話" style="--k:'話'" class="band waves" id="story"><div class="in story">
-  <div class="doll"><img src="img/doll_daruma.webp" alt="A red Daruma doll"></div>
-  <div>
-    <h2>The story</h2>
-    <div class="scroll">
-      <p>Long ago, in a kingdom beyond the western edge of Asia, a prince was born. His wide blue eyes and big smile made everyone happy. His name was Daruma.</p>
-      <p>Daruma loved to meditate. He also loved climbing trees. He was a very busy prince.</p>
-      <p>Then one day, in a nearby forest, a tree fell. CRACK! The sound carried a question: does a falling tree make a sound if nobody hears it?</p>
-      <p>More questions came. What is the sound of one hand? Who am I? When am I? His calm was gone. His trusty bo staff, however, was still around.</p>
-      <p>So Daruma packed a little bundle, grabbed his staff, and walked east toward the rising sun to find the answers.</p>
-    </div>
-    <div class="koans"><span>An empty cup can hold new tea.</span><span>Fall seven times, rise eight.</span><span>Nine years of sitting.</span></div>
-  </div>
-</div></section>
-
-<section data-k="勇" style="--k:'勇'" class="band" id="heroes"><div class="in">
+<section data-k="映" style="--k:'映'" class="band" id="videos"><div class="in">
   <div class="sh">
-    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"><img class="sig" src="img/sig_daruma_med.webp" alt="Daruma meditating, in the Sigma style" loading="lazy"></div>
+    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
     <div>
-      <h2>Three heroes</h2>
-      <p class="say"><b>Daruma:</b>Pick one of us, or pick two and swap whenever you like. Each of us turns into a Daruma doll, too.</p>
-      <p class="lead">The Sigma heroes: play as Daruma, Hoji or Hime, or take two along with Solo Swap and switch between them any time.</p>
+      <h2>See it move</h2>
+      <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
+      <p class="lead">Real gameplay, a trailer, the commercials and the short films.</p>
     </div>
   </div>
-  <div class="heroes">
-    <article class="hc" style="--c:#7cc6f7">
-      <div class="pic"><img class="full" src="img/g_daruma_idle.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
-      <div class="tx">
-        <h3>Daruma</h3>
-        <p class="role">Bo staff master</p>
-        <p>The prince with too many questions. He walks east with a bundle and a staff, and every animal he beats teaches him a new move.</p>
+  <div class="vgroup" id="new-challenger">
+    <div class="vids lead2">
+      <div class="vid dj">
+        <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>DJ Grandpa&#39;s trailer</b> &middot; 80 seconds of Zen Fighters: drum arrows, parries, the Bass Drop and a super that rains arrows.</p>
       </div>
-    </article>
-    <article class="hc" style="--c:#f2b632">
-      <div class="pic"><img class="full" src="img/g_hoji_idle.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
-      <div class="tx">
-        <h3>Hoji</h3>
-        <p class="role">Tea-sipping master · Easy mode</p>
-        <p>Never goes anywhere without his teapot. Easy mode hero for a calmer journey. Ask him about his forehead.</p>
+      <div class="vid">
+        <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
       </div>
-    </article>
-    <article class="hc" style="--c:#f5a6c8">
-      <div class="pic"><img class="full" src="img/g_hime_idle.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
-      <div class="tx">
-        <h3>Hime</h3>
-        <p class="role">Sweet bo master</p>
-        <p>Kind, quick and very good with a staff. Her smile is soft. Her bo is not.</p>
+    </div>
+  </div>
+  <div class="vgroup">
+    <h3>Commercials</h3>
+    <div class="vids ads">
+      <div class="vid">
+        <video src="vid/reel_en.mp4" poster="img/reel_en_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Commercial</b> &middot; English</p>
       </div>
-    </article>
-  </div>
-</div></section>
-
-
-<section data-k="技" style="--k:'技'" class="band waves" id="masters"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_crane.webp" alt="The Crane Master's Sigma animal Daruma doll" loading="lazy"></div>
-    <div>
-      <h2>The animal masters</h2>
-      <p class="say"><b>Crane Master:</b>Each of us guards a stage. Ask us a question we cannot answer, and we will teach you our style.</p>
-      <p class="lead">Every stage ends with a master. This is how Kung Fu began. Probably.</p>
+      <div class="vid">
+        <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Reklam</b> &middot; T&uuml;rk&ccedil;e</p>
+      </div>
+      <div class="vid wide">
+        <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Hime's Noodle Hut</b> &middot; 10 seconds. Even the animal masters can't resist a bowl.</p>
+      </div>
     </div>
   </div>
-  <div class="masters" id="mlist"></div>
-</div></section>
-
-<div class="cutin" style="--c:#ffb020;--px:78%" aria-hidden="false"><div class="ci"><div><q>ROAR! Come back when you have earned your stripes!</q><cite>TIGER</cite></div><img src="img/zfp_tiger.webp" alt="TIGER" loading="lazy" width="560" height="669"></div></div>
-<section data-k="村" style="--k:'村'" class="band waves" id="village-life"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji" loading="lazy"><img class="sig doll" src="img/sig_hoji_med.webp" alt="Hoji meditating" loading="lazy"></div>
-    <div>
-      <h2>Village life</h2>
-      <p class="say"><b>Hoji:</b>Every village has a tea house, a hot spring and a cat on a cushion. I checked. Twice.</p>
-      <p class="lead">Between the stages, six villages to wander: every door opens, every cat can be petted, and the locals have opinions.</p>
-    </div>
-  </div>
-  <div class="vlg">
-    <article class="vc" style="--c:#c88aff">
-      <div class="pic"><img src="img/vl_madame.webp" alt="Madame Daikon at her table with her crystal ball" loading="lazy"></div>
-      <h3>Madame Daikon</h3><p class="role">Seer of all seven villages (there are six)</p>
-      <p>Her ball came from a market stall and her spirit guide is a radish. She is a complete phony, until the real spirits cut in mid-reading with true advice for exactly where you are in your journey. Then she spooks herself silly. Find her FORTUNES shop in every village.</p>
-    </article>
-    <article class="vc" style="--c:#ff5ae8">
-      <div class="pic duo"><img src="img/vl_dj_happy.webp" alt="DJ Grandpa dancing" loading="lazy"><img src="img/vl_drum.webp" alt="The lion dance drum" loading="lazy"></div>
-      <h3>DJ Grandpa and the Lion Drum</h3><p class="role">Dojo master · Lion Drum champion</p>
-      <p>Sixty years the strictest master in the land, until he found a pair of headphones. Now he teaches kung fu on a lion dance drum under a disco ball. Hit the arrows on the beat, mash the gold bars, hold the pink ones. Now he is a Zen Fighter too.</p>
-    </article>
-    <article class="vc" style="--c:#f2b632">
-      <div class="pic"><img class="px" src="img/vl_sage.webp" alt="The Monkey Sage meditating on his rock" loading="lazy"></div>
-      <h3>The Monkey Sage</h3><p class="role">Grand Sage of Monkey Island (not the Monkey King)</p>
-      <p>Three hundred years on the same rock, he says. The rock says forty. His wisdom can only be knocked loose: bop him on the head for another lesson, mostly about bananas. Ten little coins hang over his head. Rumour says there is something golden.</p>
-    </article>
-  </div>
-  <div class="vl2">
-    <div class="vbox">
-      <h3>The sauna regulars</h3>
-      <p>Far left of every village: hot pools, a shower hut and a sauna where eight locals never leave the benches. Keep the heat in the green and they look comfy. Too hot and they puff and turn red. Too cold and they shiver. In Yurei Village the regulars are ghosts.</p>
-      <div class="bath"><img src="img/vl_bath_m0.webp" alt="" loading="lazy"><img src="img/vl_bath_f0.webp" alt="" loading="lazy"><img src="img/vl_bath_m1.webp" alt="" loading="lazy"><img src="img/vl_bath_f1.webp" alt="" loading="lazy"><img src="img/vl_bath_m2.webp" alt="" loading="lazy"><img src="img/vl_bath_f2.webp" alt="" loading="lazy"><img src="img/vl_bath_m3.webp" alt="" loading="lazy"><img src="img/vl_bath_f3.webp" alt="" loading="lazy"></div>
-    </div>
-    <div class="vbox">
-      <h3>Village animals</h3>
-      <p>Cats nap on cushions, shibas and huskies follow you around, hens peck, the rooster struts, monkeys hop through Vine Hollow and a yak stands in the snow at Himalaya Pass looking unimpressed. Pet them. They like it. Mostly.</p>
-      <div class="ani"><img src="img/vl_a_dog0_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_cat0_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_hen1_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_chick_walk.webp" alt="" loading="lazy" style="height:30px"><img src="img/vl_a_rooster_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_monkey_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_dog3_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_yak.webp" alt="" loading="lazy" style="height:84px"></div>
+  <div class="vgroup">
+    <h3>Short films</h3>
+    <div class="vids three">
+      <div class="vid">
+        <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The Two Eyes</b> &middot; 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/making_of.mp4" poster="img/making_of_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The making of Let's Go Daruma!</b> &middot; 45 seconds. From one picture in August 2025 and a hero drawn in code, through 1,050 builds, to the game today.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Every Now and Zen</b> &middot; 39 seconds. A soap opera parody: love, betrayal and a lot of meditating. It also plays on the tree house TV.</p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -853,223 +1029,13 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<section data-k="蛙" style="--k:'蛙'" class="band frogs" id="frog-cousins"><div class="in">
-  <div class="ftop">
-    <div>
-      <div class="sh">
-        <div class="who"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin, holding a goldfish" loading="lazy"></div>
-        <div>
-          <h2>The Frog Cousins</h2>
-          <p class="say"><b>Raja:</b>Fresh fish, top coin! Come and see us at the koi pond in every village.</p>
-          <p class="lead">Five frogs, five villages, one family business: fish.</p>
-        </div>
-      </div>
-      <p class="tale">For ninety-nine years, <b>Grandpa Gamaguchi</b> ran the only fish stall in the land. When he finally retired to a quiet lily pad, he couldn't decide which grandchild should take over, so he gave every one of them a pond.</p>
-      <p class="tale">Now five cousins run five fish markets, one at the koi pond at the bottom of every village, and each one insists theirs is the best. They pay top coin for anything you catch, tell terrible jokes for free, and send each other letters by carrier koi. Bring them a Golden Koi and watch their eyes bulge. Bring them a Dragon Koi and catch them before they faint.</p>
-    </div>
-    <div class="vid">
-      <video src="vid/frog_cousins.mp4" poster="img/frog_cousins_poster.jpg" controls playsinline preload="metadata"></video>
-      <p><b>Frog Cousins Fish Markets</b> · commercial, 10 seconds</p>
-    </div>
-  </div>
-  <div class="fgrid">
-    <article class="fc" style="--c:#f2b632">
-      <div class="pic"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
-      <div class="tx"><h3>Raja</h3><p class="role">Kingdom Bazaar · goldfish</p><p>The showman of the family. Wears his jewelled turban to bed, winks at every customer and pays for your fish with a flourish.</p></div>
-    </article>
-    <article class="fc" style="--c:#7cc472">
-      <div class="pic"><img src="img/frogfull_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
-      <div class="tx"><h3>Moss</h3><p class="role">Vine Hollow · carp</p><p>So relaxed he chews on a leaf all day. He has never once hurried, not even for a Golden Koi. Especially not for a Golden Koi.</p></div>
-    </article>
-    <article class="fc" style="--c:#e8624a">
-      <div class="pic"><img src="img/frogfull_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
-      <div class="tx"><h3>Hong</h3><p class="role">Three Kingdoms Market · red koi</p><p>The loudest frog in three kingdoms. He shouts every price, every joke and every "ribbit". He means well. Loudly.</p></div>
-    </article>
-    <article class="fc" style="--c:#a8dcf5">
-      <div class="pic"><img src="img/frogfull_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
-      <div class="tx"><h3>Yuki</h3><p class="role">Himalaya Pass · kohaku koi</p><p>Always a little cold, never without his scarf. Swears the pond is warmer than it looks. Has knitted a scarf for every cousin; nobody wears them.</p></div>
-    </article>
-    <article class="fc" style="--c:#a98bd6">
-      <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
-      <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
-    </article>
-  </div>
-</div></section>
-
-<section data-k="霊" style="--k:'霊'" class="band ghost" id="ghost-town"><div class="in">
-  <div class="sh">
-    <div class="who ghosts"><img class="gh" src="img/sig_ghost_m.webp" style="height:100%;animation-delay:-0.0s" alt="A ghost man with a topknot and headband" loading="lazy"><img class="gh" src="img/sig_ghost_f.webp" style="height:93%;animation-delay:-0.8s" alt="A ghost woman with long black hair and a red bow" loading="lazy"><img class="gh" src="img/sig_ghost_k.webp" style="height:86%;animation-delay:-1.6s" alt="A ghost kid holding a red lantern" loading="lazy"><img class="gh" src="img/sig_ghost_e.webp" style="height:100%;animation-delay:-2.4s" alt="A old ghost with a long white beard and a blue flame" loading="lazy"></div>
-    <div>
-      <h2>Ghost Town</h2>
-      <p class="say"><b>Ghost:</b>Booo... sorry, force of habit. Welcome to Yurei Village! Population: technically zero.</p>
-      <p class="lead">On the road to Hungry Ghost Hollow lies a village where it is always midnight. Everyone floats, everyone glows, and nobody can hold a coin, so please slide them over gently.</p>
-    </div>
-  </div>
-  <div class="gt">
-    <ul class="gtl">
-      <li><b>Lucky Ghost</b><span>The village arcade. Neon, lanterns and a ghost mascot who is very excited to see you. Win tickets, trade them for prizes. Boo!</span></li>
-      <li><b>Grave Whack</b><span>Ghosts pop out of the graves. Whack the naughty red-eyed ones, grab the gold ones, and do NOT whack the friendly lantern ghosts. They bruise easily.</span></li>
-      <li><b>Sleepy Inn</b><span>Warm tea for the living, and a coffin-bed for 100 coins. Very comfy. Dreams included.</span></li>
-      <li><b>Soul Food Stall</b><span>Dumplings made of steam, ginger and regret.</span></li>
-      <li><b>Ghost tales</b><span>"I died of embarrassment in the year 1403. I am still not over it." Talk to everyone; the locals have had centuries to work on their stories.</span></li>
-    </ul>
-    <div class="gtg">
-      <figure><img src="img/yurei_street.webp" alt="The hero among glowing ghost villagers in Yurei Village" loading="lazy"><figcaption>Do not mind the glowing. We are all very well lit.</figcaption></figure>
-      <figure><img src="img/yurei_grave.webp" alt="Grave Whack: a hammer over rows of graves as ghosts pop up" loading="lazy"><figcaption>Grave Whack: spare the orange ones!</figcaption></figure>
-    </div>
-  </div>
-</div></section>
-
-<div class="cutin l" style="--c:#a86aff;--px:22%" aria-hidden="false"><div class="ci"><div><q>I was in your shadow the whole fight.</q><cite>PANTHER</cite></div><img src="img/zfp_panther.webp" alt="PANTHER" loading="lazy" width="560" height="669"></div></div>
-<section data-k="宝" style="--k:'宝'" class="band waves" id="souvenirs"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
-    <div>
-      <h2>Souvenirs</h2>
-      <p class="say"><b>Hoji:</b>Thirteen treasures are hidden along the road east. Find them all and... well. You'll see.</p>
-      <p class="lead">Each one waits in a stage: up a tall tree, behind a cracked cave wall or on a high ledge. Bring them home to the Souvenir Lodge and they sit on your shelves.</p>
-    </div>
-  </div>
-  <div class="souvs clip" id="slist">
-    <article class="sv">
-      <div class="art"><span class="no">1</span><img src="img/souv_daruma.webp" width="110" height="110" alt="White Daruma Doll" loading="lazy"></div>
-      <h3>White Daruma Doll</h3>
-      <p class="where">Crane Meadow &middot; at the top of a tall tree</p>
-      <p>Blank eyes, waiting for a wish. Paint in one eye when you make it, the other when it comes true. He has been waiting a while.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">2</span><img src="img/souv_cat.webp" width="101" height="139" alt="Lucky Money Cat" loading="lazy"></div>
-      <h3>Lucky Money Cat</h3>
-      <p class="where">Crane Meadow &middot; behind a cracked cave wall</p>
-      <p>One paw up, forever waving customers in. The shopkeepers of Kingdom Bazaar swear by him. He swears by coins.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">3</span><img src="img/souv_bagua.webp" width="120" height="120" alt="Bagua Mirror" loading="lazy"></div>
-      <h3>Bagua Mirror</h3>
-      <p class="where">Crane Meadow &middot; on a high ledge</p>
-      <p>Eight sides, eight trigrams, and no bad luck allowed through the door. Hang it facing out. Never at the neighbours.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">4</span><img src="img/souv_shrine.webp" width="125" height="115" alt="Mini Shinto Shrine" loading="lazy"></div>
-      <h3>Mini Shinto Shrine</h3>
-      <p class="where">Snake Hollow &middot; at the top of a tall tree</p>
-      <p>A very small god lives here. Very quiet. Leave him a grain of rice and a polite bow; he notices.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">5</span><img src="img/souv_gong.webp" width="144" height="130" alt="Mini Bronze Gong" loading="lazy"></div>
-      <h3>Mini Bronze Gong</h3>
-      <p class="where">Snake Hollow &middot; behind a cracked cave wall</p>
-      <p>BONNNG! Struck once at dawn by a monk who wanted everyone else to be awake too. The neighbours love it.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">6</span><img src="img/souv_fan.webp" width="202" height="130" alt="Decorative Fan" loading="lazy"></div>
-      <h3>Decorative Fan</h3>
-      <p class="where">Snake Hollow &middot; on a high ledge</p>
-      <p>Plum blossoms and gold leaf. In most hands it cools a summer afternoon. In Hime's hands it is a weapon.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">7</span><img src="img/souv_kungfu.webp" width="101" height="158" alt="Kung Fu Master Figure" loading="lazy"></div>
-      <h3>Kung Fu Master Figure</h3>
-      <p class="where">Bamboo After Dark &middot; at the top of a tall tree</p>
-      <p>An old master frozen on one leg in crane stance. He has held the pose for three hundred years and still won't say why.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">8</span><img src="img/souv_noodle.webp" width="120" height="125" alt="Steaming Noodle Bowl" loading="lazy"></div>
-      <h3>Steaming Noodle Bowl</h3>
-      <p class="where">Bamboo After Dark &middot; behind a cracked cave wall</p>
-      <p>Still hot, somehow. Do not ask how. Do not ask Hime either; she will only make you another bowl.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">9</span><img src="img/souv_tea.webp" width="125" height="86" alt="Tea Set" loading="lazy"></div>
-      <h3>Tea Set</h3>
-      <p class="where">Bamboo After Dark &middot; on a high ledge</p>
-      <p>For guests who stay a long, long time. Hoji says the wisdom is in the second cup. The third cup is just tea.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">10</span><img src="img/souv_sword.webp" width="144" height="91" alt="Samurai Sword" loading="lazy"></div>
-      <h3>Samurai Sword</h3>
-      <p class="where">Stone Tiger Temple &middot; behind a cracked cave wall</p>
-      <p>Folded a thousand times, polished a thousand more. For display only. Mostly.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">11</span><img src="img/souv_nunchaku.webp" width="101" height="125" alt="Nunchucks" loading="lazy"></div>
-      <h3>Nunchucks</h3>
-      <p class="where">Stone Tiger Temple &middot; at the top of a tall tree</p>
-      <p>Whirl carefully. Ask Hoji about his forehead.</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">12</span><img src="img/souv_tv.webp" width="187" height="154" alt="TV & Game Console" loading="lazy"></div>
-      <h3>TV & Game Console</h3>
-      <p class="where">Hungry Ghost Hollow &middot; behind a cracked cave wall</p>
-      <p>Press START to avoid meditation. Some say this little console can do more than it lets on...</p>
-    </article>
-    <article class="sv">
-      <div class="art"><span class="no">13</span><img src="img/souv_incense.webp" width="101" height="245" alt="Burning Incense" loading="lazy"></div>
-      <h3>Burning Incense</h3>
-      <p class="where">Hungry Ghost Hollow &middot; at the top of a tall tree</p>
-      <p>Smells like inner peace and sandalwood. Burns for exactly as long as your patience does.</p>
-    </article>
-    <div class="secret">
-    <div class="lock" aria-hidden="true">?</div>
-    <div><b>Collect all 13 and an incredibly awesome secret unlocks.</b><span>We're not saying what it is. Only that it is big, it is worth every tree you climb, and nobody who has found it has put it down since.</span></div>
-    <div class="tally" aria-hidden="true"><span>13</span>souvenirs</div>
-  </div>
-  </div>
-  <button class="more" type="button" data-for="slist">Show all 13</button>
-</div></section>
-
-<section data-k="妖" style="--k:'妖'" class="band" id="bestiary"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"><img class="sig doll" src="img/sig_doll_snake.webp" alt="The Snake Master's Sigma animal Daruma doll" loading="lazy"></div>
-    <div>
-      <h2>Bestiary</h2>
-      <p class="say"><b>Snake Master:</b>Sssso many troublemakers on the road east. Here are my notesss. Mossstly accurate.</p>
-      <p class="lead">Yokai, oni and other troublemakers. Field notes are not entirely serious.</p>
-    </div>
-  </div>
-  <div class="beasts clip" id="blist"></div>
-  <button class="more" type="button" data-for="blist">Show all 31</button>
-</div></section>
-
-<div class="cutin" style="--c:#5ae8ff;--px:78%" aria-hidden="false"><div class="ci"><div><q>Back in my day we fought uphill both ways. With headphones on.</q><cite>DJ GRANDPA</cite></div><img src="img/zfp_djg.webp" alt="DJ GRANDPA" loading="lazy" width="560" height="669"></div></div>
-<section data-k="画" style="--k:'画'" class="band waves" id="screens"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_panther.webp" alt="The Panther Master's Sigma animal Daruma doll" loading="lazy"></div>
-    <div>
-      <h2>Screenshots</h2>
-      <p class="say"><b>Panther Master:</b>Look closely. I see everything, even in the dark.</p>
-      <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
-    </div>
-  </div>
-  <div class="carnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
-  <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
-</div></section>
-
-<section data-k="遊" style="--k:'遊'" class="band" id="inside"><div class="in">
-  <div class="sh">
-    <div class="who"><img src="img/g_tiger_win.webp" alt="The Tiger Master roaring" loading="lazy"><img class="sig doll" src="img/sig_doll_tiger.webp" alt="The Tiger Master's Sigma animal Daruma doll" loading="lazy"></div>
-    <div>
-      <h2>What's inside</h2>
-      <p class="say"><b>Tiger Master:</b>Six stages, six towns, six kung fu skills. And noodles. So many noodles.</p>
-    </div>
-  </div>
-  <div class="feats">
-    <div class="ft"><div class="big">6</div><h3>Stages</h3><p>From Crane Meadow and Bamboo After Dark to Hungry Ghost Hollow and the Cave of Nine Years.</p></div>
-    <div class="ft"><div class="big">6</div><h3>Towns</h3><p>Kingdom Bazaar, Vine Hollow, Three Kingdoms Market, Himalaya Pass, Yurei Village and Song Mountain Gate. Shops, inns and very chatty locals.</p></div>
-    <div class="ft"><div class="big">6</div><h3>Kung fu skills</h3><p>Crane Kick, Snake Strike, Panther Dash and Tiger Slam from the animal masters, plus the Monkey Jump and the Ghost Jutsu.</p></div>
-    <div class="ft"><div class="big">2</div><h3>Heroes per journey</h3><p>Solo Swap: pick two heroes for one journey and switch between them in a puff of smoke.</p></div>
-    <div class="ft"><div class="big">∞</div><h3>Zen</h3><p>Meditate in the lookout tree, read the koans and find a little calm between fights.</p></div>
-    <div class="ft"><div class="big">+</div><h3>Side trips</h3><p>Mine cart rides, deep sea dives, mini games, secret places, and Zen Fighters, the arcade fighting game that comes with the full game.</p></div>
-  </div>
-</div></section>
-
 <section data-k="書" style="--k:'書'" class="band waves" id="manual"><div class="in">
   <div class="sh">
     <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
     <div>
       <h2>The game manual</h2>
       <p class="say"><b>Hime:</b>Every hero should read the manual. I read it twice. Then I hit things with my staff.</p>
-      <p class="lead">Fifty-three pages, straight from the bookshelf in the Souvenir Lodge: the story, every control, the heroes, bosses, villages inside and out, the sauna regulars, mini games, frogs, souvenirs, the bestiary, Zen Fighters with every fighter's story, special and super, and the new challengers, DJ Grandpa, Queen Padma and the Lucky Cat. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
+      <p class="lead">Forty-nine pages from the bookshelf in the Souvenir Lodge, in two parts. <b>The Journey</b>: the story, the controls, the heroes, the bosses, the villages, the mini games, the frogs, the souvenirs and the bestiary. <b>Zen Fighters</b>: moves, specials, supers, all eleven fighters and the twelve arenas. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
     </div>
   </div>
   <div class="fbwrap">
@@ -1083,7 +1049,26 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
-<div class="cutin l" style="--c:#ffc84a;--px:22%" aria-hidden="false"><div class="ci"><div><q>Lovely effort. Now go and eat something.</q><cite>QUEEN PADMA</cite></div><img src="img/zfp_padma.webp" alt="QUEEN PADMA" loading="lazy" width="560" height="669"></div></div>
+<section data-k="師" style="--k:'師'" class="band studio" id="studio"><div class="in">
+  <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
+  <div>
+    <div class="me">
+      <img src="img/studio_jon_portrait.webp" alt="Pixel-art portrait of Jonathan Heilig in a patched denim jacket" width="523" height="640">
+      <div><p class="k">Made by</p><h2>Lion Dance Games</h2></div>
+    </div>
+    <p>Lion Dance Games is a one-person studio: Jonathan Heilig, an author, illustrator and English teacher.</p>
+    <p>Let's Go Daruma! began as his picture book, <i>Daruma's Incredibly Awesome Story</i>. When he first wrote it, he wanted to hire coders and start a game studio, but the budget and the time weren't there while he was raising his young daughters. With today's tools, he finally built the whole game from scratch, on his own.</p>
+    <div class="poses">
+      <img src="img/studio_jon_standing.webp" alt="Pixel-art Jonathan standing in his denim jacket and Daruma T-shirt" loading="lazy" width="192" height="520">
+      <img src="img/studio_jon_cheering.webp" alt="Pixel-art Jonathan cheering with a raised fist" loading="lazy" width="293" height="520">
+      <img src="img/studio_jon_dizzy.webp" alt="Pixel-art Jonathan dizzy, with stars circling his head" loading="lazy" width="220" height="520">
+      <img src="img/studio_jon_daruma.webp" alt="Jonathan drawn as a Daruma doll" loading="lazy" width="387" height="520">
+    </div>
+    <p>Huge thanks to our team of testers, whose notes and playing time shaped every update before launch.</p>
+    <p class="contact">Press and creators: <a href="mailto:press@letsgodaruma.com">press@letsgodaruma.com</a></p>
+  </div>
+</div></section>
+
 <section data-k="祭" style="--k:'祭'" class="band launch" id="launch"><div class="in">
   <div>
     <div class="sh lsh">
@@ -1174,8 +1159,8 @@ const ZS = [
   ['zf2_su_hime', 'Hime\'s super: 虹, rainbow'],
   ['zf2_sp_hoji', 'Hoji\'s Tea Tsunami: SOAKED! SPLAT!'],
   ['zf_padma_lotus', 'Queen Padma\'s Flaming Lotus, wrapped in fire'],
-  ['zf_padma_parry', 'Her Lotus Parry turns the Tiger\'s punch back'],
-  ['zf_padma_wave', 'Charged Zen Waves collide: hers off the bow, Hoji\'s off the gourd'],
+  ['zf_cat_koban', 'The Lucky Cat\'s Lucky Koban: TREASURE!'],
+  ['zf_cat_super', 'Thousand Koban Rain: a giant golden paw and 招, beckon'],
   ['zf_daynight', 'Day turns to night as the fight goes on'],
   ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter']
 ];
@@ -1223,7 +1208,7 @@ car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDe
 </script>
 <script>
 {
-const N = 53, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
+const N = 49, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
 const fb = document.getElementById('fb'), L = document.getElementById('fbL'), R = document.getElementById('fbR'), leaf = document.getElementById('leaf'), LF = document.getElementById('leafF'), LB = document.getElementById('leafB');
 const prev = document.getElementById('fbP'), next = document.getElementById('fbX'), lab = document.getElementById('fbN');
 const one = () => matchMedia('(max-width:700px)').matches;
@@ -1315,7 +1300,7 @@ document.querySelectorAll('button.more').forEach(function (b) {
 function pick(id,scroll){cards.forEach(function(c){c.classList.toggle('on',c.dataset.id===id)});tiles.forEach(function(t){t.setAttribute('aria-selected',t.dataset.id===id?'true':'false')});
  if(scroll){var c=R.querySelector('.rs-card.on');if(c&&c.getBoundingClientRect().top<60)c.scrollIntoView({behavior:'smooth',block:'start'})}}
 tiles.forEach(function(t){t.setAttribute('role','tab');t.addEventListener('click',function(){pick(t.dataset.id,true)})});
-var h=(location.hash||'').replace('#fighter-','');pick(document.getElementById('fighter-'+h)?h:'padma',false);
+var h=(location.hash||'').replace('#fighter-','');pick(document.getElementById('fighter-'+h)?h:'daruma',false);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#fighter-','');if(document.getElementById('fighter-'+h))pick(h,false)});})();
 </script>
 </body>
