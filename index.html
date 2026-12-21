@@ -421,6 +421,47 @@ footer img{width:44px;height:44px;border-radius:10px}
 .trk li em{font-style:normal;color:var(--soft);font-size:14px}
 .trk li.now{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
+/* buy the book */
+.book{background:radial-gradient(ellipse at 20% 40%,#3a1a52 0%,transparent 60%),radial-gradient(ellipse at 85% 80%,#4a1416 0%,transparent 55%),var(--bg);border-block:3px solid var(--line);overflow:hidden}
+.book .top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.book .stage{position:relative;display:grid;place-items:center;padding:30px 0 40px}
+.book .stage::before{content:"";position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,182,50,.20) 0 7deg,transparent 7deg 18deg);animation:bkspin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.bk3d{position:relative;width:min(66%,300px);aspect-ratio:640/914;perspective:1400px}
+.bk3d .b{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:bkfloat 6s ease-in-out infinite}
+.bk3d:hover .b{transform:rotateY(-8deg) rotateX(2deg) scale(1.03)}
+@keyframes bkfloat{50%{translate:0 -10px}}
+.bk3d .f,.bk3d .bk,.bk3d .sp,.bk3d .pg{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
+.bk3d .f{background:url(img/book_cover.webp) center/cover;transform:translateZ(9px);box-shadow:inset 6px 0 10px rgba(0,0,0,.35),inset -2px 0 0 rgba(255,255,255,.15)}
+.bk3d .f::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);background-size:260% 100%;animation:bkshine 5s ease-in-out infinite}
+@keyframes bkshine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.bk3d .bk{background:url(img/book_back.webp) center/cover;transform:translateZ(-9px) rotateY(180deg)}
+.bk3d .pg{inset:3px 0 3px auto;width:18px;background:repeating-linear-gradient(90deg,#fdf6e3 0 1px,#e6dac0 1px 2px);transform:translateX(calc(var(--w,300px) - 18px)) rotateY(90deg) translateZ(9px);right:auto;left:0}
+.bk3d .sp{width:18px;background:linear-gradient(90deg,#9a1a10,#e8321f 50%,#9a1a10);transform:rotateY(-90deg) translateZ(9px);transform-origin:left}
+.bk3d .sh{position:absolute;left:8%;right:-6%;bottom:-36px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(10px)}
+.book .float{position:absolute;width:54px;filter:drop-shadow(2px 3px 0 #0b0718);animation:bkbob 4s ease-in-out infinite}
+.book .float.a{left:2%;top:8%;rotate:-14deg}.book .float.b{right:4%;top:2%;width:40px;animation-delay:-1.3s;rotate:12deg}.book .float.c{right:0;bottom:8%;width:62px;animation-delay:-2.6s;rotate:-8deg}
+@keyframes bkbob{50%{translate:0 -12px}}
+.book .badge{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border:2px solid #fff;box-shadow:3px 3px 0 #0b0718;rotate:-3deg;margin-bottom:14px}
+.book .facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+.book .facts li{background:#0b0718;border:2px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.book .buy{display:flex;flex-wrap:wrap;gap:14px}
+.book .btn.amz{background:linear-gradient(180deg,#ffd76a,#f2b632);color:#1a1006;border-color:#fff}
+.book .btn.amz b{font-weight:900}
+.book .note{font-size:14px;color:var(--soft);margin-top:12px}
+.book h3{font-size:22px;color:var(--gold);margin:56px 0 6px}
+.book .peek{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,19vw,210px);gap:22px;overflow-x:auto;padding:22px 6px 26px;scroll-snap-type:x mandatory;scrollbar-color:var(--gold) transparent}
+.book .peek button{all:unset;cursor:zoom-in;scroll-snap-align:start;display:block;background:#f6ead2;padding:8px 8px 10px;border-radius:3px;box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #0b0718;transition:transform .25s}
+.book .peek button:nth-child(odd){rotate:-2deg}.book .peek button:nth-child(even){rotate:2deg}
+.book .peek button:hover,.book .peek button:focus-visible{transform:translateY(-8px) scale(1.04);rotate:0deg;outline:none}
+.book .peek img{display:block;width:100%;height:auto;border-radius:2px}
+.book .peek span{display:block;color:#2a1a10;font-weight:800;font-size:13px;text-align:center;margin-top:7px}
+.bklb{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(8,4,16,.9);padding:4vh 4vw}
+.bklb.on{display:grid}
+.bklb img{max-height:88vh;max-width:92vw;border:4px solid var(--gold);border-radius:4px;box-shadow:0 0 0 4px #0b0718}
+.bklb button{position:absolute;top:14px;right:16px;font:900 28px/1 sans-serif;color:#fff;background:var(--red);border:3px solid #fff;width:46px;height:46px;border-radius:4px;cursor:pointer}
+@media(max-width:860px){.book .top{grid-template-columns:minmax(0,1fr)}.bk3d{width:min(62vw,280px)}}
+@media(prefers-reduced-motion:reduce){.book .stage::before,.bk3d .b,.bk3d .f::after,.book .float{animation:none}}
 .studio{background:var(--bg2);border-block:3px solid var(--line)}
 .studio .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
 .studio .logo{width:100%;height:auto;max-width:420px;border-radius:10px;background:#000;border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,8px 8px 0 4px rgba(0,0,0,.45)}
@@ -447,6 +488,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#videos">Videos</a></li>
     <li><a href="#manual">Manual</a></li>
     <li><a href="#studio">Studio</a></li>
+    <li><a href="#book">Book</a></li>
     <li><a href="#launch">Launch</a></li>
   </ul>
 </div></nav>
@@ -1068,6 +1110,33 @@ footer img{width:44px;height:44px;border-radius:10px}
     <p class="contact">Press and creators: <a href="mailto:press@letsgodaruma.com">press@letsgodaruma.com</a></p>
   </div>
 </div></section>
+
+<section data-k="本" style="--k:'本'" class="band book" id="book"><div class="in">
+  <div class="top">
+    <div class="stage">
+      <img class="float a" src="img/doll_daruma.webp" alt="" aria-hidden="true">
+      <img class="float b" src="img/doll_hoji.webp" alt="" aria-hidden="true">
+      <img class="float c" src="img/doll_hime.webp" alt="" aria-hidden="true">
+      <div class="bk3d"><div class="b"><div class="bk"></div><div class="sp"></div><div class="f" role="img" aria-label="Cover of Daruma's Incredibly Awesome Story by Jonathan Heilig"></div></div><div class="sh"></div></div>
+    </div>
+    <div>
+      <span class="badge">Where it all began</span>
+      <h2>Buy the Book</h2>
+      <p class="lead">Before the game, there was the picture book. <i>Daruma's Incredibly Awesome Story</i> is Jonathan Heilig's retelling of the legend behind the Daruma doll: a young prince walks east in search of answers, meets the crane, the snake, the panther and the tiger, and finally sits face to face with the eye of the dragon.</p>
+      <ul class="facts"><li>Written and illustrated by Jonathan Heilig</li><li>60 full-colour pages</li><li>Paperback and Kindle</li></ul>
+      <div class="buy">
+        <a class="btn amz" href="https://www.amazon.com/dp/B086GD44N9" target="_blank" rel="noopener">📖 <b>Buy the paperback</b> on Amazon</a>
+        <a class="btn alt" href="https://www.amazon.com/dp/B0867MDJM7" target="_blank" rel="noopener">Read it on Kindle</a>
+      </div>
+      <p class="note">You can also read the whole book inside the game, on the bookshelf in the Souvenir Lodge.</p>
+    </div>
+  </div>
+  <h3>Take a peek inside</h3>
+  <div class="peek" id="bkPeek"><button type="button" data-src="img/book_p10.webp"><img src="img/book_p10.webp" alt="The storyteller, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The storyteller</span></button><button type="button" data-src="img/book_p14.webp"><img src="img/book_p14.webp" alt="Young Daruma, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>Young Daruma</span></button><button type="button" data-src="img/book_p24.webp"><img src="img/book_p24.webp" alt="The crane, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The crane</span></button><button type="button" data-src="img/book_p28.webp"><img src="img/book_p28.webp" alt="The snake, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The snake</span></button><button type="button" data-src="img/book_p32.webp"><img src="img/book_p32.webp" alt="The panther, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The panther</span></button><button type="button" data-src="img/book_p36.webp"><img src="img/book_p36.webp" alt="The tiger, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The tiger</span></button><button type="button" data-src="img/book_p44.webp"><img src="img/book_p44.webp" alt="Shaolin, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>Shaolin</span></button><button type="button" data-src="img/book_p51.webp"><img src="img/book_p51.webp" alt="The dragon, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The dragon</span></button></div>
+</div>
+<div class="bklb" id="bkLb" role="dialog" aria-modal="true" aria-label="Book page"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<script>(function(){var lb=document.getElementById('bkLb'),im=lb.querySelector('img');document.getElementById('bkPeek').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus()});function x(){lb.classList.remove('on')}lb.addEventListener('click',function(e){if(e.target!==im)x()});document.addEventListener('keydown',function(e){if(e.key==='Escape')x()});var bk=document.querySelector('.bk3d');function w(){bk.style.setProperty('--w',bk.offsetWidth+'px')}w();addEventListener('resize',w)})();</script>
+</section>
 
 <section data-k="祭" style="--k:'祭'" class="band launch" id="launch"><div class="in">
   <div>
