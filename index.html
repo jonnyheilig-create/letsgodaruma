@@ -321,6 +321,8 @@ nav li{flex:none}
 @media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
 /* launch */
+.gptop{display:none}
+@media(max-width:860px){.gptop:not([hidden]){display:inline-flex;font-size:19px}}
 .launch{background:var(--red);color:#fff;text-align:left}
 .launch .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
 .launch h2{color:#fff;text-shadow:3px 3px 0 var(--red2)}
@@ -503,6 +505,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       <h1 class="logo"><img src="img/logo.webp" alt="Let's Go Daruma!" width="1000" height="446"></h1>
       <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
       <div class="btns">
+        <a class="btn gp gptop" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
         <a class="btn" href="#videos">▶ Watch gameplay</a>
         <a class="btn alt" href="#zen-fighters">Zen Fighters inside</a>
       </div>
@@ -1160,11 +1163,11 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div class="sh lsh">
       <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
       <div>
-        <h2>Launch day: 25 December 2026</h2>
-        <p class="say"><b>Hime:</b>See you on Christmas Day! Bring a cup of tea.</p>
+        <h2 data-out="It's here!">Launch day: 25 December 2026</h2>
+        <p class="say"><b>Hime:</b><span data-out="Merry Christmas! The kettle is on. Come and play!">See you on Christmas Day! Bring a cup of tea.</span></p>
       </div>
     </div>
-    <p>Let's Go Daruma! arrives on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
+    <p>Let's Go Daruma! <span data-out="is out now">arrives</span> on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
     <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
   </div>
   <div class="tiles" data-cd>
@@ -1188,7 +1191,7 @@ const tick = () => {
   let s = Math.max(0, Math.floor((T - Date.now()) / 1000));
   const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
   document.querySelectorAll('[data-u]').forEach(el => { el.textContent = el.dataset.u === 'd' ? String(v.d) : pad(v[el.dataset.u]); });
-  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play for Android'; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
+  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play for Android'; }); document.querySelectorAll('[data-out]').forEach(el => { el.textContent = el.dataset.out; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
 };
 tick(); setInterval(tick, 1000);
 
