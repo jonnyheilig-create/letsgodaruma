@@ -392,6 +392,9 @@ footer img{width:44px;height:44px;border-radius:10px}
 /* b1242 site: leaner pages */
 .vid.dj{border-color:#5ae8ff;box-shadow:0 0 0 3px #2a1248,0 0 28px rgba(90,232,255,.25)}
 .vids.lead2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.vids.trl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.vids.trl2{grid-template-columns:minmax(0,1fr)}}
+.vid.md{border-color:#ff6ad8;box-shadow:0 0 0 3px #2a1248,0 0 28px rgba(255,106,216,.3)}
 @media(max-width:860px){.vids.lead2{grid-template-columns:minmax(0,1fr)}}
 .djplay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-size:22px;background:#0b0718;border:3px solid #5ae8ff;border-radius:10px;padding:26px 16px;text-align:center}
 .djplay span{width:64px;height:64px;border-radius:50%;background:#ff5ae8;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 0 0 4px #0b0718,0 0 0 7px #5ae8ff}
@@ -1009,16 +1012,22 @@ footer img{width:44px;height:44px;border-radius:10px}
     <div>
       <h2>See it move</h2>
       <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
-      <p class="lead">Real gameplay, a trailer, the karaoke, the commercials and the short films.</p>
+      <p class="lead">Real gameplay, two trailers, the karaoke, the commercials and the short films.</p>
     </div>
   </div>
   <div class="vgroup" id="new-challenger">
-    <div class="vids lead2">
+    <div class="vids trl2">
+      <div class="vid md">
+        <video src="vid/madame_daikon_trailer.mp4" poster="img/daikon_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>Madame Daikon&#39;s trailer</b> &middot; a new challenger! 67 seconds of Zen Fighters: her Crystal Ball, the Daikon of Destiny super and a radish that has spoken. No refunds.</p>
+      </div>
       <div class="vid dj">
         <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
         <p><b>DJ Grandpa&#39;s trailer</b> &middot; 80 seconds of Zen Fighters: drum arrows, parries, the Bass Drop and a super that rains arrows.</p>
       </div>
-      <div class="vid">
+    </div>
+    <div class="vids lead2" style="margin-top:20px">
+      <div class="vid" style="grid-column:1/-1;width:100%;max-width:760px;margin:0 auto">
         <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
         <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
       </div>
