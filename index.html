@@ -429,6 +429,15 @@ footer img{width:44px;height:44px;border-radius:10px}
 @media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
 /* buy the book */
 .book{background:radial-gradient(ellipse at 20% 40%,#3a1a52 0%,transparent 60%),radial-gradient(ellipse at 85% 80%,#4a1416 0%,transparent 55%),var(--bg);border-block:3px solid var(--line);overflow:hidden}
+.cards .hd{text-align:center;max-width:680px;margin:0 auto 34px}
+.cards .badge{display:table;margin:0 auto 10px}
+.cards .fan{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:0;padding:20px 0 10px}
+.cards .fan img{width:clamp(130px,16vw,210px);height:auto;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.55);margin:0 -14px;transform:rotate(var(--r)) translateY(var(--y));transition:transform .25s ease;position:relative}
+.cards .fan img:hover{transform:rotate(0) translateY(-22px) scale(1.06);z-index:2}
+.cards .stamp{display:inline-block;margin:26px auto 0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;padding:8px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 0 0 3px var(--gold)}
+.cards .cgft{text-align:center}
+.cards .cgft p{color:var(--soft)}
+@media (max-width:700px){.cards .fan img{margin:6px -10px}}
 .book .top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
 .book .stage{position:relative;display:grid;place-items:center;padding:30px 0 40px}
 .book .stage::before{content:"";position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,182,50,.20) 0 7deg,transparent 7deg 18deg);animation:bkspin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
@@ -493,6 +502,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     <li><a href="#zen-fighters">Zen Fighters</a></li>
     <li><a href="#videos">Videos</a></li>
     <li><a href="#manual">Manual</a></li>
+    <li><a href="#card-game">Cards</a></li>
     <li><a href="#studio">Studio</a></li>
     <li><a href="#book">Book</a></li>
     <li><a href="#launch">Launch</a></li>
@@ -1126,6 +1136,26 @@ footer img{width:44px;height:44px;border-radius:10px}
     </div>
     <div class="shelf"></div>
     <div class="fbbar"><button class="fbb" id="fbP" type="button" aria-label="Previous page">&#9664;</button><span class="fbn px" id="fbN">COVER</span><button class="fbb" id="fbX" type="button" aria-label="Next page">&#9654;</button></div>
+  </div>
+</div></section>
+
+<section data-k="札" style="--k:'札'" class="band waves cards" id="card-game"><div class="in">
+  <div class="hd">
+    <span class="badge">Something new</span>
+    <h2>The Card Game</h2>
+    <p class="lead">Daruma, Hime, Hoji and the whole cast are stepping off the screen and onto the table. Masters, villagers, monsters and places from the game, each with brand-new art.</p>
+  </div>
+  <div class="fan">
+    <img src="img/card_dj_grandpa.webp" alt="DJ Grandpa card" loading="lazy" width="480" height="673" style="--r:-12deg;--y:18px">
+    <img src="img/card_madame_daikon.webp" alt="Madame Daikon card" loading="lazy" width="480" height="673" style="--r:-7deg;--y:6px">
+    <img src="img/card_jade_dragon.webp" alt="Jade Dragon card" loading="lazy" width="480" height="673" style="--r:-2deg;--y:0px">
+    <img src="img/card_chibi_hime.webp" alt="Chibi Hime card" loading="lazy" width="480" height="673" style="--r:3deg;--y:0px">
+    <img src="img/card_tiger_master.webp" alt="Tiger Master card" loading="lazy" width="480" height="673" style="--r:8deg;--y:6px">
+    <img src="img/card_mine_cart_run.webp" alt="Mine Cart Run card" loading="lazy" width="480" height="673" style="--r:13deg;--y:18px">
+  </div>
+  <div class="cgft">
+    <span class="stamp">COMING SOON</span>
+    <p>Want to hear first? Write to <a href="mailto:press@letsgodaruma.com?subject=Card%20game%20updates">press@letsgodaruma.com</a> and we'll let you know.</p>
   </div>
 </div></section>
 
