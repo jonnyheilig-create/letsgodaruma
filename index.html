@@ -514,7 +514,7 @@ footer img{width:44px;height:44px;border-radius:10px}
   <img class="art" src="img/keyart.webp" alt="Daruma, Hoji and Hime with their animal masters under a festival sky">
   <div class="in band">
     <div>
-      <div class="sun"><img src="img/doll_daruma.webp" alt=""></div>
+      <div class="sun"><img src="img/doll_daruma_1.webp" data-faces="9" alt=""></div>
       <h1 class="logo"><img src="img/logo.webp" alt="Let's Go Daruma!" width="1000" height="446"></h1>
       <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
       <div class="btns">
@@ -539,7 +539,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 </header>
 
 <section data-k="話" style="--k:'話'" class="band waves" id="story"><div class="in story">
-  <div class="doll"><img src="img/doll_daruma.webp" alt="A red Daruma doll"></div>
+  <div class="doll"><img src="img/doll_daruma_1.webp" data-faces="9" alt="A red Daruma doll"></div>
   <div>
     <p class="part p1">PART ONE &middot; THE JOURNEY</p>
     <h2>The story</h2>
@@ -1182,7 +1182,7 @@ footer img{width:44px;height:44px;border-radius:10px}
 <section data-k="本" style="--k:'本'" class="band book" id="book"><div class="in">
   <div class="top">
     <div class="stage">
-      <img class="float a" src="img/doll_daruma.webp" alt="" aria-hidden="true">
+      <img class="float a" src="img/doll_daruma_1.webp" data-faces="9" alt="" aria-hidden="true">
       <img class="float b" src="img/doll_hoji.webp" alt="" aria-hidden="true">
       <img class="float c" src="img/doll_hime.webp" alt="" aria-hidden="true">
       <div class="bk3d"><div class="b"><div class="bk"></div><div class="sp"></div><div class="f" role="img" aria-label="Cover of Daruma's Incredibly Awesome Story by Jonathan Heilig"></div></div><div class="sh"></div></div>
@@ -1442,6 +1442,12 @@ function pick(id,scroll){cards.forEach(function(c){c.classList.toggle('on',c.dat
 tiles.forEach(function(t){t.setAttribute('role','tab');t.addEventListener('click',function(){pick(t.dataset.id,true)})});
 var h=(location.hash||'').replace('#fighter-','');pick(document.getElementById('fighter-'+h)?h:'daruma',false);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#fighter-','');if(document.getElementById('fighter-'+h))pick(h,false)});})();
+</script>
+<script>
+/* the lucky daruma changes his face every second: 9 expressions, all lined up on the same body */
+(function(){var imgs=document.querySelectorAll('img[data-faces]');if(!imgs.length)return;var n=9,i=0,ok=[];
+for(var k=1;k<=n;k++){var p=new Image();p.src='img/doll_daruma_'+k+'.webp';ok.push(p);}
+setInterval(function(){i=(i+1)%n;if(!(ok[i].complete&&ok[i].naturalWidth))return;for(var j=0;j<imgs.length;j++)imgs[j].src=ok[i].src;},1000);})();
 </script>
 </body>
 </html>
