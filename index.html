@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Let's Go Daruma!">
-<meta property="og:description" content="A pixel kung fu adventure. Coming to Android on 25 December 2026.">
+<meta property="og:description" content="A pixel kung fu adventure. Out now on Android, coming soon to iPhone and iPad.">
 <meta property="og:image" content="thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.webp">
@@ -85,7 +85,7 @@ section[data-k] .sh h2::after,section[data-k]>.in>div>h2::after{content:var(--k)
 </head>
 <body>
 <title>Let's Go Daruma!</title>
-<meta name="description" content="Let's Go Daruma! A pixel kung fu adventure. Coming to Android on 25 December 2026.">
+<meta name="description" content="Let's Go Daruma! A pixel kung fu adventure. Out now on Android, coming soon to iPhone and iPad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -146,6 +146,8 @@ nav li a:hover{color:var(--ink);background:var(--card)}
 .tile .n{font-family:"Press Start 2P",monospace;font-size:clamp(20px,2.6vw,30px);color:#fff;font-variant-numeric:tabular-nums;display:block}
 .tile .u{font-size:13px;color:var(--soft);font-weight:700;display:block;margin-top:8px}
 .gp{margin-top:16px}
+.btn.ios{background:#000;color:#fff;border-color:#fff;cursor:default}
+
 .launch .gp.light{background:#fff;color:var(--red2);border-color:#fff;margin-top:20px}
 .cd .note{font-size:14px;color:var(--soft);margin:14px 0 0}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:46vw;gap:28px}.hero .art{height:62vw;object-position:60% 30%}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 62vw),transparent calc(100% - 40vw))}}
@@ -519,6 +521,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
       <div class="btns">
         <a class="btn gp gptop" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp gptop ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
         <a class="btn" href="#videos">▶ Watch gameplay</a>
         <a class="btn alt" href="#zen-fighters">Zen Fighters inside</a>
       </div>
@@ -534,6 +537,7 @@ footer img{width:44px;height:44px;border-radius:10px}
       </div>
       <p class="note">Free demo, one-time unlock for the full game. No ads. The full game includes Zen Fighters, open from the start.</p>
       <a class="btn gp" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
     </div>
   </div>
 </header>
@@ -1215,8 +1219,9 @@ footer img{width:44px;height:44px;border-radius:10px}
         <p class="say"><b>Hime:</b><span data-out="Merry Christmas! The kettle is on. Come and play!">See you on Christmas Day! Bring a cup of tea.</span></p>
       </div>
     </div>
-    <p>Let's Go Daruma! <span data-out="is out now">arrives</span> on Google Play for Android. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
+    <p>Let's Go Daruma! <span data-out="is out now">arrives</span> on Google Play for Android, and is coming soon to the App Store for iPhone and iPad. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
     <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp light ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
   </div>
   <div class="tiles" data-cd>
     <div class="tile"><span class="n" data-u="d">--</span><span class="u" style="color:#fff">days</span></div>
@@ -1239,7 +1244,7 @@ const tick = () => {
   let s = Math.max(0, Math.floor((T - Date.now()) / 1000));
   const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
   document.querySelectorAll('[data-u]').forEach(el => { el.textContent = el.dataset.u === 'd' ? String(v.d) : pad(v[el.dataset.u]); });
-  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play for Android'; }); document.querySelectorAll('[data-out]').forEach(el => { el.textContent = el.dataset.out; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
+  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play \u00b7 coming soon to the App Store'; }); document.querySelectorAll('[data-out]').forEach(el => { el.textContent = el.dataset.out; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
 };
 tick(); setInterval(tick, 1000);
 
