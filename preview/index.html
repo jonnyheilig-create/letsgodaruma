@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Let's Go Daruma!">
+<meta property="og:description" content="A pixel kung fu adventure. Out now on Android, coming soon to iPhone and iPad.">
+<meta property="og:image" content="thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.webp">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>document.documentElement.classList.add("js")</script>
+<style id="v2">
+/* ===== v2 (Dec 2026): more style - gold-foil titles, kanji watermarks and seals, super cut-in bands, the Zen Fighters roster, falling blossoms ===== */
+section[data-k]{position:relative;overflow:clip}
+section[data-k]::before{content:attr(data-k);position:absolute;top:clamp(8px,2.4vw,34px);right:max(2.5vw,8px);font:400 clamp(110px,21vw,300px)/1 "Dela Gothic One",serif;color:transparent;-webkit-text-stroke:2px rgba(242,182,50,.16);pointer-events:none;z-index:0;letter-spacing:-.04em}
+section[data-k]>.in{position:relative;z-index:1}
+section[data-k] h2{display:inline-block;background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 30%,#f2b632 52%,#d9821a 66%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 #b81f12) drop-shadow(3px 3px 0 #0b0718);padding-right:.08em}
+section[data-k] .sh h2::after,section[data-k]>.in>div>h2::after{content:var(--k);display:inline-grid;place-items:center;width:.9em;height:.9em;margin-left:.3em;vertical-align:.18em;font-size:.42em;color:#fff3e0;background:#c8281a;border:3px solid #f6dfb8;border-radius:6px;transform:rotate(-6deg);-webkit-text-fill-color:#fff3e0;filter:none;box-shadow:0 0 0 2px #7a1208}
+/* the super cut-in bands between sections */
+.cutin{position:relative;z-index:3;height:clamp(150px,19vw,230px);margin:-22px 0;transform:skewY(-3.2deg);background:linear-gradient(180deg,rgba(10,40,140,.97),rgba(4,16,70,.98) 50%,rgba(10,40,140,.97));border-block:3px solid #9fe0ff;box-shadow:0 0 0 3px #0b0718,0 14px 30px rgba(0,0,0,.45);overflow:visible}
+.cutin::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(140,210,255,.22) 9px 10px,transparent 10px 23px,rgba(140,210,255,.12) 23px 24px);background-size:100% 120px;mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:ciLines 1.6s linear infinite;opacity:.8}
+.cutin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--px,78%) 60%,color-mix(in srgb,var(--c) 55%,transparent),transparent 55%);mix-blend-mode:screen}
+@keyframes ciLines{to{background-position:240px 0}}
+.cutin .ci{position:relative;z-index:1;height:100%;max-width:1240px;margin:0 auto;transform:skewY(3.2deg);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:0 max(5vw,16px)}
+.cutin.l .ci{grid-template-columns:auto minmax(0,1fr)}
+.cutin.l .ci img{order:-1}
+.cutin img{height:clamp(200px,25vw,330px);align-self:end;width:auto;max-width:none;margin-bottom:-6px;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 70%,transparent)) drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+.cutin q{display:block;quotes:none;font:400 clamp(20px,3vw,38px)/1.12 "Dela Gothic One",sans-serif;color:#fff;text-shadow:3px 3px 0 #0b0718,0 0 20px color-mix(in srgb,var(--c) 70%,transparent);max-width:24ch}
+.cutin cite{display:inline-block;margin-top:10px;font:normal 11px/1 "Press Start 2P",monospace;color:#0b0718;background:var(--c);padding:7px 10px 6px;border-radius:3px;letter-spacing:.06em}
+/* falling blossoms over the hero */
+.petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petals i{position:absolute;top:-6%;width:11px;height:9px;background:radial-gradient(circle at 30% 30%,#fff0f6,#ff9ac8 70%,#e86aa8);border-radius:80% 0 80% 0;opacity:.85;animation:petal linear infinite}
+@keyframes petal{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-40px,55vh) rotate(220deg)}100%{transform:translate(20px,110vh) rotate(420deg)}}
+.hero .in{position:relative;z-index:2}
+/* ===== the roster ===== */
+.roster{margin:46px 0 8px}
+.rs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:14px}
+.rs-kick{margin:0;font:normal clamp(13px,1.6vw,18px)/1 "Press Start 2P",monospace;color:#fff;background:linear-gradient(90deg,#c8281a,#ff6a2a);padding:10px 14px 9px;border:3px solid #0b0718;box-shadow:4px 4px 0 #f2b632;transform:skew(-8deg)}
+.rs-sub{margin:0;color:var(--soft)}
+.rs-stage{position:relative}
+.rs-card{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:end;margin:0 0 18px;padding:clamp(16px,2.4vw,30px);border:3px solid var(--c);border-radius:12px;overflow:hidden;
+ background:radial-gradient(ellipse at 22% 70%,color-mix(in srgb,var(--c) 42%,transparent),transparent 58%),radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--c2) 32%,transparent),transparent 55%),linear-gradient(160deg,#120a24,#0a0716);box-shadow:0 0 0 4px #0b0718,0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.rs-card::before{content:"";position:absolute;left:-10%;right:40%;top:56%;height:120px;transform:skewY(-8deg);background:linear-gradient(180deg,rgba(10,40,140,.75),rgba(4,16,70,.85));border-block:2px solid rgba(159,224,255,.7);z-index:0}
+.rs-card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.035) 22px 24px);pointer-events:none}
+.rs-art{position:relative;z-index:1;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:clamp(300px,36vw,470px)}
+.rs-por{width:min(100%,420px);height:auto;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--c) 65%,transparent)) drop-shadow(6px 8px 0 rgba(0,0,0,.5));margin-bottom:calc(-1*clamp(16px,2.4vw,30px) - 3px)}
+.rs-doll{position:absolute;left:0;bottom:6px;width:clamp(70px,8vw,104px);height:auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45));animation:dollBob 2.6s ease-in-out infinite}
+@keyframes dollBob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.rs-tx{position:relative;z-index:1;padding-bottom:4px}
+.rs-tag{margin:0 0 8px;font:normal 11px/1.4 "Press Start 2P",monospace;color:var(--c);letter-spacing:.05em}
+.bdg{display:inline-block;margin-left:10px;padding:4px 7px 3px;font:normal 9px/1 "Press Start 2P",monospace;color:#0b0718;background:#fff;border-radius:3px;vertical-align:1px;animation:bdg 1s steps(2) infinite}
+@keyframes bdg{50%{background:var(--c)}}
+.rs-name{font-size:clamp(40px,6vw,76px)!important;line-height:.95;background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 34%,var(--c) 70%,#fff2c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #0b0718) drop-shadow(0 0 16px color-mix(in srgb,var(--c) 45%,transparent))}
+.rs-style{margin:6px 0 12px;font-weight:800;color:#fff;font-size:18px}
+.rs-bio{margin:0 0 14px;color:var(--soft);max-width:60ch}
+.rs-trl{white-space:nowrap;font-weight:800}
+.rs-moves{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rs-moves li{display:flex;flex-direction:column;gap:2px;background:rgba(11,7,24,.7);border:2px solid color-mix(in srgb,var(--c) 70%,#0b0718);border-radius:8px;padding:6px 10px 7px}
+.rs-moves span{font:normal 8px/1.3 "Press Start 2P",monospace;color:var(--c);letter-spacing:.04em}
+.rs-moves b{color:#fff;font-size:15px}
+.rs-st{display:grid;grid-template-columns:auto auto;justify-content:start;gap:7px 14px;align-items:center;margin:0 0 18px}
+.rs-st span{font:normal 10px/1 "Press Start 2P",monospace;color:var(--soft)}
+.rs-st em{display:flex;gap:4px}
+.rs-st i{width:26px;height:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transform:skew(-20deg)}
+.rs-st i.on{background:linear-gradient(90deg,var(--c),#fff);border-color:#fff;box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent)}
+.rs-card .say{max-width:46ch}
+.rs-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.rs-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;margin:0;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#140d24),#0b0718 75%);border:3px solid #3b2d5c;border-radius:8px;overflow:hidden;color:#fff;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.rs-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;transition:transform .25s}
+.rs-tile>span:not(.bdg){font:normal clamp(8px,.9vw,10px)/1.3 "Press Start 2P",monospace;padding:7px 6px 8px;background:#0b0718;border-top:3px solid var(--c);text-align:center}
+.rs-tile .bdg{position:absolute;top:6px;right:6px;margin:0;box-shadow:0 0 0 2px #0b0718}
+.rs-tile:hover,.rs-tile:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent);outline:none}
+.rs-tile:hover img{transform:scale(1.07)}
+.rs-tile[aria-selected="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-4px)}
+.rs-tile[aria-selected="true"]::after{content:"P1";position:absolute;top:6px;left:6px;font:normal 9px/1 "Press Start 2P",monospace;background:#e8321f;color:#fff;padding:4px 5px 3px;border-radius:3px}
+.js .rs-card{display:none}
+.js .rs-card.on{display:grid;animation:rsIn .45s cubic-bezier(.2,.9,.3,1.2)}
+.js .rs-card.on .rs-por{animation:porIn .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rsIn{from{opacity:0;transform:translateX(-24px)}}
+@keyframes porIn{from{opacity:0;transform:translateX(60px) scale(.92)}}
+@media(max-width:820px){.rs-card::before{top:20%;right:-10%;height:110px}.rs-card{grid-template-columns:1fr}.rs-art{min-height:0}.rs-por{width:min(78%,360px);margin-bottom:0}.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rs-tile span{display:none}.cutin q{font-size:clamp(17px,4.6vw,24px)}.cutin img{height:clamp(170px,44vw,250px)}}
+@media(prefers-reduced-motion:reduce){.petals,.cutin::before{animation:none!important}.petals{display:none}.rs-doll,.bdg{animation:none}}
+</style>
+<base href="/">
+<meta name="robots" content="noindex">
+<style id="map-overhaul">
+/* ===== World-map overhaul (2027): the home page is a game map; each stop opens as a stage ===== */
+.js nav[aria-label="Sections"]{display:none}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px max(4vw,12px);background:rgba(16,10,30,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 18px/1 "Dela Gothic One",sans-serif;margin-right:auto;white-space:nowrap}
+.topbar .brand img{width:34px;height:34px;object-fit:contain}
+.tb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#231838;color:var(--ink);font:700 15px/1 "M PLUS Rounded 1c",sans-serif;text-decoration:none;cursor:pointer}
+.tb:hover{border-color:var(--gold)}
+.tb.play{background:var(--red);border-color:#fff}
+.tb[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.tb svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){.topbar .brand span{display:none}.tb{padding:0 12px}.tb .hide-s{display:none}}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* title screen */
+.js .hero .cd{display:none}
+.js .hero .in{grid-template-columns:minmax(0,1fr)!important;text-align:center;justify-items:center}
+.js .hero .in>div:first-child{display:flex;flex-direction:column;align-items:center;max-width:760px;margin:0 auto}
+.js .hero .btns{justify-content:center}
+.hero .avail{margin:10px 0 0;font-weight:700;color:var(--ink);text-shadow:0 2px 8px #000}
+.btn.start{font-family:"Press Start 2P",monospace;font-size:14px;letter-spacing:.04em;background:var(--gold);color:#1a0f2e;border-color:#fff;animation:blinkpulse 1.6s ease-in-out infinite}
+@keyframes blinkpulse{50%{box-shadow:0 0 0 6px rgba(242,182,50,.35)}}
+
+/* the map */
+#map{background:radial-gradient(ellipse at 50% 0%,#2a1d52 0%,#140d24 70%);padding:clamp(28px,5vw,64px) max(3vw,10px) clamp(40px,6vw,80px)}
+#map .head{max-width:1240px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;justify-content:space-between}
+#map .head h2{margin:0}
+#map .kick{margin:0 0 8px;font:400 12px/1 "Press Start 2P",monospace;color:var(--gold)!important;-webkit-text-stroke:0!important;background:none!important;letter-spacing:.08em}
+#map .head p{margin:6px 0 0;color:var(--soft);font-size:18px}
+.stamps{display:flex;align-items:center;gap:10px;font:700 16px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:#231838;border:2px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px}
+.stamps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:400 15px/1 "Dela Gothic One",sans-serif;font-style:normal;transform:rotate(-8deg)}
+.mapbox{position:relative;max-width:1240px;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 6px #0b0718,0 20px 60px rgba(0,0,0,.5);background:#16224a}
+.mapbox svg.sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox ol{list-style:none;margin:0;padding:0}
+.stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);z-index:3;width:max-content;max-width:150px}
+.stop .mwrap,.stop .medal,.stop .lbl{display:block}
+.stop .medal{position:relative;width:clamp(64px,7.4vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 70%,#4a3a7a,#211640);border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,0 8px 0 #0b0718;overflow:hidden;transition:transform .18s}
+.stop .medal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.stop .medal img.spr{object-fit:contain;object-position:50% 100%;inset:10% 6% 2%;width:88%;height:88%}
+.stop .lbl{margin-top:9px;background:#0b0718;border:2px solid var(--line);border-radius:10px;padding:5px 10px 6px;font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;text-align:center;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.stop .lbl b{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-right:6px;border-radius:50%;background:var(--red);color:#fff;font:400 10px/1 "Press Start 2P",monospace;vertical-align:1px}
+.stop:hover .medal,.stop:focus-visible .medal{transform:translateY(-6px) scale(1.06)}
+.stop:hover .lbl,.stop:focus-visible .lbl,.stop.here .lbl{border-color:var(--gold)}
+.stop:focus-visible{outline:none!important}
+.stop:focus-visible .medal{outline:4px solid #fff;outline-offset:3px}
+.stop .seal{position:absolute;top:-4px;right:-6px;width:34px;height:34px;border-radius:8px;background:var(--red);color:#fff;border:2px solid #fff;display:none;place-items:center;font:400 17px/1 "Dela Gothic One",sans-serif;transform:rotate(12deg);box-shadow:0 3px 0 #0b0718;z-index:2}
+.stop.done .seal{display:grid}
+.stop .mwrap{position:relative}
+.walker{position:absolute;z-index:4;width:clamp(44px,5vw,64px);transform:translate(-50%,-100%);pointer-events:none;transition:none}
+.walker img{width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+.walker.hop img{animation:hop .24s ease-in-out infinite alternate}
+.walker.left img{transform:scaleX(-1)}
+.walker.hop.left img{animation-name:hopl}
+@keyframes hop{to{translate:0 -9px}}
+@keyframes hopl{to{translate:0 -9px}}
+.maphint{max-width:1240px;margin:14px auto 0;color:var(--soft);font-size:16px;text-align:center}
+.cloud{position:absolute;z-index:2;width:120px;height:34px;border-radius:40px;background:rgba(255,255,255,.12);pointer-events:none;animation:drift 60s linear infinite}
+.cloud::before{content:"";position:absolute;left:24px;top:-16px;width:56px;height:40px;border-radius:50%;background:inherit}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);z-index:90;background:#0b0718;border:3px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .35s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* stages */
+dialog.stage{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.stage::backdrop{background:#0b0718}
+dialog.stage[open]{animation:stagein .35s ease-out}
+@keyframes stagein{from{opacity:0;transform:scale(.97)}}
+html.stage-open{overflow:hidden}
+.sbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(3vw,10px);background:rgba(16,10,30,.95);border-bottom:3px solid var(--red)}
+.sbar h2{flex:1;margin:0;font-size:clamp(17px,2.4vw,24px);line-height:1.15;text-align:center}
+.sbar h2 small{display:block;font:400 10px/1.4 "Press Start 2P",monospace;color:var(--gold);letter-spacing:.06em}
+.sbar .tb.icon{width:44px;padding:0;justify-content:center}
+.snext{display:flex;justify-content:center;padding:28px 16px 56px;background:var(--bg)}
+.snext .btn{font-size:18px}
+/* calmer, easier reading inside a stage */
+.stage section[data-k]::before{display:none}
+.stage .band{padding-block:clamp(28px,4vw,56px)}
+.stage .waves{background-image:radial-gradient(circle at 50% 100%,transparent 18px,rgba(59,45,92,.4) 19px,rgba(59,45,92,.4) 21px,transparent 22px,transparent 30px,rgba(59,45,92,.4) 31px,rgba(59,45,92,.4) 33px,transparent 34px)}
+.stage p,.stage li{font-size:max(1em,17px)}
+.stage .lead{font-size:19px;color:#ddd3ec}
+@media(prefers-reduced-motion:reduce){.btn.start,.cloud,.walker.hop img,dialog.stage[open]{animation:none}.stop .medal{transition:none}}
+
+.js .hero .btns .btn{white-space:nowrap}
+@media(max-width:560px){.js .hero .btns .btn{font-size:15px;padding-inline:16px}.js .hero .btns{gap:10px}}
+</style>
+</head>
+<body>
+<title>Let's Go Daruma!</title>
+<meta name="description" content="Let's Go Daruma! A pixel kung fu adventure. Out now on Android, coming soon to iPhone and iPad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an indie game's launch site, loud and warm
+   IDEA a night festival scroll: vermilion temple gates, gold trim, the game's own pixel HUD
+   PICTURE the widescreen key art full-bleed with the launch countdown as a pixel HUD panel over it
+   COLOUR night ink #140d24, vermilion #e8321f, gold #f2b632, sky #7cc6f7 from the game
+   TYPE Dela Gothic One display + M PLUS Rounded 1c text, Press Start 2P only for HUD numbers
+   LAYOUT laptop: key art band, title left over art, countdown right; phone: art, title, countdown stacked */
+:root{color-scheme:dark;--bg:#140d24;--bg2:#1d1433;--card:#251a40;--ink:#fbf3e4;--soft:#c9bfd9;--red:#e8321f;--red2:#b81f12;--gold:#f2b632;--sky:#7cc6f7;--line:#3b2d5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;margin:0;overflow-x:clip}
+img{display:block}
+a{color:var(--gold)}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+h3{font-size:24px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin:0 0 36px}
+.px{font-family:"Press Start 2P",monospace;font-weight:400}
+.waves{background-color:var(--bg2);background-image:radial-gradient(circle at 50% 100%,transparent 18px,var(--line) 19px,var(--line) 21px,transparent 22px,transparent 30px,var(--line) 31px,var(--line) 33px,transparent 34px);background-size:72px 36px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:3px solid var(--red);padding-top:env(safe-area-inset-top,0px)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:"Dela Gothic One",sans-serif;color:var(--ink);text-decoration:none;font-size:18px;white-space:nowrap}
+nav .brand img{width:34px;height:34px;border-radius:8px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav li a{display:block;color:var(--soft);text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+nav li a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:720px){nav .brand span{display:none}nav ul{margin-left:0}}
+/* hero */
+.hero{position:relative;background:#0b0718;overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,24,.92) 0%,rgba(11,7,24,.55) 42%,rgba(11,7,24,0) 70%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;min-height:min(86svh,800px);padding-block:80px 56px}
+.sun{width:92px;height:92px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--gold);display:grid;place-items:center;margin-bottom:22px}
+.sun{position:relative}
+.sun img{width:74px;height:74px;object-fit:contain;transform-origin:50% 92%;animation:rock 3.4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.sun .heart{position:absolute;left:50%;top:-4px;width:14px;height:13px;margin-left:-7px;pointer-events:none;animation:heartup 2.6s ease-out forwards}
+.sun .heart svg{display:block;width:100%;height:100%}
+@keyframes heartup{0%{opacity:0;transform:translate(0,6px) scale(.4)}15%{opacity:1;transform:translate(var(--dx1),-6px) scale(1)}60%{opacity:.85;transform:translate(var(--dx2),-38px) scale(1.05)}100%{opacity:0;transform:translate(var(--dx3),-70px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.sun img{animation:none}.sun .heart{display:none}}
+.hero h1{font-size:clamp(46px,7.4vw,96px);text-shadow:4px 4px 0 var(--red2),8px 8px 0 #0b0718}
+.hero h1 b{display:block;color:var(--gold);font-weight:400}
+.tag{font-size:20px;font-weight:700;margin:18px 0 26px;max-width:30ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font-weight:800;font-size:16px;text-decoration:none;color:#fff;background:var(--red);border:3px solid #fff;box-shadow:4px 4px 0 #0b0718;border-radius:4px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0b0718}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--gold)}
+.cd{background:rgba(20,13,36,.88);border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,8px 8px 0 4px rgba(0,0,0,.5);padding:22px 22px 20px;border-radius:6px}
+.cd .k{font-weight:800;color:var(--gold);font-size:15px;margin:0 0 4px}
+.cd .d{font-family:"Dela Gothic One",sans-serif;font-size:26px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:#0b0718;border:3px solid var(--red);border-radius:4px;text-align:center;padding:14px 4px 10px}
+.tile .n{font-family:"Press Start 2P",monospace;font-size:clamp(20px,2.6vw,30px);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.tile .u{font-size:13px;color:var(--soft);font-weight:700;display:block;margin-top:8px}
+.gp{margin-top:16px}
+.btn.ios{background:#000;color:#fff;border-color:#fff;cursor:default}
+
+.launch .gp.light{background:#fff;color:var(--red2);border-color:#fff;margin-top:20px}
+.cd .note{font-size:14px;color:var(--soft);margin:14px 0 0}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:46vw;gap:28px}.hero .art{height:62vw;object-position:60% 30%}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 62vw),transparent calc(100% - 40vw))}}
+/* video */
+.vids{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.vid{background:var(--card);border:3px solid var(--line);border-radius:6px;padding:10px}
+.vid video{width:100%;display:block;background:#000;border-radius:3px}
+.vid p{margin:10px 4px 2px;font-size:15px;color:var(--soft)}
+.vid p b{color:var(--ink)}
+@media(max-width:860px){.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids .main{grid-column:1/-1}}
+.vids.film{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:20px}
+@media(max-width:860px){.vids.film{grid-template-columns:minmax(0,1fr)}}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.story .doll{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.story .doll::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--red);box-shadow:0 0 0 10px var(--bg2),0 0 0 14px var(--gold)}
+.story .doll img{position:relative;width:100%;height:100%;object-fit:contain;animation:rock 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.scroll{background:#f6ead2;color:#2a1a10;border-radius:4px;padding:30px clamp(20px,3vw,40px);border-top:14px solid var(--red2);border-bottom:14px solid var(--red2);box-shadow:0 0 0 4px var(--gold)}
+.scroll p{margin:0 0 14px;font-size:17px}
+.scroll p:first-child::first-letter{font-family:"Dela Gothic One",sans-serif;float:left;font-size:58px;line-height:.9;margin:4px 10px 0 0;color:var(--red2)}
+@media(max-width:800px){.story{grid-template-columns:minmax(0,1fr);gap:28px}.story .doll{max-width:220px}}
+nav li{flex:none}
+.koans{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.koans span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--soft)}
+/* heroes */
+.frogs{background:linear-gradient(180deg,#0f2a30 0%,#0c1f26 100%);border-top:3px solid #1f4a52;border-bottom:3px solid #1f4a52}
+.ftop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;margin-bottom:32px}
+.ftop .lead{margin-bottom:14px}
+.ftop .tale{color:var(--soft);margin:0 0 12px;max-width:62ch}
+.ftop .tale b{color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.fc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.fc .pic{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 85%,#fff) 0%,var(--c) 70%);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.fc .pic img{width:auto;height:90%;max-width:92%;object-fit:contain;display:block;margin-bottom:4%;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25))}
+.fc .tx{padding:16px 16px 18px}
+.fc h3{font-size:21px}
+.fc .role{font-weight:800;color:var(--gold);margin:6px 0 8px;font-size:14px}
+.fc p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.ftop{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:end;margin:0 0 34px}
+.sh .who{height:clamp(160px,17vw,236px);display:flex;align-items:flex-end;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
+.sh .who img{height:100%;width:auto;display:block}
+.sh h2{margin-bottom:12px}
+.say{position:relative;display:inline-block;background:#fbf3e4;color:#2a1a10;border:3px solid #0b0718;border-radius:16px;padding:10px 16px 11px;font-weight:700;font-size:16px;line-height:1.45;max-width:52ch;box-shadow:4px 4px 0 rgba(0,0,0,.35);margin:0 0 14px}
+.say::before{content:"";position:absolute;left:-15px;bottom:14px;border:9px solid transparent;border-right:12px solid #0b0718}
+.say::after{content:"";position:absolute;left:-9px;bottom:16px;border:7px solid transparent;border-right:9px solid #fbf3e4}
+.say b{color:var(--red2);font-weight:900;margin-right:6px}
+.sh .lead{margin-bottom:0}
+@media(max-width:620px){.sh{grid-template-columns:minmax(0,1fr)}.sh .who{height:150px}.say::before{left:22px;top:-18px;bottom:auto;border:9px solid transparent;border-bottom:12px solid #0b0718}.say::after{left:24px;top:-12px;bottom:auto;border:7px solid transparent;border-bottom:9px solid #fbf3e4}}
+.vgroup{margin:0 0 40px}
+.vgroup h3{font-size:22px;margin:0 0 14px;color:var(--gold)}
+.vids.one{grid-template-columns:minmax(0,1fr);max-width:920px}
+.vids.ads{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.9fr);align-items:start}
+@media(min-width:861px){.vids.ads .vid:not(.wide){grid-row:span 2}.vids.ads .wide{grid-column:3}}
+.vids.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.vids.ads,.vids.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids.ads .wide{grid-column:1/-1}}
+@media(max-width:520px){.vids.three{grid-template-columns:minmax(0,1fr)}}
+.souvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{background:var(--card);border:3px solid var(--line);border-radius:8px;padding:12px 14px 16px;display:flex;flex-direction:column}
+.sv .art{position:relative;height:160px;border-radius:6px;background:radial-gradient(circle at 50% 62%,#3b2d5c 0%,#1b1230 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;margin-bottom:12px}
+.sv .art img{max-height:132px;max-width:92%;width:auto;height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.sv .no{position:absolute;left:8px;top:6px;font-weight:800;font-size:13px;color:var(--gold)}
+.sv h3{font-size:19px}
+.sv .where{font-weight:800;color:var(--gold);font-size:13px;margin:6px 0 8px}
+.sv p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.secret{grid-column:span 3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(90deg,#3a1d06,#6a3a08 50%,#3a1d06);border:3px solid var(--gold);border-radius:10px;padding:20px 24px;margin:0;box-shadow:0 0 0 4px #0b0718,0 0 34px rgba(242,182,50,.35)}
+.secret .lock{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3a1d06;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:30px;box-shadow:0 0 0 4px #0b0718;animation:glowp 2.4s ease-in-out infinite}
+@keyframes glowp{0%,100%{box-shadow:0 0 0 4px #0b0718,0 0 0 rgba(242,182,50,0)}50%{box-shadow:0 0 0 4px #0b0718,0 0 22px rgba(255,214,90,.9)}}
+.secret b{display:block;font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:clamp(20px,2.3vw,28px);line-height:1.15;color:#fff3c8;margin-bottom:8px}
+.secret span{color:#f4dcae;font-size:16px}
+.secret .tally{text-align:center;font-weight:800;color:#f4dcae;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.secret .tally span{display:block;font-family:"Dela Gothic One",sans-serif;font-size:34px;color:var(--gold);line-height:1;letter-spacing:0}
+@media(max-width:1000px){.souvs{grid-template-columns:repeat(3,minmax(0,1fr))}.secret{grid-column:span 2}}
+@media(max-width:760px){.souvs{grid-template-columns:repeat(2,minmax(0,1fr))}.secret{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}.secret .tally{display:none}}
+@media(prefers-reduced-motion:reduce){.secret .lock{animation:none}}
+.ghost{background:radial-gradient(ellipse at 70% 0%,#2a2a5a 0%,#141030 55%,#0c0a1e 100%);border-top:3px solid #3a3a7a;border-bottom:3px solid #3a3a7a}
+.sh .who img.px{image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(160,200,255,.55)) drop-shadow(4px 5px 0 rgba(0,0,0,.35));animation:gfloat 3.2s ease-in-out infinite}
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.gt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.gtl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.gtl li{background:rgba(40,36,90,.55);border:2px solid #3a3a7a;border-radius:8px;padding:12px 16px}
+.gtl b{display:block;color:#bfe0ff;font-size:17px;margin-bottom:3px}
+.gtl span{color:var(--soft);font-size:15px;line-height:1.5}
+.gtg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gtg figure{margin:0;background:#141030;border:3px solid #3a3a7a;border-radius:6px;padding:6px}
+.gtg img{width:100%;aspect-ratio:8/7;object-fit:cover;display:block;border-radius:3px}
+.gtg figcaption{font-size:14px;color:var(--soft);padding:6px 2px 0}
+@media(max-width:900px){.gt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gtg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sh .who img.px{animation:none}}
+.sh .who img.sig{height:62%;margin-left:-2px;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015,1.03)}}
+.sh .who.ghosts{filter:none}
+.sh .who img.gh{margin-left:-10px;filter:drop-shadow(0 0 10px rgba(140,190,255,.75)) drop-shadow(4px 5px 0 rgba(0,0,0,.3));animation:gfloat 3.2s ease-in-out infinite}
+.sh .who img.gh:first-child{margin-left:0}
+@media(max-width:620px){.sh .who.ghosts{height:128px}}
+.sh .who img.doll{height:58%;margin-left:4px;transform-origin:50% 92%;animation:dwob 3.6s ease-in-out infinite}
+@keyframes dwob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.sh .who img.sig,.sh .who img.gh{animation:none}}
+/* manual flipbook */
+.fbwrap{max-width:1040px;margin:0 auto}
+.fb{position:relative;width:100%;aspect-ratio:1800/1285;perspective:2600px;outline:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.fbs{position:absolute;top:0;width:50%;height:100%;background:#c8281a center/cover no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.fbl{left:0;border-radius:6px 0 0 6px}.fbr{right:0;border-radius:0 6px 6px 0}
+.fbs.cov{background-image:repeating-linear-gradient(135deg,#c8281a 0 6px,#b82416 6px 12px)!important}
+.fbs.none{visibility:hidden}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:30px;margin-left:-15px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 45%,rgba(0,0,0,.28) 55%,rgba(0,0,0,0));pointer-events:none}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;display:none;z-index:3}
+.leaf.back{left:0;transform-origin:100% 50%}
+.leaf>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#c8281a center/cover no-repeat}
+.leaf .lb{transform:rotateY(180deg)}
+.leaf.go{display:block;transition:transform .7s cubic-bezier(.45,.05,.3,1)}
+.shelf{height:16px;margin:14px -18px 0;background:linear-gradient(#e0b070 0 2px,#b98448 2px 12px,#1a0f0a 12px);border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.fbbar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px}
+.fbb{font:inherit;font-size:18px;width:52px;height:46px;color:#fff;background:var(--red);border:3px solid #fff;border-radius:4px;box-shadow:4px 4px 0 #0b0718;cursor:pointer}
+.fbb:disabled{opacity:.35;cursor:default}
+.fbn{min-width:170px;text-align:center;font-size:12px;color:var(--gold)}
+@media(max-width:700px){.fb{aspect-ratio:900/1285;max-width:460px;margin:0 auto}.fbs{width:100%}.fbl{display:none}.fbr{border-radius:6px}.spine{display:none}.leaf{left:0;width:100%}.leaf.back{left:0;transform-origin:0 50%}.shelf{max-width:500px;margin-left:auto;margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.leaf.go{transition:none}}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.hc .pic{position:relative;aspect-ratio:1/1;background-color:#170f2c;background-image:radial-gradient(ellipse 60% 55% at 50% 62%,color-mix(in srgb,var(--g,var(--c)) 55%,transparent),transparent 70%),radial-gradient(circle at 50% 100%,transparent 18px,rgba(120,100,190,.22) 19px,rgba(120,100,190,.22) 21px,transparent 22px,transparent 30px,rgba(120,100,190,.22) 31px,rgba(120,100,190,.22) 33px,transparent 34px);background-size:auto,72px 36px;box-shadow:inset 0 0 0 2px rgba(242,182,50,.55),inset 0 -40px 60px rgba(0,0,0,.45)}
+.hc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hc .pic img.full{inset:auto 0 6% 0;margin:0 auto;width:auto;height:88%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.28))}
+.hc .pic .dl{position:absolute;right:10px;bottom:-26px;width:34%;height:auto;inset:auto 10px -14px auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
+.hc .tx{padding:24px 22px 24px}
+.hc .role{font-weight:800;color:var(--gold);margin:6px 0 10px}
+.hc p{margin:0 0 10px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;font-size:14px;margin-top:14px}
+.bar{height:10px;background:#0b0718;border:2px solid var(--line);border-radius:2px}
+.bar i{display:block;height:100%;background:var(--gold)}
+@media(max-width:900px){.heroes{grid-template-columns:minmax(0,1fr)}.hc{flex-direction:row}.hc .pic{width:42%;flex:none;aspect-ratio:auto;min-height:240px}}
+@media(max-width:560px){.hc{flex-direction:column}.hc .pic{width:100%;aspect-ratio:1/1}}
+/* masters */
+.masters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden}
+.mc img{width:100%;height:100%;object-fit:cover}
+.mc .tx{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.mc .st{font-size:14px;color:var(--soft);font-weight:700;margin:0}
+.mc h3{font-size:21px}
+.say{margin:0;font-size:15px;line-height:1.45}
+.say b{color:var(--gold)}
+.skill{margin-top:auto;align-self:flex-start;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:3px}
+.skill.zen{background:var(--sky);color:#0b0718}
+@media(max-width:1080px){.masters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.masters{grid-template-columns:minmax(0,1fr)}}
+/* bestiary */
+.beasts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.bc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:3px solid var(--line);border-radius:6px;padding:14px}
+.bc .sp{height:96px;display:grid;place-items:center;background:radial-gradient(circle,var(--card) 0 60%,transparent 61%)}
+.bc .sp img{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}
+.bc h3{font-size:18px;margin-bottom:4px}
+.bc p{margin:0;font-size:14px;line-height:1.45;color:var(--soft)}
+/* screens */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--red) var(--card)}
+.car figure{flex:0 0 min(520px,82vw);margin:0;scroll-snap-align:start;background:var(--card);border:3px solid var(--line);border-radius:6px;padding:8px}
+.car .crt{position:relative;aspect-ratio:8/7;overflow:hidden;border-radius:3px}
+.car .crt img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.car .crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);pointer-events:none}
+.car figcaption{font-size:15px;padding:8px 4px 2px;color:var(--soft)}
+.carnav{display:flex;gap:10px;justify-content:flex-end;margin:-70px 0 26px}
+.carnav button{width:48px;height:48px;font:inherit;font-size:22px;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--gold);border-radius:4px;cursor:pointer}
+.carnav button:hover{background:var(--red)}
+@media(max-width:700px){.carnav{margin:0 0 16px;justify-content:flex-start}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:3px solid var(--line);border-radius:6px;overflow:hidden}
+.ft{background:var(--bg);padding:24px 22px}
+.ft .big{font-family:"Dela Gothic One",sans-serif;font-size:44px;color:var(--gold);line-height:1}
+.ft h3{font-size:19px;margin:10px 0 6px}
+.ft p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+/* launch */
+.gptop{display:none}
+@media(max-width:860px){.gptop:not([hidden]){display:inline-flex;font-size:19px}}
+.launch{background:var(--red);color:#fff;text-align:left}
+.launch .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.launch h2{color:#fff;text-shadow:3px 3px 0 var(--red2)}
+.launch p{margin:0;font-size:19px;max-width:52ch}
+.launch .tiles{min-width:min(460px,100%)}
+.launch .tile{border-color:#fff;background:var(--red2)}
+@media(max-width:860px){.launch .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800}
+footer img{width:44px;height:44px;border-radius:10px}
+/* zen fighters */
+.zf{background:repeating-linear-gradient(115deg,rgba(232,50,31,.07) 0 2px,transparent 2px 26px),radial-gradient(ellipse at 50% 0%,rgba(120,20,30,.6),transparent 60%),#14070c;border-top:3px solid #e8321f;border-bottom:3px solid #e8321f}
+.hero h1.logo{margin:0 0 6px;line-height:0}.hero h1.logo img{display:block;width:min(440px,88vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.part{display:table;font-family:"Press Start 2P",monospace;font-size:11px;letter-spacing:.1em;background:#e8321f;color:#fff;padding:8px 12px 7px;border-radius:3px;margin:0 0 18px;box-shadow:3px 3px 0 #0b0718}
+.part.p1{background:var(--gold);color:#0b0718}
+.zf .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.zf h2{font-size:clamp(40px,6vw,72px);color:var(--gold);text-shadow:4px 4px 0 var(--red2),8px 8px 0 #0b0718}
+.free{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--gold);color:#140d24;border:3px solid #fff;box-shadow:5px 5px 0 var(--red2);border-radius:4px;padding:10px 16px;margin:6px 0 22px;transform:rotate(-1.5deg)}
+.free b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(20px,2.6vw,28px);line-height:1.05}
+.free span{font-weight:800;font-size:15px}
+.zf .lead{margin-bottom:20px}
+.zf ul.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zf ul.pts li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:baseline;color:var(--soft);font-size:16px}
+.zf ul.pts li b{font-family:"Dela Gothic One",sans-serif;font-weight:400;color:var(--ink);font-size:26px;text-align:right}
+.zf ul.pts li i{font-style:normal;color:var(--ink);font-weight:800}
+.zf .film{background:var(--card);border:3px solid var(--gold);border-radius:6px;padding:10px}
+.zf .film video{width:100%;display:block;background:#000;border-radius:3px;aspect-ratio:16/9}
+.djc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:40px 0 8px;background:linear-gradient(135deg,#2a1248,#14233e);border:3px solid #5ae8ff;border-radius:10px;padding:22px;box-shadow:0 0 0 4px #0b0718,0 0 34px rgba(90,232,255,.25)}
+.djc .art img{width:100%;height:auto;border-radius:8px;border:3px solid #0b0718;box-shadow:0 0 0 3px #ff5ae8}
+.djc .tag{font-family:"Press Start 2P",monospace;font-size:11px;color:#5ae8ff;letter-spacing:.06em;margin:0 0 10px}
+.djc h3{font-size:clamp(30px,3.4vw,44px);text-shadow:3px 3px 0 #a01a8a,6px 6px 0 #0b0718}
+.djc .role{color:var(--gold);font-weight:800;margin:8px 0 10px}
+.djc p{color:var(--soft);margin:0 0 10px}
+.djc ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px;display:grid;gap:6px}
+.djc ul b{color:var(--ink)}
+.djc .film{margin:0}
+.vlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vc{background:var(--card);border:3px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:16px 18px 18px}
+.vc .pic{height:200px;display:flex;align-items:flex-end;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 30%,#1b1230) 0%,#1b1230 70%);border-radius:8px;margin-bottom:14px;padding:10px}
+.vc .pic img{max-height:100%;width:auto;max-width:100%;filter:drop-shadow(3px 5px 0 rgba(0,0,0,.35))}
+.vc .pic img.px{image-rendering:pixelated;height:150px}
+.vc .pic.duo img{max-height:90%}
+.vc h3{font-size:22px}
+.vc .role{color:var(--gold);font-weight:800;font-size:14px;margin:6px 0 8px}
+.vc p{color:var(--soft);font-size:15.5px;margin:0}
+.vl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.vbox{background:#0b0718;border:2px dashed var(--gold);border-radius:10px;padding:16px 18px}
+.vbox p{color:var(--soft);font-size:15.5px;margin:6px 0 12px}
+.vbox .bath,.vbox .ani{display:flex;align-items:flex-end;justify-content:space-between;gap:4px}
+.vbox .bath img,.vbox .ani img{flex:0 1 auto;min-width:0;max-width:13%;object-fit:contain}
+.vbox .bath img{height:96px;width:auto}
+.vbox .ani img{width:auto;height:auto!important;max-height:84px}
+@media(max-width:900px){.vlg,.vl2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.djc{grid-template-columns:minmax(0,1fr)}.djc .art{max-width:300px}}
+.zf .film p{margin:10px 4px 2px;font-size:15px;color:var(--soft)}
+.zf .film p b{color:var(--ink)}
+.zgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 0;padding:0}
+.zgrid figure{margin:0;background:var(--card);border:3px solid var(--line);border-radius:6px;padding:8px}
+.zgrid .crt{position:relative;aspect-ratio:8/7;overflow:hidden;border-radius:3px}
+.zgrid .crt img{width:100%;height:100%;object-fit:cover}
+.zgrid .crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);pointer-events:none}
+.zgrid figcaption{font-size:15px;padding:8px 4px 2px;color:var(--soft)}
+.zf .how{margin:18px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.zf .top{grid-template-columns:minmax(0,1fr);gap:28px}.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+/* b1242 site: leaner pages */
+.vid.dj{border-color:#5ae8ff;box-shadow:0 0 0 3px #2a1248,0 0 28px rgba(90,232,255,.25)}
+.vids.lead2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.vids.trl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.vids.trl2{grid-template-columns:minmax(0,1fr)}}
+.vid.md{border-color:#ff6ad8;box-shadow:0 0 0 3px #2a1248,0 0 28px rgba(255,106,216,.3)}
+@media(max-width:860px){.vids.lead2{grid-template-columns:minmax(0,1fr)}}
+.djplay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-size:22px;background:#0b0718;border:3px solid #5ae8ff;border-radius:10px;padding:26px 16px;text-align:center}
+.djplay span{width:64px;height:64px;border-radius:50%;background:#ff5ae8;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 0 0 4px #0b0718,0 0 0 7px #5ae8ff}
+.djplay small{font:700 14px "M PLUS Rounded 1c",sans-serif;color:var(--soft)}
+.djplay:hover span{background:#5ae8ff}
+.clip:not(.open)>.bc:nth-child(n+10),.clip:not(.open)>.sv:nth-of-type(n+7){display:none}
+.more{display:block;margin:22px auto 0;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 0 #a8770f}
+.more:hover{background:#ffd062}
+/* Noodles n' Chill */
+.chill{background:linear-gradient(180deg,#1b1030 0%,#2a1630 100%)}
+.nc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}}
+.tv{background:#3a2418;border-radius:22px;padding:18px 18px 46px;box-shadow:inset 0 0 0 4px #5a3a24,0 18px 40px rgba(0,0,0,.45);position:relative}
+.tv::after{content:"";position:absolute;right:26px;bottom:14px;width:18px;height:18px;border-radius:50%;background:#1a0e08;box-shadow:-30px 0 0 #1a0e08,-60px 2px 0 -5px #e8321f}
+.scr{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;cursor:pointer}
+.scr img{position:absolute;left:0;top:0;width:118%;height:118%;max-width:none;object-fit:cover;opacity:0;transition:opacity 2.5s ease;will-change:transform,opacity}
+.scr img.on{opacity:1}
+.scr .ttl{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:clamp(20px,3.4vw,40px);color:#fff5e0;text-shadow:3px 3px 0 #b81f12,0 0 18px rgba(0,0,0,.6);transition:opacity 1.5s;pointer-events:none}
+.scr .ttl small{display:block;font:700 clamp(12px,1.5vw,16px) "M PLUS Rounded 1c",sans-serif;text-shadow:0 1px 4px #000;letter-spacing:.08em;margin-top:6px}
+.scr .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(232,50,31,.92);color:#fff;border:0;font-size:32px;padding-left:6px;cursor:pointer;box-shadow:0 0 0 5px rgba(255,255,255,.85)}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45));pointer-events:none}
+.ncb{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--soft);font-size:15px}
+.ncb button{font:800 15px "M PLUS Rounded 1c",sans-serif;background:var(--gold);color:var(--bg);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-width:92px}
+.ncb .bar{flex:1;height:6px;background:#140d24;border-radius:3px;overflow:hidden}
+.ncb .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.trk{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.trk li{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.trk li b{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold)}
+.trk li span{flex:1}
+.trk li em{font-style:normal;color:var(--soft);font-size:14px}
+.trk li.now{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.story .doll img{animation:none}html{scroll-behavior:auto}}
+/* buy the book */
+.book{background:radial-gradient(ellipse at 20% 40%,#3a1a52 0%,transparent 60%),radial-gradient(ellipse at 85% 80%,#4a1416 0%,transparent 55%),var(--bg);border-block:3px solid var(--line);overflow:hidden}
+.cards .hd{text-align:center;max-width:680px;margin:0 auto 34px}
+.cards .badge{display:table;margin:0 auto 10px}
+.cards .fan{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:0;padding:20px 0 10px}
+.cards .fan img{width:clamp(130px,16vw,210px);height:auto;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.55);margin:0 -14px;transform:rotate(var(--r)) translateY(var(--y));transition:transform .25s ease;position:relative}
+.cards .fan img:hover{transform:rotate(0) translateY(-22px) scale(1.06);z-index:2}
+.cards .stamp{display:inline-block;margin:26px auto 0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;padding:8px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 0 0 3px var(--gold)}
+.cards .cgft{text-align:center}
+.cards .cgft p{color:var(--soft)}
+@media (max-width:700px){.cards .fan img{margin:6px -10px}}
+.book .top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.book .stage{position:relative;display:grid;place-items:center;padding:30px 0 40px}
+.book .stage::before{content:"";position:absolute;width:min(92%,440px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,182,50,.20) 0 7deg,transparent 7deg 18deg);animation:bkspin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.bk3d{position:relative;width:min(66%,300px);aspect-ratio:640/914;perspective:1400px}
+.bk3d .b{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:bkfloat 6s ease-in-out infinite}
+.bk3d:hover .b{transform:rotateY(-8deg) rotateX(2deg) scale(1.03)}
+@keyframes bkfloat{50%{translate:0 -10px}}
+.bk3d .f,.bk3d .bk,.bk3d .sp,.bk3d .pg{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
+.bk3d .f{background:url(img/book_cover.webp) center/cover;transform:translateZ(9px);box-shadow:inset 6px 0 10px rgba(0,0,0,.35),inset -2px 0 0 rgba(255,255,255,.15)}
+.bk3d .f::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);background-size:260% 100%;animation:bkshine 5s ease-in-out infinite}
+@keyframes bkshine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.bk3d .bk{background:url(img/book_back.webp) center/cover;transform:translateZ(-9px) rotateY(180deg)}
+.bk3d .pg{inset:3px 0 3px auto;width:18px;background:repeating-linear-gradient(90deg,#fdf6e3 0 1px,#e6dac0 1px 2px);transform:translateX(calc(var(--w,300px) - 18px)) rotateY(90deg) translateZ(9px);right:auto;left:0}
+.bk3d .sp{width:18px;background:linear-gradient(90deg,#9a1a10,#e8321f 50%,#9a1a10);transform:rotateY(-90deg) translateZ(9px);transform-origin:left}
+.bk3d .sh{position:absolute;left:8%;right:-6%;bottom:-36px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(10px)}
+.book .float{position:absolute;width:54px;filter:drop-shadow(2px 3px 0 #0b0718);animation:bkbob 4s ease-in-out infinite}
+.book .float.a{left:2%;top:8%;rotate:-14deg}.book .float.b{right:4%;top:2%;width:40px;animation-delay:-1.3s;rotate:12deg}.book .float.c{right:0;bottom:8%;width:62px;animation-delay:-2.6s;rotate:-8deg}
+@keyframes bkbob{50%{translate:0 -12px}}
+.book .badge{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border:2px solid #fff;box-shadow:3px 3px 0 #0b0718;rotate:-3deg;margin-bottom:14px}
+.book .facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+.book .facts li{background:#0b0718;border:2px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.book .buy{display:flex;flex-wrap:wrap;gap:14px}
+.book .btn.amz{background:linear-gradient(180deg,#ffd76a,#f2b632);color:#1a1006;border-color:#fff}
+.book .btn.amz b{font-weight:900}
+.book .note{font-size:14px;color:var(--soft);margin-top:12px}
+.book h3{font-size:22px;color:var(--gold);margin:56px 0 6px}
+.book .peek{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,19vw,210px);gap:22px;overflow-x:auto;padding:22px 6px 26px;scroll-snap-type:x mandatory;scrollbar-color:var(--gold) transparent}
+.book .peek button{all:unset;cursor:zoom-in;scroll-snap-align:start;display:block;background:#f6ead2;padding:8px 8px 10px;border-radius:3px;box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #0b0718;transition:transform .25s}
+.book .peek button:nth-child(odd){rotate:-2deg}.book .peek button:nth-child(even){rotate:2deg}
+.book .peek button:hover,.book .peek button:focus-visible{transform:translateY(-8px) scale(1.04);rotate:0deg;outline:none}
+.book .peek img{display:block;width:100%;height:auto;border-radius:2px}
+.book .peek span{display:block;color:#2a1a10;font-weight:800;font-size:13px;text-align:center;margin-top:7px}
+.bklb{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(8,4,16,.9);padding:4vh 4vw}
+.bklb.on{display:grid}
+.bklb img{max-height:88vh;max-width:92vw;border:4px solid var(--gold);border-radius:4px;box-shadow:0 0 0 4px #0b0718}
+.bklb button{position:absolute;top:14px;right:16px;font:900 28px/1 sans-serif;color:#fff;background:var(--red);border:3px solid #fff;width:46px;height:46px;border-radius:4px;cursor:pointer}
+@media(max-width:860px){.book .top{grid-template-columns:minmax(0,1fr)}.bk3d{width:min(62vw,280px)}}
+@media(prefers-reduced-motion:reduce){.book .stage::before,.bk3d .b,.bk3d .f::after,.book .float{animation:none}}
+.studio{background:var(--bg2);border-block:3px solid var(--line)}
+.studio .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.studio .logo{width:100%;height:auto;max-width:420px;border-radius:10px;background:#000;border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,8px 8px 0 4px rgba(0,0,0,.45)}
+.studio .me{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.studio .me img{flex:none;width:112px;height:112px;object-fit:cover;object-position:50% 0;border-radius:50%;background:var(--gold);border:4px solid var(--red)}
+.studio .me h2{margin:0}
+.studio .me .k{font-weight:800;color:var(--gold);font-size:15px;margin:0 0 4px}
+.studio p{max-width:62ch}
+.studio .poses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;max-width:520px;margin:8px 0 20px}
+.studio .poses img{width:100%;height:150px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.35))}
+.studio .contact{font-weight:700;margin:0}
+@media(max-width:860px){.studio .in{grid-template-columns:minmax(0,1fr)}.studio .logo{max-width:240px;margin-inline:auto}}
+@media(max-width:600px){.studio .me img{width:84px;height:84px}.studio .poses img{height:110px}}
+</style>
+
+<nav aria-label="Sections"><div class="in">
+  <a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let's Go Daruma!</span></a>
+  <ul>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#heroes">Heroes</a></li>
+    <li><a href="#village-life">Villages</a></li>
+    <li><a href="#bestiary">Bestiary</a></li>
+    <li><a href="#zen-fighters">Zen Fighters</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#manual">Manual</a></li>
+    <li><a href="#card-game">Cards</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#launch">Launch</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="petals" aria-hidden="true"><i style="left:32.4%;animation-duration:10.2s;animation-delay:-10.4s;transform:scale(0.64)"></i><i style="left:53.6%;animation-duration:11.9s;animation-delay:-0.9s;transform:scale(0.90)"></i><i style="left:3.7%;animation-duration:12.5s;animation-delay:-1.1s;transform:scale(0.65)"></i><i style="left:42.5%;animation-duration:15.6s;animation-delay:-2.0s;transform:scale(0.73)"></i><i style="left:62.7%;animation-duration:16.6s;animation-delay:-9.2s;transform:scale(0.84)"></i><i style="left:97.6%;animation-duration:9.4s;animation-delay:-13.7s;transform:scale(0.77)"></i><i style="left:14.4%;animation-duration:9.9s;animation-delay:-4.9s;transform:scale(1.09)"></i><i style="left:18.1%;animation-duration:13.7s;animation-delay:-10.2s;transform:scale(0.82)"></i><i style="left:54.8%;animation-duration:9.5s;animation-delay:-1.0s;transform:scale(0.72)"></i><i style="left:68.0%;animation-duration:12.4s;animation-delay:-5.0s;transform:scale(0.95)"></i><i style="left:45.3%;animation-duration:11.4s;animation-delay:-12.7s;transform:scale(1.02)"></i><i style="left:24.4%;animation-duration:13.6s;animation-delay:-8.4s;transform:scale(1.13)"></i><i style="left:72.9%;animation-duration:11.3s;animation-delay:-15.7s;transform:scale(0.67)"></i><i style="left:41.8%;animation-duration:15.1s;animation-delay:-2.4s;transform:scale(0.89)"></i><i style="left:3.9%;animation-duration:14.3s;animation-delay:-12.2s;transform:scale(0.94)"></i><i style="left:87.5%;animation-duration:11.5s;animation-delay:-11.1s;transform:scale(0.96)"></i><i style="left:58.0%;animation-duration:12.6s;animation-delay:-13.4s;transform:scale(1.17)"></i><i style="left:47.4%;animation-duration:14.3s;animation-delay:-1.0s;transform:scale(1.02)"></i><i style="left:64.7%;animation-duration:16.9s;animation-delay:-13.2s;transform:scale(0.77)"></i><i style="left:38.6%;animation-duration:14.3s;animation-delay:-0.4s;transform:scale(0.88)"></i><i style="left:16.8%;animation-duration:9.9s;animation-delay:-0.9s;transform:scale(1.06)"></i><i style="left:12.9%;animation-duration:11.0s;animation-delay:-6.3s;transform:scale(1.12)"></i></div>
+  <img class="art" src="img/keyart.webp" alt="Daruma, Hoji and Hime with their animal masters under a festival sky">
+  <div class="in band">
+    <div>
+      <div class="sun"><img src="img/doll_daruma_1.webp" data-faces="9" alt=""></div>
+      <h1 class="logo"><img src="img/logo.webp" alt="Let's Go Daruma!" width="1000" height="446"></h1>
+      <p class="tag">A pixel kung fu journey east, one bo staff and one koan at a time.</p>
+      <div class="btns">
+        <a class="btn gp gptop" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp gptop ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
+        <a class="btn" href="#videos">▶ Watch gameplay</a>
+        <a class="btn alt" href="#zen-fighters">Zen Fighters inside</a>
+      </div>
+    </div>
+    <div class="cd" aria-live="polite">
+      <p class="k">Coming to Google Play for Android</p>
+      <p class="d">25 December 2026</p>
+      <div class="tiles" data-cd>
+        <div class="tile"><span class="n" data-u="d">--</span><span class="u">days</span></div>
+        <div class="tile"><span class="n" data-u="h">--</span><span class="u">hours</span></div>
+        <div class="tile"><span class="n" data-u="m">--</span><span class="u">minutes</span></div>
+        <div class="tile"><span class="n" data-u="s">--</span><span class="u">seconds</span></div>
+      </div>
+      <p class="note">Free demo, one-time unlock for the full game. No ads. The full game includes Zen Fighters, open from the start.</p>
+      <a class="btn gp" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
+    </div>
+  </div>
+</header>
+
+<section data-k="話" style="--k:'話'" class="band waves" id="story"><div class="in story">
+  <div class="doll"><img src="img/doll_daruma_1.webp" data-faces="9" alt="A red Daruma doll"></div>
+  <div>
+    <p class="part p1">PART ONE &middot; THE JOURNEY</p>
+    <h2>The story</h2>
+    <div class="scroll">
+      <p>Long ago, in a kingdom beyond the western edge of Asia, a prince was born. His wide blue eyes and big smile made everyone happy. His name was Daruma.</p>
+      <p>Daruma loved to meditate. He also loved climbing trees. He was a very busy prince.</p>
+      <p>Then one day, in a nearby forest, a tree fell. CRACK! The sound carried a question: does a falling tree make a sound if nobody hears it?</p>
+      <p>More questions came. What is the sound of one hand? Who am I? When am I? His calm was gone. His trusty bo staff, however, was still around.</p>
+      <p>So Daruma packed a little bundle, grabbed his staff, and walked east toward the rising sun to find the answers.</p>
+    </div>
+    <div class="koans"><span>An empty cup can hold new tea.</span><span>Fall seven times, rise eight.</span><span>Nine years of sitting.</span></div>
+  </div>
+</div></section>
+
+<section data-k="勇" style="--k:'勇'" class="band" id="heroes"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_daruma_win.webp" alt="Daruma cheering" loading="lazy"><img class="sig" src="img/sig_daruma_med.webp" alt="Daruma meditating, in the Sigma style" loading="lazy"></div>
+    <div>
+      <h2>Three heroes</h2>
+      <p class="say"><b>Daruma:</b>Pick one of us, or pick two and swap whenever you like. Each of us turns into a Daruma doll, too.</p>
+      <p class="lead">The Sigma heroes: play as Daruma, Hoji or Hime, or take two along with Solo Swap and switch between them any time.</p>
+    </div>
+  </div>
+  <div class="heroes">
+    <article class="hc" style="--c:#7cc6f7;--g:#e8321f">
+      <div class="pic"><img class="full" src="img/g_daruma_idle.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
+      <div class="tx">
+        <h3>Daruma</h3>
+        <p class="role">Bo staff master</p>
+        <p>The prince with too many questions. He walks east with a bundle and a staff, and every animal he beats teaches him a new move.</p>
+      </div>
+    </article>
+    <article class="hc" style="--c:#f2b632;--g:#3f7bff">
+      <div class="pic"><img class="full" src="img/g_hoji_idle.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
+      <div class="tx">
+        <h3>Hoji</h3>
+        <p class="role">Tea-sipping master · Easy mode</p>
+        <p>Never goes anywhere without his teapot. Easy mode hero for a calmer journey. Ask him about his forehead.</p>
+      </div>
+    </article>
+    <article class="hc" style="--c:#f5a6c8;--g:#ff5aa8">
+      <div class="pic"><img class="full" src="img/g_hime_idle.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
+      <div class="tx">
+        <h3>Hime</h3>
+        <p class="role">Sweet bo master</p>
+        <p>Kind, quick and very good with a staff. Her smile is soft. Her bo is not.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+
+<section data-k="技" style="--k:'技'" class="band waves" id="masters"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_eagle_point.webp" alt="The Crane Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_crane.webp" alt="The Crane Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>The animal masters</h2>
+      <p class="say"><b>Crane Master:</b>Each of us guards a stage. Ask us a question we cannot answer, and we will teach you our style.</p>
+      <p class="lead">Every stage ends with a master. This is how Kung Fu began. Probably.</p>
+    </div>
+  </div>
+  <div class="masters" id="mlist"></div>
+</div></section>
+
+<div class="cutin" style="--c:#ffb020;--px:78%" aria-hidden="false"><div class="ci"><div><q>ROAR! Come back when you have earned your stripes!</q><cite>TIGER</cite></div><img src="img/zfp_tiger.webp" alt="TIGER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="村" style="--k:'村'" class="band waves" id="village-life"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji" loading="lazy"><img class="sig doll" src="img/sig_hoji_med.webp" alt="Hoji meditating" loading="lazy"></div>
+    <div>
+      <h2>Village life</h2>
+      <p class="say"><b>Hoji:</b>Every village has a tea house, a hot spring and a cat on a cushion. I checked. Twice.</p>
+      <p class="lead">Between the stages, six villages to wander: every door opens, every cat can be petted, and the locals have opinions.</p>
+    </div>
+  </div>
+  <div class="vlg">
+    <article class="vc" style="--c:#c88aff">
+      <div class="pic"><img src="img/vl_madame.webp" alt="Madame Daikon at her table with her crystal ball" loading="lazy"></div>
+      <h3>Madame Daikon</h3><p class="role">Seer of all seven villages (there are six)</p>
+      <p>Her ball came from a market stall and her spirit guide is a radish. She is a complete phony, until the real spirits cut in mid-reading with true advice for exactly where you are in your journey. Then she spooks herself silly. Find her FORTUNES shop in every village, or <a href="#fighter-daikon">meet her in Zen Fighters</a>.</p>
+    </article>
+    <article class="vc" style="--c:#ff5ae8">
+      <div class="pic"><img src="img/vl_drum.webp" alt="The lion dance drum" loading="lazy"></div>
+      <h3>The Lion Drum</h3><p class="role">Rhythm game &middot; in every dojo</p>
+      <p>Hit the arrows on the beat, mash the gold bars, hold the pink ones, and climb from EASY to HARD. The old master in headphones keeps time. Loudly.</p>
+    </article>
+    <article class="vc" style="--c:#f2b632">
+      <div class="pic"><img class="px" src="img/vl_sage.webp" alt="The Monkey Sage meditating on his rock" loading="lazy"></div>
+      <h3>The Monkey Sage</h3><p class="role">Grand Sage of Monkey Island (not the Monkey King)</p>
+      <p>Three hundred years on the same rock, he says. The rock says forty. His wisdom can only be knocked loose: bop him on the head for another lesson, mostly about bananas. Ten little coins hang over his head. Rumour says there is something golden.</p>
+    </article>
+  </div>
+  <div class="vl2">
+    <div class="vbox">
+      <h3>The sauna regulars</h3>
+      <p>Far left of every village: hot pools, a shower hut and a sauna where eight locals never leave the benches. Keep the heat in the green and they look comfy. Too hot and they puff and turn red. Too cold and they shiver. In Yurei Village the regulars are ghosts.</p>
+      <div class="bath"><img src="img/vl_bath_m0.webp" alt="" loading="lazy"><img src="img/vl_bath_f0.webp" alt="" loading="lazy"><img src="img/vl_bath_m1.webp" alt="" loading="lazy"><img src="img/vl_bath_f1.webp" alt="" loading="lazy"><img src="img/vl_bath_m2.webp" alt="" loading="lazy"><img src="img/vl_bath_f2.webp" alt="" loading="lazy"><img src="img/vl_bath_m3.webp" alt="" loading="lazy"><img src="img/vl_bath_f3.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="vbox">
+      <h3>Village animals</h3>
+      <p>Cats nap on cushions, shibas and huskies follow you around, hens peck, the rooster struts, monkeys hop through Vine Hollow and a yak stands in the snow at Himalaya Pass looking unimpressed. Pet them. They like it. Mostly.</p>
+      <div class="ani"><img src="img/vl_a_dog0_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_cat0_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_hen1_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_chick_walk.webp" alt="" loading="lazy" style="height:30px"><img src="img/vl_a_rooster_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_monkey_walk.webp" alt="" loading="lazy" style="height:54px"><img src="img/vl_a_dog3_walk.webp" alt="" loading="lazy" style="height:70px"><img src="img/vl_a_yak.webp" alt="" loading="lazy" style="height:84px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-k="蛙" style="--k:'蛙'" class="band frogs" id="frog-cousins"><div class="in">
+  <div class="ftop">
+    <div>
+      <div class="sh">
+        <div class="who"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin, holding a goldfish" loading="lazy"></div>
+        <div>
+          <h2>The Frog Cousins</h2>
+          <p class="say"><b>Raja:</b>Fresh fish, top coin! Come and see us at the koi pond in every village.</p>
+          <p class="lead">Five frogs, five villages, one family business: fish.</p>
+        </div>
+      </div>
+      <p class="tale">For ninety-nine years, <b>Grandpa Gamaguchi</b> ran the only fish stall in the land. When he finally retired to a quiet lily pad, he couldn't decide which grandchild should take over, so he gave every one of them a pond.</p>
+      <p class="tale">Now five cousins run five fish markets, one at the koi pond at the bottom of every village, and each one insists theirs is the best. They pay top coin for anything you catch, tell terrible jokes for free, and send each other letters by carrier koi. Bring them a Golden Koi and watch their eyes bulge. Bring them a Dragon Koi and catch them before they faint.</p>
+    </div>
+    <div class="vid">
+      <video src="vid/frog_cousins.mp4" poster="img/frog_cousins_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Frog Cousins Fish Markets</b> · commercial, 10 seconds</p>
+    </div>
+  </div>
+  <div class="fgrid">
+    <article class="fc" style="--c:#f2b632">
+      <div class="pic"><img src="img/frogfull_gold.webp" alt="Raja, the gold frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Raja</h3><p class="role">Kingdom Bazaar · goldfish</p><p>The showman of the family. Wears his jewelled turban to bed, winks at every customer and pays for your fish with a flourish.</p></div>
+    </article>
+    <article class="fc" style="--c:#7cc472">
+      <div class="pic"><img src="img/frogfull_green.webp" alt="Moss, the green frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Moss</h3><p class="role">Vine Hollow · carp</p><p>So relaxed he chews on a leaf all day. He has never once hurried, not even for a Golden Koi. Especially not for a Golden Koi.</p></div>
+    </article>
+    <article class="fc" style="--c:#e8624a">
+      <div class="pic"><img src="img/frogfull_red.webp" alt="Hong, the red frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Hong</h3><p class="role">Three Kingdoms Market · red koi</p><p>The loudest frog in three kingdoms. He shouts every price, every joke and every "ribbit". He means well. Loudly.</p></div>
+    </article>
+    <article class="fc" style="--c:#a8dcf5">
+      <div class="pic"><img src="img/frogfull_blue.webp" alt="Yuki, the blue frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Yuki</h3><p class="role">Himalaya Pass · kohaku koi</p><p>Always a little cold, never without his scarf. Swears the pond is warmer than it looks. Has knitted a scarf for every cousin; nobody wears them.</p></div>
+    </article>
+    <article class="fc" style="--c:#a98bd6">
+      <div class="pic"><img src="img/frogfull_purple.webp" alt="Brother Plum, the purple frog cousin" loading="lazy"></div>
+      <div class="tx"><h3>Brother Plum</h3><p class="role">Song Mountain Gate · catfish</p><p>A Shaolin monk who found perfect inner peace, until someone sold him a Dragon Koi. He fainted into the pond. Twice.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section data-k="霊" style="--k:'霊'" class="band ghost" id="ghost-town"><div class="in">
+  <div class="sh">
+    <div class="who ghosts"><img class="gh" src="img/sig_ghost_m.webp" style="height:100%;animation-delay:-0.0s" alt="A ghost man with a topknot and headband" loading="lazy"><img class="gh" src="img/sig_ghost_f.webp" style="height:93%;animation-delay:-0.8s" alt="A ghost woman with long black hair and a red bow" loading="lazy"><img class="gh" src="img/sig_ghost_k.webp" style="height:86%;animation-delay:-1.6s" alt="A ghost kid holding a red lantern" loading="lazy"><img class="gh" src="img/sig_ghost_e.webp" style="height:100%;animation-delay:-2.4s" alt="A old ghost with a long white beard and a blue flame" loading="lazy"></div>
+    <div>
+      <h2>Ghost Town</h2>
+      <p class="say"><b>Ghost:</b>Booo... sorry, force of habit. Welcome to Yurei Village! Population: technically zero.</p>
+      <p class="lead">On the road to Hungry Ghost Hollow lies a village where it is always midnight. Everyone floats, everyone glows, and nobody can hold a coin, so please slide them over gently.</p>
+    </div>
+  </div>
+  <div class="gt">
+    <ul class="gtl">
+      <li><b>Lucky Ghost</b><span>The village arcade. Neon, lanterns and a ghost mascot who is very excited to see you. Win tickets, trade them for prizes. Boo!</span></li>
+      <li><b>Grave Whack</b><span>Ghosts pop out of the graves. Whack the naughty red-eyed ones, grab the gold ones, and do NOT whack the friendly lantern ghosts. They bruise easily.</span></li>
+      <li><b>Sleepy Inn</b><span>Warm tea for the living, and a coffin-bed for 100 coins. Very comfy. Dreams included.</span></li>
+      <li><b>Soul Food Stall</b><span>Dumplings made of steam, ginger and regret.</span></li>
+      <li><b>Ghost tales</b><span>"I died of embarrassment in the year 1403. I am still not over it." Talk to everyone; the locals have had centuries to work on their stories.</span></li>
+    </ul>
+    <div class="gtg">
+      <figure><img src="img/yurei_street.webp" alt="The hero among glowing ghost villagers in Yurei Village" loading="lazy"><figcaption>Do not mind the glowing. We are all very well lit.</figcaption></figure>
+      <figure><img src="img/yurei_grave.webp" alt="Grave Whack: a hammer over rows of graves as ghosts pop up" loading="lazy"><figcaption>Grave Whack: spare the orange ones!</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section data-k="宝" style="--k:'宝'" class="band waves" id="souvenirs"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_idle.webp" alt="Hoji with his travel gourd" loading="lazy"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
+    <div>
+      <h2>Souvenirs</h2>
+      <p class="say"><b>Hoji:</b>Thirteen treasures are hidden along the road east. Find them all and... well. You'll see.</p>
+      <p class="lead">Each one waits in a stage: up a tall tree, behind a cracked cave wall or on a high ledge. Bring them home to the Souvenir Lodge and they sit on your shelves.</p>
+    </div>
+  </div>
+  <div class="souvs clip" id="slist">
+    <article class="sv">
+      <div class="art"><span class="no">1</span><img src="img/souv_daruma.webp" width="110" height="110" alt="White Daruma Doll" loading="lazy"></div>
+      <h3>White Daruma Doll</h3>
+      <p class="where">Crane Meadow &middot; at the top of a tall tree</p>
+      <p>Blank eyes, waiting for a wish. Paint in one eye when you make it, the other when it comes true. He has been waiting a while.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">2</span><img src="img/souv_cat.webp" width="101" height="139" alt="Lucky Money Cat" loading="lazy"></div>
+      <h3>Lucky Money Cat</h3>
+      <p class="where">Crane Meadow &middot; behind a cracked cave wall</p>
+      <p>One paw up, forever waving customers in. The shopkeepers of Kingdom Bazaar swear by him. He swears by coins.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">3</span><img src="img/souv_bagua.webp" width="120" height="120" alt="Bagua Mirror" loading="lazy"></div>
+      <h3>Bagua Mirror</h3>
+      <p class="where">Crane Meadow &middot; on a high ledge</p>
+      <p>Eight sides, eight trigrams, and no bad luck allowed through the door. Hang it facing out. Never at the neighbours.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">4</span><img src="img/souv_shrine.webp" width="125" height="115" alt="Mini Shinto Shrine" loading="lazy"></div>
+      <h3>Mini Shinto Shrine</h3>
+      <p class="where">Snake Hollow &middot; at the top of a tall tree</p>
+      <p>A very small god lives here. Very quiet. Leave him a grain of rice and a polite bow; he notices.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">5</span><img src="img/souv_gong.webp" width="144" height="130" alt="Mini Bronze Gong" loading="lazy"></div>
+      <h3>Mini Bronze Gong</h3>
+      <p class="where">Snake Hollow &middot; behind a cracked cave wall</p>
+      <p>BONNNG! Struck once at dawn by a monk who wanted everyone else to be awake too. The neighbours love it.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">6</span><img src="img/souv_fan.webp" width="202" height="130" alt="Decorative Fan" loading="lazy"></div>
+      <h3>Decorative Fan</h3>
+      <p class="where">Snake Hollow &middot; on a high ledge</p>
+      <p>Plum blossoms and gold leaf. In most hands it cools a summer afternoon. In Hime's hands it is a weapon.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">7</span><img src="img/souv_kungfu.webp" width="101" height="158" alt="Kung Fu Master Figure" loading="lazy"></div>
+      <h3>Kung Fu Master Figure</h3>
+      <p class="where">Bamboo After Dark &middot; at the top of a tall tree</p>
+      <p>An old master frozen on one leg in crane stance. He has held the pose for three hundred years and still won't say why.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">8</span><img src="img/souv_noodle.webp" width="120" height="125" alt="Steaming Noodle Bowl" loading="lazy"></div>
+      <h3>Steaming Noodle Bowl</h3>
+      <p class="where">Bamboo After Dark &middot; behind a cracked cave wall</p>
+      <p>Still hot, somehow. Do not ask how. Do not ask Hime either; she will only make you another bowl.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">9</span><img src="img/souv_tea.webp" width="125" height="86" alt="Tea Set" loading="lazy"></div>
+      <h3>Tea Set</h3>
+      <p class="where">Bamboo After Dark &middot; on a high ledge</p>
+      <p>For guests who stay a long, long time. Hoji says the wisdom is in the second cup. The third cup is just tea.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">10</span><img src="img/souv_sword.webp" width="144" height="91" alt="Samurai Sword" loading="lazy"></div>
+      <h3>Samurai Sword</h3>
+      <p class="where">Stone Tiger Temple &middot; behind a cracked cave wall</p>
+      <p>Folded a thousand times, polished a thousand more. For display only. Mostly.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">11</span><img src="img/souv_nunchaku.webp" width="101" height="125" alt="Nunchucks" loading="lazy"></div>
+      <h3>Nunchucks</h3>
+      <p class="where">Stone Tiger Temple &middot; at the top of a tall tree</p>
+      <p>Whirl carefully. Ask Hoji about his forehead.</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">12</span><img src="img/souv_tv.webp" width="187" height="154" alt="TV & Game Console" loading="lazy"></div>
+      <h3>TV & Game Console</h3>
+      <p class="where">Hungry Ghost Hollow &middot; behind a cracked cave wall</p>
+      <p>Press START to avoid meditation. Some say this little console can do more than it lets on...</p>
+    </article>
+    <article class="sv">
+      <div class="art"><span class="no">13</span><img src="img/souv_incense.webp" width="101" height="245" alt="Burning Incense" loading="lazy"></div>
+      <h3>Burning Incense</h3>
+      <p class="where">Hungry Ghost Hollow &middot; at the top of a tall tree</p>
+      <p>Smells like inner peace and sandalwood. Burns for exactly as long as your patience does.</p>
+    </article>
+    <div class="secret">
+    <div class="lock" aria-hidden="true">?</div>
+    <div><b>Collect all 13 and an incredibly awesome secret unlocks.</b><span>We're not saying what it is. Only that it is big, it is worth every tree you climb, and nobody who has found it has put it down since.</span></div>
+    <div class="tally" aria-hidden="true"><span>13</span>souvenirs</div>
+  </div>
+  </div>
+  <button class="more" type="button" data-for="slist">Show all 13</button>
+</div></section>
+
+<section data-k="妖" style="--k:'妖'" class="band" id="bestiary"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_cobra_idle.webp" alt="The Snake Master" loading="lazy"><img class="sig doll" src="img/sig_doll_snake.webp" alt="The Snake Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>Bestiary</h2>
+      <p class="say"><b>Snake Master:</b>Sssso many troublemakers on the road east. Here are my notesss. Mossstly accurate.</p>
+      <p class="lead">Yokai, oni and other troublemakers. Field notes are not entirely serious.</p>
+    </div>
+  </div>
+  <div class="beasts clip" id="blist"></div>
+  <button class="more" type="button" data-for="blist">Show all 31</button>
+</div></section>
+
+<div class="cutin l" style="--c:#a86aff;--px:22%" aria-hidden="false"><div class="ci"><div><q>I was in your shadow the whole fight.</q><cite>PANTHER</cite></div><img src="img/zfp_panther.webp" alt="PANTHER" loading="lazy" width="560" height="669"></div></div>
+<section data-k="画" style="--k:'画'" class="band waves" id="screens"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_panther_point.webp" alt="The Panther Master pointing" loading="lazy"><img class="sig doll" src="img/sig_doll_panther.webp" alt="The Panther Master's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>Screenshots</h2>
+      <p class="say"><b>Panther Master:</b>Look closely. I see everything, even in the dark.</p>
+      <p class="lead">Tree houses, the palace, mini games, mystery stages and a giant doll duel.</p>
+    </div>
+  </div>
+  <div class="carnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+  <div class="car" id="car" tabindex="0" aria-label="Screenshots"></div>
+</div></section>
+
+<section data-k="禅" style="--k:'禅'" class="band zf" id="zen-fighters"><div class="in">
+  <p class="part">PART TWO &middot; THE ARCADE FIGHTING GAME</p>
+  <div class="sh">
+    <div class="who"><img src="img/g_monkey_win.webp" alt="The Monkey King, fists raised" loading="lazy"><img class="sig doll" src="img/sig_doll_monkey.webp" alt="The Monkey King's Sigma animal Daruma doll" loading="lazy"></div>
+    <div>
+      <h2>Zen Fighters</h2>
+      <p class="say"><b>Monkey King:</b>Beat all of them. Then come and find me on Monkey Island.</p>
+    </div>
+  </div>
+  <div class="free"><b>Included with the full game</b><span>Open from the start: once you unlock the full game, pick it straight from the title menu. No need to play through the story first.</span></div>
+  <div class="top">
+    <div>
+      <p class="lead">A full one-on-one arcade fighting game, built right into Let's Go Daruma!</p>
+      <ul class="pts">
+        <li><b>12</b><span><i>Fighters.</i> Daruma, Hime and Hoji face the Crane, Snake, Panther and Tiger masters, the Monkey King (beat him to unlock him), DJ Grandpa, Queen Padma, the Lucky Cat and Madame Daikon.</span></li>
+        <li><b>13</b><span><i>Arenas.</i> The six story stages come alive, plus Monkey Island, the Shaolin Temple, Sunset Beach, the Palace Balcony, the neon Disco Dojo, Kitty's Dreamland and Daikon's Parlour. Fight by day, at golden hour or under the moon, with real-time light on every fighter and stone lanterns, Daruma statues and candles you can smash.</span></li>
+        <li><b>8</b><span><i>Fights to the top.</i> Six rivals, a mirror match against yourself, then the final boss: the Monkey King. Beat him and he joins the roster.</span></li>
+        <li><b>&#9775;</b><span><i>Real moves.</i> Chain punches and kicks into combos and cancel them into specials. Throw the Zen Wave, pull your opponent into HUNDRED FISTS and HUNDRED KICKS, double jump, air stomp and THROW. Win the match and you turn into your doll. Ommm.</span></li>
+                <li><b>&#38899;</b><span><i>Supers.</i> Fill the gauge: the five animals blaze over 少林功夫, then each fighter's own emblem and kanji slam in for a signature finish.</span></li>
+              </ul>
+    </div>
+    <div class="film">
+      <video src="vid/zf_intro.mp4" poster="img/zf_intro_poster.jpg" controls playsinline preload="metadata"></video>
+      <p><b>Zen Fighters</b> &middot; intro film, 10 seconds</p>
+    </div>
+  </div>
+  <div class="roster" id="roster">
+    <div class="rs-head"><p class="rs-kick">SELECT YOUR FIGHTER</p><p class="rs-sub">Twelve fighters, every one with their own style, specials and super. Tap a fighter.</p></div>
+    <div class="rs-stage">
+  <article class="rs-card" id="fighter-daruma" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_daruma.webp" alt="Daruma, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_daruma.webp" alt="Daruma's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 01 / 12 &middot; ALL-ROUNDER</p>
+      <h3 class="rs-name">Daruma</h3>
+      <p class="rs-style">Staff of the Bodhi</p>
+      <p class="rs-bio">The prince with too many questions. He walked east with a bundle and a bo staff, and every animal master he beat taught him a move. Now he uses all of them at once. Balanced, stubborn and very hard to knock over. He is a Daruma doll, after all.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Bodhi Sweep</b></li><li><span>Down + Skill</span><b>Rising Staff</b></li><li><span>Special</span><b>Ice Ball</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Daruma:</b>Fall down seven times, stand up eight. You only fell once.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-hime" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_hime.webp" alt="Hime, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_hime.webp" alt="Hime's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 02 / 12 &middot; ZONER</p>
+      <h3 class="rs-name">Hime</h3>
+      <p class="rs-style">Rainbow Sleeve Wand</p>
+      <p class="rs-bio">Kind, quick and very good with a staff. Her smile is soft. Her bo is not. In Zen Fighters she keeps you at a rainbow&#x27;s length, and her Sleeve Shield catches a blow and answers it with a ribbon of colour.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Rainbow Ribbon</b></li><li><span>Down + Skill</span><b>Sleeve Shield (parry)</b></li><li><span>Special</span><b>Rainbow Blast</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Hime:</b>A princess bows to no one. Least of all to you.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-hoji" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_hoji.webp" alt="Hoji, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_hoji.webp" alt="Hoji's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 03 / 12 &middot; TRICKSTER</p>
+      <h3 class="rs-name">Hoji</h3>
+      <p class="rs-style">Flowing Gourd Fist</p>
+      <p class="rs-bio">Never goes anywhere without his teapot. He rolls, he drops in from above, and when he is bored he floods the whole stage with tea. He looks half asleep. He is not.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Gourd Roll</b></li><li><span>Down + Skill</span><b>Gourd Drop (overhead)</b></li><li><span>Special</span><b>Tea Tsunami</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Hoji:</b>Hmph. Was that a fight? I thought it was a nap.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-eagle" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_eagle.webp" alt="Crane, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_eagle.webp" alt="Crane's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 04 / 12 &middot; KEEP-AWAY</p>
+      <h3 class="rs-name">Crane</h3>
+      <p class="rs-style">White Wing Karate</p>
+      <p class="rs-bio">Master of Crane Meadow and the first guardian on the road east. Patient as a heron on one leg: he hops away, waits for you to come closer, then strikes once with his beak. Once is usually enough.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Wing Hop</b></li><li><span>Down + Skill</span><b>Crane Beak</b></li><li><span>Special</span><b>Crane Kick</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Crane:</b>One wing, one leg, one strike. That is all it takes.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-cobra" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_cobra.webp" alt="Snake, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_cobra.webp" alt="Snake's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 05 / 12 &middot; SPEEDSTER</p>
+      <h3 class="rs-name">Snake</h3>
+      <p class="rs-style">Hooded Venom Fist</p>
+      <p class="rs-bio">Master of Snake Hollow. Quick as a whip and hard to pin down, he slides under your attacks and spits venom from across the stage. Lightest hitter in the roster, toughest skin.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Venom Strikes</b></li><li><span>Down + Skill</span><b>Serpent Slide</b></li><li><span>Special</span><b>Venom Spit</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em></div>
+      <p class="say"><b>Snake:</b>Sssstay down. The venom does the rest.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-panther" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_panther.webp" alt="Panther, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_panther.webp" alt="Panther's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 06 / 12 &middot; RUSHDOWN</p>
+      <h3 class="rs-name">Panther</h3>
+      <p class="rs-style">Shadow Claw</p>
+      <p class="rs-bio">Guardian of Bamboo After Dark and the fastest fighter there is. He pounces from your shadow, rakes you with his claws and is gone before the lanterns stop swinging.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Shadow Pounce (overhead)</b></li><li><span>Down + Skill</span><b>Claw Rush</b></li><li><span>Special</span><b>Triple Shadow Charge</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em></div>
+      <p class="say"><b>Panther:</b>I was in your shadow the whole fight.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-tiger" data-id="tiger" style="--c:#ffb020;--c2:#c85a10">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_tiger.webp" alt="Tiger, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_tiger.webp" alt="Tiger's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 07 / 12 &middot; POWERHOUSE</p>
+      <h3 class="rs-name">Tiger</h3>
+      <p class="rs-style">Iron Stripe Brawler</p>
+      <p class="rs-bio">The Hungry Tiger of the Stone Tiger Temple. Slow, loud and the hardest hitter in the game. His Tiger Charge shrugs off one blow on the way in, and his special ends with the most famous move in kung fu: the butt stomp.</p>
+      <ul class="rs-moves"><li><span>Back + Skill</span><b>Tiger Charge (shrugs a blow)</b></li><li><span>Down + Skill</span><b>Tiger Claw Slam</b></li><li><span>Special</span><b>Turbo Tiger Butt Stomp</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></em><span>Defence</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Tiger:</b>ROAR! Come back when you have earned your stripes!</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-monkey" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_monkey.webp" alt="Monkey King, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_monkey.webp" alt="Monkey King's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 08 / 12 &middot; BOSS<span class="bdg">BOSS</span></p>
+      <h3 class="rs-name">Monkey King</h3>
+      <p class="rs-style">Ruyi Golden Staff</p>
+      <p class="rs-bio">The Great Sage Equal to Heaven waits at the top of the ladder on Monkey Island. He jumps three times, swings a golden staff and buries the stage in bananas. Beat him and he joins your roster.</p>
+      <ul class="rs-moves"><li><span>Triple jump</span><b>Up, up, up</b></li><li><span>Staff</span><b>Ruyi Golden Staff</b></li><li><span>Special</span><b>Banana Tsunami</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Monkey King:</b>The Great Sage Equal to Heaven bows to no one!</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-djg" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_djg.webp" alt="DJ Grandpa, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_djg.webp" alt="DJ Grandpa's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 09 / 12 &middot; GRANDMASTER</p>
+      <h3 class="rs-name">DJ Grandpa</h3>
+      <p class="rs-style">Turntable Tai Chi</p>
+      <p class="rs-bio">Seventy years of kung fu, seven of DJing. His Zen Wave is an arrow off the Lion Drum, his Bass Drop ends a 13-hit combo, and when he jumps, up, up, he flies. Then the beat drops. So do you. <a class="rs-trl" href="#new-challenger">&#9654; Watch his trailer</a></p>
+      <ul class="rs-moves"><li><span>Zen Wave</span><b>Drum arrows (parry them!)</b></li><li><span>Special</span><b>Bass Drop</b></li><li><span>Up, up</span><b>He flies</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>DJ Grandpa:</b>Seventy years of kung fu, seven of DJing. Both of them on beat.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-padma" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_padma.webp" alt="Queen Padma, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_padma.webp" alt="Queen Padma's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 10 / 12 &middot; ARCHER</p>
+      <h3 class="rs-name">Queen Padma</h3>
+      <p class="rs-style">Royal Lotus Archery</p>
+      <p class="rs-bio">Daruma&#x27;s mother followed her son&#x27;s footsteps east, bow drawn. She looses a Flaming Lotus that bursts into petals, fires her charged Zen Wave straight off the bow, and her Lotus Parry sends punches flying and arrows home to whoever threw them.</p>
+      <ul class="rs-moves"><li><span>Special</span><b>Flaming Lotus</b></li><li><span>Down + Punch</span><b>Lotus Parry (reflects)</b></li><li><span>Back + Skill</span><b>Sari Sweep</b></li><li><span>Down + Skill</span><b>Lotus Rise</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em></div>
+      <p class="say"><b>Queen Padma:</b>Sit up straight, dear. A queen notices posture.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-cat" data-id="cat" style="--c:#ffd23a;--c2:#ff8a1a">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_cat.webp" alt="Lucky Cat, painted portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_cat.webp" alt="Lucky Cat's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 11 / 12 &middot; LUCKY CHARM</p>
+      <h3 class="rs-name">Lucky Cat</h3>
+      <p class="rs-style">Beckoning Paw Kung Fu</p>
+      <p class="rs-bio">The porcelain money cat from the shop counter jumped down, still waving. He hops from pose to pose like the statue he is, throws gold coins instead of Zen Waves, and his Lucky Koban bursts like a treasure chest. He meows. A lot.</p>
+      <ul class="rs-moves"><li><span>Zen Wave</span><b>Lucky coins</b></li><li><span>Special</span><b>Lucky Koban</b></li><li><span>Back + Skill</span><b>Beckoning Barrage</b></li><li><span>Down + Skill</span><b>Lucky Spin</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Lucky Cat:</b>I beckoned. You came. You fell over.</p>
+    </div>
+  </article>
+  <article class="rs-card" id="fighter-daikon" data-id="daikon" style="--c:#d08aff;--c2:#ff4ab8">
+    <div class="rs-art"><img class="rs-por" src="img/zfp_daikon.webp" alt="Madame Daikon, painted super-move portrait" loading="lazy" width="560" height="669"><img class="rs-doll" src="img/zfd_daikon.webp" alt="Madame Daikon's Sigma Daruma doll" loading="lazy"></div>
+    <div class="rs-tx">
+      <p class="rs-tag">FIGHTER 12 / 12 &middot; MYSTIC</p>
+      <h3 class="rs-name">Madame Daikon</h3>
+      <p class="rs-style">Mystic Radish Fist</p>
+      <p class="rs-bio">The village fortune teller is a fraud, and she foresaw you saying so. She swings a daikon, hurls her crystal ball until it shatters (FORESEEN!) and makes the rest up. Until her eyes glow blue. Then it is all true, and nobody is more scared than she is. Even her doll panics. <a class="rs-trl" href="#daikon-ad">&#9654; Watch her commercial</a></p>
+      <ul class="rs-moves"><li><span>Special</span><b>Crystal Ball</b></li><li><span>Back + Skill</span><b>Daikon Flurry</b></li><li><span>Down + Skill</span><b>Rising Fortune</b></li></ul>
+      <div class="rs-st"><span>Power</span><em><i class="on"></i><i class="on"></i><i></i><i></i><i></i></em><span>Defence</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></em><span>Speed</span><em><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></em></div>
+      <p class="say"><b>Madame Daikon:</b>I foresaw this. I also foresaw lunch. Lunch was closer.</p>
+    </div>
+  </article>
+    </div>
+    <div class="rs-grid" role="tablist" aria-label="Zen Fighters roster"><button class="rs-tile" type="button" data-id="daruma" style="--c:#ff8a2a;--c2:#d8261a" aria-label="Daruma"><img src="img/zfp_daruma.webp" alt="" loading="lazy"><span>Daruma</span></button><button class="rs-tile" type="button" data-id="hime" style="--c:#ff7ad8;--c2:#8a5aff" aria-label="Hime"><img src="img/zfp_hime.webp" alt="" loading="lazy"><span>Hime</span></button><button class="rs-tile" type="button" data-id="hoji" style="--c:#4ac8ff;--c2:#1a5ad8" aria-label="Hoji"><img src="img/zfp_hoji.webp" alt="" loading="lazy"><span>Hoji</span></button><button class="rs-tile" type="button" data-id="eagle" style="--c:#bfe0ff;--c2:#7aa8e8" aria-label="Crane"><img src="img/zfp_eagle.webp" alt="" loading="lazy"><span>Crane</span></button><button class="rs-tile" type="button" data-id="cobra" style="--c:#6aff4a;--c2:#1a8a3a" aria-label="Snake"><img src="img/zfp_cobra.webp" alt="" loading="lazy"><span>Snake</span></button><button class="rs-tile" type="button" data-id="panther" style="--c:#a86aff;--c2:#3a1a8a" aria-label="Panther"><img src="img/zfp_panther.webp" alt="" loading="lazy"><span>Panther</span></button><button class="rs-tile" type="button" data-id="tiger" style="--c:#ffb020;--c2:#c85a10" aria-label="Tiger"><img src="img/zfp_tiger.webp" alt="" loading="lazy"><span>Tiger</span></button><button class="rs-tile" type="button" data-id="monkey" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Monkey King"><img src="img/zfp_monkey.webp" alt="" loading="lazy"><span>Monkey King</span><span class="bdg">BOSS</span></button><button class="rs-tile" type="button" data-id="djg" style="--c:#5ae8ff;--c2:#ff4ad8" aria-label="DJ Grandpa"><img src="img/zfp_djg.webp" alt="" loading="lazy"><span>DJ Grandpa</span></button><button class="rs-tile" type="button" data-id="padma" style="--c:#ffc84a;--c2:#ff4a9a" aria-label="Queen Padma"><img src="img/zfp_padma.webp" alt="" loading="lazy"><span>Queen Padma</span></button><button class="rs-tile" type="button" data-id="cat" style="--c:#ffd23a;--c2:#ff8a1a" aria-label="Lucky Cat"><img src="img/zfp_cat.webp" alt="" loading="lazy"><span>Lucky Cat</span></button><button class="rs-tile" type="button" data-id="daikon" style="--c:#d08aff;--c2:#ff4ab8" aria-label="Madame Daikon"><img src="img/zfp_daikon.webp" alt="" loading="lazy"><span>Madame Daikon</span></button></div>
+  </div>
+  <div class="zgrid" id="zlist"></div>
+</div></section>
+
+<div class="cutin l" style="--c:#ff7ad8;--px:22%" aria-hidden="false"><div class="ci"><div><q>A princess bows to no one. Least of all to you.</q><cite>HIME</cite></div><img src="img/zfp_hime.webp" alt="HIME" loading="lazy" width="560" height="669"></div></div>
+<section data-k="映" style="--k:'映'" class="band" id="videos"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hoji_point.webp" alt="Hoji pointing at the videos"><img class="sig" src="img/sig_hoji_med.webp" alt="Hoji meditating, in the Sigma style" loading="lazy"></div>
+    <div>
+      <h2>See it move</h2>
+      <p class="say"><b>Hoji:</b>Pour yourself a cup of tea and watch. This is the real game, no tricks.</p>
+      <p class="lead">Real gameplay, two trailers, the karaoke, the commercials and the short films.</p>
+    </div>
+  </div>
+  <div class="vgroup" id="new-challenger">
+    <div class="vids trl2">
+      <div class="vid md">
+        <video src="vid/madame_daikon_trailer.mp4" poster="img/daikon_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>Madame Daikon&#39;s trailer</b> &middot; a new challenger! 67 seconds of Zen Fighters: her Crystal Ball, the Daikon of Destiny super and a radish that has spoken. No refunds.</p>
+      </div>
+      <div class="vid dj">
+        <video src="vid/dj_grandpa_trailer.mp4" poster="img/dj_trailer_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>DJ Grandpa&#39;s trailer</b> &middot; 80 seconds of Zen Fighters: drum arrows, parries, the Bass Drop and a super that rains arrows.</p>
+      </div>
+    </div>
+    <div class="vids lead2" style="margin-top:20px">
+      <div class="vid" style="grid-column:1/-1;width:100%;max-width:760px;margin:0 auto">
+        <video src="vid/gameplay.mp4" poster="img/gameplay_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Gameplay</b> &middot; a minute of short bursts: villages, down the wells, side-scrolling fights, a boss battle, the mine cart, the deep sea, Shaolin Temple, Monkey Island, Zen Mode tree houses, Noodle Time, Snack Time, beach meditation, one hand clapping, Zen Fighters and Dreamland.</p>
+      </div>
+    </div>
+  </div>
+  <div class="vgroup" id="karaoke">
+    <h3>Sing along: Let&#39;s Go Daruma!</h3>
+    <div class="vids lead2">
+      <div class="vid" style="grid-column:1/-1;width:100%;max-width:760px;margin:0 auto">
+        <video src="vid/karaoke.mp4" poster="img/karaoke_poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:8/7"></video>
+        <p><b>Karaoke on the beach</b> &middot; the whole theme song, 2 minutes 45, with the words lighting up as they are sung. The lyrics are spelled the way they sound, with the original Japanese underneath, so anyone can join in. Learn it here, then sing it at the karaoke machine in the Souvenir Lodge while the whole village dances.</p>
+      </div>
+    </div>
+  </div>
+  <div class="vgroup">
+    <h3>Commercials</h3>
+    <div class="vids ads">
+      <div class="vid">
+        <video src="vid/reel_en.mp4" poster="img/reel_en_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Commercial</b> &middot; English</p>
+      </div>
+      <div class="vid">
+        <video src="vid/reel_tr.mp4" poster="img/reel_tr_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Reklam</b> &middot; T&uuml;rk&ccedil;e</p>
+      </div>
+      <div class="vid wide">
+        <video src="vid/noodle_hut.mp4" poster="img/noodle_hut_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Hime's Noodle Hut</b> &middot; 10 seconds. Even the animal masters can't resist a bowl.</p>
+      </div>
+      <div class="vid wide" id="daikon-ad">
+        <video src="vid/madame_daikon.mp4" poster="img/madame_daikon_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Madame Daikon Knows All</b> &middot; 52 seconds. A fortune teller films her own commercial. It goes well until one of the fortunes comes true.</p>
+      </div>
+    </div>
+  </div>
+  <div class="vgroup">
+    <h3>Short films</h3>
+    <div class="vids three">
+      <div class="vid">
+        <video src="vid/film_twoeyes.mp4" poster="img/film_twoeyes_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The Two Eyes</b> &middot; 82 seconds. Prince Daruma leaves his palace to find the meaning of life, learns the masters' secrets, and faces the Azure Dragon.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/making_of.mp4" poster="img/making_of_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>The making of Let's Go Daruma!</b> &middot; 45 seconds. From one picture in August 2025 and a hero drawn in code, through 1,050 builds, to the game today.</p>
+      </div>
+      <div class="vid">
+        <video src="vid/every_now_and_zen.mp4" poster="img/every_now_and_zen_poster.jpg" controls playsinline preload="metadata"></video>
+        <p><b>Every Now and Zen</b> &middot; 39 seconds. A soap opera parody: love, betrayal and a lot of meditating. It also plays on the tree house TV.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section data-k="麺" style="--k:'麺'" class="band chill" id="noodles"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating" loading="lazy"></div>
+    <div>
+      <h2>Noodles n' Chill</h2>
+      <p class="say"><b>Hime:</b>Rain on the window, a bowl of ramen, nowhere to be. Best channel on the tree house TV. I may be biased.</p>
+      <p class="lead">A lo-fi channel on the tree house TV. Slow pans over steaming bowls, soft cross-fades and two rainy-day study songs. Press play and take a break.</p>
+    </div>
+  </div>
+  <div class="nc">
+    <div>
+      <div class="tv"><div class="scr" id="ncS" role="button" tabindex="0" aria-label="Play Noodles n' Chill">
+        <div class="ttl" id="ncT">NOODLES N' CHILL<small>lo-fi beats to slurp to</small></div>
+        <button class="big" id="ncBig" type="button" aria-label="Play">&#9654;</button>
+      </div></div>
+      <div class="ncb"><button type="button" id="ncP">&#9654; Play</button><div class="bar"><i id="ncBar"></i></div><span id="ncTm">0:00 / 3:54</span></div>
+    </div>
+    <div>
+      <ol class="trk" id="ncL">
+        <li data-i="0"><b>01</b><span>Rainy Day Study</span><em>1:53</em></li>
+        <li data-i="1"><b>02</b><span>Rainy Day Study II</span><em>2:01</em></li>
+      </ol>
+      <p style="color:var(--soft);font-size:15px;margin:14px 2px 0">Both songs play once, one after the other. In the game the channel keeps going for as long as you leave the TV on.</p>
+    </div>
+  </div>
+</div></section>
+
+<section data-k="書" style="--k:'書'" class="band waves" id="manual"><div class="in">
+  <div class="sh">
+    <div class="who"><img src="img/g_hime_idle.webp" alt="Hime" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
+    <div>
+      <h2>The game manual</h2>
+      <p class="say"><b>Hime:</b>Every hero should read the manual. I read it twice. Then I hit things with my staff.</p>
+      <p class="lead">Fifty pages from the bookshelf in the Souvenir Lodge, in two parts. <b>The Journey</b>: the story, the controls, the heroes, the bosses, the villages, the mini games, the frogs, the souvenirs and the bestiary. <b>Zen Fighters</b>: moves, specials, supers, all twelve fighters and the thirteen arenas. Turn the pages with the arrows, a click, a swipe or your keyboard.</p>
+    </div>
+  </div>
+  <div class="fbwrap">
+    <div class="fb" id="fb" tabindex="0" aria-label="Game manual, page-turning book" role="region">
+      <div class="fbl fbs" id="fbL"></div><div class="fbr fbs" id="fbR"></div>
+      <div class="leaf" id="leaf"><div class="lf" id="leafF"></div><div class="lb" id="leafB"></div></div>
+      <div class="spine"></div>
+    </div>
+    <div class="shelf"></div>
+    <div class="fbbar"><button class="fbb" id="fbP" type="button" aria-label="Previous page">&#9664;</button><span class="fbn px" id="fbN">COVER</span><button class="fbb" id="fbX" type="button" aria-label="Next page">&#9654;</button></div>
+  </div>
+</div></section>
+
+<section data-k="札" style="--k:'札'" class="band waves cards" id="card-game"><div class="in">
+  <div class="hd">
+    <span class="badge">Something new</span>
+    <h2>The Card Game</h2>
+    <p class="lead">Daruma, Hime, Hoji and the whole cast are stepping off the screen and onto the table. Masters, villagers, monsters and places from the game, each with brand-new art.</p>
+  </div>
+  <div class="fan">
+    <img src="img/card_dj_grandpa.webp" alt="DJ Grandpa card" loading="lazy" width="480" height="673" style="--r:-12deg;--y:18px">
+    <img src="img/card_madame_daikon.webp" alt="Madame Daikon card" loading="lazy" width="480" height="673" style="--r:-7deg;--y:6px">
+    <img src="img/card_jade_dragon.webp" alt="Jade Dragon card" loading="lazy" width="480" height="673" style="--r:-2deg;--y:0px">
+    <img src="img/card_chibi_hime.webp" alt="Chibi Hime card" loading="lazy" width="480" height="673" style="--r:3deg;--y:0px">
+    <img src="img/card_tiger_master.webp" alt="Tiger Master card" loading="lazy" width="480" height="673" style="--r:8deg;--y:6px">
+    <img src="img/card_mine_cart_run.webp" alt="Mine Cart Run card" loading="lazy" width="480" height="673" style="--r:13deg;--y:18px">
+  </div>
+  <div class="cgft">
+    <span class="stamp">COMING SOON</span>
+    <p>Want to hear first? Write to <a href="mailto:press@letsgodaruma.com?subject=Card%20game%20updates">press@letsgodaruma.com</a> and we'll let you know.</p>
+  </div>
+</div></section>
+
+<section data-k="師" style="--k:'師'" class="band studio" id="studio"><div class="in">
+  <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
+  <div>
+    <div class="me">
+      <img src="img/studio_jon_portrait.webp" alt="Pixel-art portrait of Jonathan Heilig in a patched denim jacket" width="523" height="640">
+      <div><p class="k">Made by</p><h2>Lion Dance Games</h2></div>
+    </div>
+    <p>Lion Dance Games is a one-person studio: Jonathan Heilig, an author, illustrator and English teacher.</p>
+    <p>Let's Go Daruma! began as his picture book, <i>Daruma's Incredibly Awesome Story</i>. When he first wrote it, he wanted to hire coders and start a game studio, but the budget and the time weren't there while he was raising his young daughters. With today's tools, he finally built the whole game from scratch, on his own.</p>
+    <div class="poses">
+      <img src="img/studio_jon_standing.webp" alt="Pixel-art Jonathan standing in his denim jacket and Daruma T-shirt" loading="lazy" width="192" height="520">
+      <img src="img/studio_jon_cheering.webp" alt="Pixel-art Jonathan cheering with a raised fist" loading="lazy" width="293" height="520">
+      <img src="img/studio_jon_dizzy.webp" alt="Pixel-art Jonathan dizzy, with stars circling his head" loading="lazy" width="220" height="520">
+      <img src="img/studio_jon_daruma.webp" alt="Jonathan drawn as a Daruma doll" loading="lazy" width="387" height="520">
+    </div>
+    <p>Huge thanks to our team of testers, whose notes and playing time shaped every update before launch.</p>
+    <p class="contact">Press and creators: <a href="mailto:press@letsgodaruma.com">press@letsgodaruma.com</a></p>
+  </div>
+</div></section>
+
+<section data-k="本" style="--k:'本'" class="band book" id="book"><div class="in">
+  <div class="top">
+    <div class="stage">
+      <img class="float a" src="img/doll_daruma_1.webp" data-faces="9" alt="" aria-hidden="true">
+      <img class="float b" src="img/doll_hoji.webp" alt="" aria-hidden="true">
+      <img class="float c" src="img/doll_hime.webp" alt="" aria-hidden="true">
+      <div class="bk3d"><div class="b"><div class="bk"></div><div class="sp"></div><div class="f" role="img" aria-label="Cover of Daruma's Incredibly Awesome Story by Jonathan Heilig"></div></div><div class="sh"></div></div>
+    </div>
+    <div>
+      <span class="badge">Where it all began</span>
+      <h2>Buy the Book</h2>
+      <p class="lead">Before the game, there was the picture book. <i>Daruma's Incredibly Awesome Story</i> is Jonathan Heilig's retelling of the legend behind the Daruma doll: a young prince walks east in search of answers, meets the crane, the snake, the panther and the tiger, and finally sits face to face with the eye of the dragon.</p>
+      <ul class="facts"><li>Written and illustrated by Jonathan Heilig</li><li>60 full-colour pages</li><li>Paperback and Kindle</li></ul>
+      <div class="buy">
+        <a class="btn amz" href="https://www.amazon.com/dp/B086GD44N9" target="_blank" rel="noopener">📖 <b>Buy the paperback</b> on Amazon</a>
+        <a class="btn alt" href="https://www.amazon.com/dp/B0867MDJM7" target="_blank" rel="noopener">Read it on Kindle</a>
+      </div>
+      <p class="note">You can also read the whole book inside the game, on the bookshelf in the Souvenir Lodge.</p>
+    </div>
+  </div>
+  <h3>Take a peek inside</h3>
+  <div class="peek" id="bkPeek"><button type="button" data-src="img/book_p10.webp"><img src="img/book_p10.webp" alt="The storyteller, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The storyteller</span></button><button type="button" data-src="img/book_p14.webp"><img src="img/book_p14.webp" alt="Young Daruma, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>Young Daruma</span></button><button type="button" data-src="img/book_p24.webp"><img src="img/book_p24.webp" alt="The crane, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The crane</span></button><button type="button" data-src="img/book_p28.webp"><img src="img/book_p28.webp" alt="The snake, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The snake</span></button><button type="button" data-src="img/book_p32.webp"><img src="img/book_p32.webp" alt="The panther, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The panther</span></button><button type="button" data-src="img/book_p36.webp"><img src="img/book_p36.webp" alt="The tiger, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The tiger</span></button><button type="button" data-src="img/book_p44.webp"><img src="img/book_p44.webp" alt="Shaolin, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>Shaolin</span></button><button type="button" data-src="img/book_p51.webp"><img src="img/book_p51.webp" alt="The dragon, a page from Daruma's Incredibly Awesome Story" loading="lazy" width="640" height="914"><span>The dragon</span></button></div>
+</div>
+<div class="bklb" id="bkLb" role="dialog" aria-modal="true" aria-label="Book page"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<script>(function(){var lb=document.getElementById('bkLb'),im=lb.querySelector('img');document.getElementById('bkPeek').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus()});function x(){lb.classList.remove('on')}lb.addEventListener('click',function(e){if(e.target!==im)x()});document.addEventListener('keydown',function(e){if(e.key==='Escape')x()});var bk=document.querySelector('.bk3d');function w(){bk.style.setProperty('--w',bk.offsetWidth+'px')}w();addEventListener('resize',w)})();</script>
+</section>
+
+<section data-k="祭" style="--k:'祭'" class="band launch" id="launch"><div class="in">
+  <div>
+    <div class="sh lsh">
+      <div class="who"><img src="img/g_hime_win.webp" alt="Hime cheering" loading="lazy"><img class="sig" src="img/sig_hime_med.webp" alt="Hime meditating, in the Sigma style" loading="lazy"></div>
+      <div>
+        <h2 data-out="It's here!">Launch day: 25 December 2026</h2>
+        <p class="say"><b>Hime:</b><span data-out="Merry Christmas! The kettle is on. Come and play!">See you on Christmas Day! Bring a cup of tea.</span></p>
+      </div>
+    </div>
+    <p>Let's Go Daruma! <span data-out="is out now">arrives</span> on Google Play for Android, and is coming soon to the App Store for iPhone and iPad. Start with the free demo, then unlock the whole journey with one purchase, Zen Fighters included.</p>
+    <a class="btn gp light" data-play hidden href="https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma">▶ Get it on Google Play</a>
+         <span class="btn gp light ios" data-play data-ios hidden><svg aria-hidden="true" viewBox="0 0 384 512" width="16" height="20" style="fill:currentColor;margin-top:-3px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Coming soon to the App Store</span>
+  </div>
+  <div class="tiles" data-cd>
+    <div class="tile"><span class="n" data-u="d">--</span><span class="u" style="color:#fff">days</span></div>
+    <div class="tile"><span class="n" data-u="h">--</span><span class="u" style="color:#fff">hours</span></div>
+    <div class="tile"><span class="n" data-u="m">--</span><span class="u" style="color:#fff">minutes</span></div>
+    <div class="tile"><span class="n" data-u="s">--</span><span class="u" style="color:#fff">seconds</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div class="brand"><img src="img/icon.webp" alt=""><span>Let's Go Daruma! · © 2026 Lion Dance Games</span></div>
+  <div><a href="privacy.html">Privacy policy</a></div>
+</div></footer>
+
+<script>
+{
+const T = Date.UTC(2026, 11, 24, 21, 0, 0); // 25 Dec 2026 00:00 in Istanbul (UTC+3)
+const pad = n => String(n).padStart(2, '0');
+const tick = () => {
+  let s = Math.max(0, Math.floor((T - Date.now()) / 1000));
+  const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+  document.querySelectorAll('[data-u]').forEach(el => { el.textContent = el.dataset.u === 'd' ? String(v.d) : pad(v[el.dataset.u]); });
+  if (s === 0) { document.querySelectorAll('.cd .k').forEach(el => { el.textContent = 'Out now on Google Play \u00b7 coming soon to the App Store'; }); document.querySelectorAll('[data-out]').forEach(el => { el.textContent = el.dataset.out; }); document.querySelectorAll('[data-play]').forEach(el => { el.hidden = false; }); document.querySelectorAll('[data-cd]').forEach(el => { el.hidden = true; }); }
+};
+tick(); setInterval(tick, 1000);
+
+const M = [
+  ['boss_crane', 'Stage 1 · Crane Meadow', 'The White Crane', [['Crane', 'Why are you sitting here alone?'], ['Daruma', 'Who laid the first egg?'], ['Crane', 'Ugh, EVERYONE asks that.']], 'Teaches Crane Kick'],
+  ['boss_snake', 'Stage 2 · Snake Hollow', 'The Green Snake', [['Daruma', 'What did your face look like before your parents were born?'], ['Snake', 'Sssstop it! My face is fine!']], 'Teaches Snake Strike'],
+  ['boss_panther', 'Stage 3 · Bamboo After Dark', 'The Black Panther', [['Daruma', 'What color is black?'], ['Panther', 'Black is its own color. Now it is dark. Find me if you can.']], 'Teaches Panther Dash'],
+  ['boss_tiger', 'Stage 4 · Stone Tiger Temple', 'The Hungry Tiger', [['Tiger', 'You will be my dinner tonight.'], ['Daruma', 'Very well. But all stories must end. Want to hear one first?']], 'Teaches Tiger Slam'],
+  ['boss_empress', 'Stage 5 · Hungry Ghost Hollow', 'Hungry Ghost Empress', [['Empress', 'Ahhh... a living one. Warm. Crunchy. Have you brought snacks?'], ['Daruma', 'How can you be hungry when you have no stomach?']], 'Nine hundred years hungry', 1],
+  ['boss_dragon', 'Stage 6 · Cave of Nine Years', 'Eye of the Dragon', [['Eye', 'You have no joy. Tell me a story that is both impossible and true.']], 'Gives Zen', 1]
+];
+document.getElementById('mlist').innerHTML = M.map(([img, st, name, lines, sk, zen]) =>
+  `<article class="mc"><img src="img/${img}.webp" alt="${name}" loading="lazy"><div class="tx"><p class="st">${st}</p><h3>${name}</h3>${lines.map(([w, t]) => `<p class="say"><b>${w}:</b> ${t}</p>`).join('')}<span class="skill${zen ? ' zen' : ''}">${sk}</span></div></article>`).join('');
+
+const B = [
+  ['hopper', 'Red Oni', 'Hot-headed ogre in tiger-striped undies. Charges first, thinks never. Do NOT ask him to share his beans.'],
+  ['tanuki', 'Tanuki', 'Shape-shifting raccoon dog who thinks a stone lantern is the perfect disguise. It is not. Bites anyway.'],
+  ['karakasa', 'Umbrella Yokai', 'A 100-year-old umbrella that came to life and chose violence. One eye, one leg, zero chill.'],
+  ['sparrow', 'Snow Wisp', 'A puff of cold mist with a face. Looks shocked to see you. Will still freeze your nose off.'],
+  ['karasu', 'Crow', 'Steals shiny things, dive-bombs heroes and caws rudely. Has strong opinions about your hair.'],
+  ['chick', 'Chick', 'Small. Yellow. Fluffy. Absolutely furious. Do not let the cuteness fool you.'],
+  ['shroom', 'Blue Oni', 'The Red Oni\'s cooler cousin. Same punch, colder heart. Turned blue holding his breath in an argument.'],
+  ['kappa', 'Kappa', 'River imp with a bowl of water on his head. Bow to him and he bows back, and spills his power. Never learns.'],
+  ['ishi', 'Rolling Rock', 'A boulder with a grudge and no brakes. Has never stopped for anyone. Jump. Just jump.'],
+  ['owl', 'Paper Lantern Ghost', 'A haunted paper lantern with a permanent frown. Floats, glares and judges your life choices by candlelight.'],
+  ['kitsune', 'Kitsune', 'Sly fox spirit. Tricks you, steals your lunch, then sells it back to you at twice the price.'],
+  ['nopperabo', 'Faceless Man', 'Seems like a nice gentleman until he turns around. No eyes, no nose, no mouth, and somehow still rude.'],
+  ['hitodama', 'Water Spirit', 'A grumpy drop of spirit water. Small, cold and very easily offended. Do not call him a puddle.'],
+  ['yuki', 'Snowman', 'Built by kids, possessed by something worse. Throws snowballs with alarming aim. The top hat is not optional.'],
+  ['sumo', 'Sumo Wrestler', 'Three hundred kilos of pure belly. Stomps until the whole screen shakes, then pushes you off it.'],
+  ['ugbat', 'Cave Bat', 'Sleeps upside down all day, wakes up hungry and swoops at your head. The worst kind of roommate.'],
+  ['ugsnake', 'Cave Snake', 'Coiled in the dark, waiting for toes. Strikes fast, apologises never.'],
+  ['ugmouse', 'Cave Mouse', 'Scurries out of holes and nibbles ankles. The smallest bully in the cave, and proud of it.'],
+  ['jiangshi', 'Jiangshi', 'A hopping vampire in an official\'s hat. Stiff legs, stiff arms, stiff attitude. Arms out, zombie style.'],
+  ['yurei', 'Yurei', 'A shy ghost girl. Hides her face, then floats closer when you are not looking. Polite, quiet, terrifying.'],
+  ['chochin', 'Chochin Lantern', 'An angry red lantern with a big mouth and a short wick. Only lights up to bite.'],
+  ['gaki', 'Hungry Ghost', 'Forever hungry, never full. Wants your rice ball. Wants your fridge. Wants your elbow.'],
+  ['rokuro', 'Long-Neck Woman', 'By day, a lovely lady. By night her neck stretches across the room to peek at you. Personal space? Never heard of it.'],
+  ['dummy', 'Wooden Dummy', 'Never moves, never sleeps, never loses an argument. Those spinning arms hurt more than you think.'],
+  ['sword', 'Flying Sword', 'A Shaolin blade that trains itself. Hovers, takes aim, then darts straight at you. Only the edge cuts, so dodge the pointy end.'],
+  ['octo', 'Octopus', 'Eight arms, zero manners. Spits ink in your face and calls it modern art.'],
+  ['puffer', 'Pufferfish', 'Puffs up like a spiky balloon the moment you get close. A personal-space expert.'],
+  ['shark', 'Shark', 'Fast, toothy and always smiling, for all the wrong reasons.'],
+  ['tshark', 'Tiger Shark', 'The Shark\'s striped cousin. Same smile, same teeth, extra stripes for style.'],
+  ['squid', 'Squid', 'Jets around the deep like a pink rocket. Hard to catch, harder to like.'],
+  ['clam', 'Snapping Clam', 'Sits on a shiny pearl and waits. Reach in at the wrong moment and it snaps shut on your fingers.']
+];
+document.getElementById('blist').innerHTML = B.map(([img, name, note]) =>
+  `<article class="bc"><div class="sp"><img src="img/sg_${img}.png" alt="${name}" loading="lazy"></div><div><h3>${name}</h3><p>${note}</p></div></article>`).join('');
+
+const ZS = [
+  ['zf2_select', 'DJ Grandpa on the character select'],
+  ['zf2_dj_parry', 'A drum arrow, parried: rainbow PARRY! and a block'],
+  ['zf2_su_hime', 'Hime\'s super: 虹, rainbow'],
+  ['zf2_sp_hoji', 'Hoji\'s Tea Tsunami: SOAKED! SPLAT!'],
+  ['zf_padma_lotus', 'Queen Padma\'s Flaming Lotus, wrapped in fire'],
+  ['zf_cat_koban', 'The Lucky Cat\'s Lucky Koban: TREASURE!'],
+  ['zf_cat_super', 'Thousand Koban Rain: a giant golden paw and 招, beckon'],
+  ['zf_daikon_orb', 'Madame Daikon\'s Crystal Ball: FORESEEN!'],
+  ['zf_daikon_super', 'Daikon of Destiny: the all-seeing radish and 占, fortune telling'],
+  ['zf_daikon_stage', 'Daikon\'s Parlour: the ceiling is full of falling stars'],
+  ['zf_daynight', 'Day turns to night as the fight goes on'],
+  ['zf_post', 'Victory: the winner in gold, the loser\'s glass about to shatter']
+];
+document.getElementById('zlist').innerHTML = ZS.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy" width="718" height="629"></div><figcaption>${c}</figcaption></figure>`).join('');
+
+const SH = [
+  ['g3_v0', 'Kingdom Bazaar'],
+  ['g3_v5', 'Yurei Village: always midnight'],
+  ['g3_in_0_0', 'A village home: noodles, a clock and a napping cat'],
+  ['g3_arc_duck', 'The Lucky Duck Arcade, with its own Zen Fighters cabinet'],
+  ['g2_tree_snow', 'A snowy tree house in the mountains'],
+  ['g2_beach', 'The beach dance party'],
+  ['g3_sauna_y5', 'The Yurei Village sauna: the regulars are ghosts'],
+  ['g2_cart', 'Mine Cart Run'],
+  ['g2_sea_hero', 'Deep Sea Dive'],
+  ['g2_giant', 'The dragon meets the Giant Daruma']
+];
+const car = document.getElementById('car');
+car.innerHTML = SH.map(([f, c]) => `<figure><div class="crt"><img src="img/${f}.webp" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
+const step = d => { const f = car.querySelector('figure'); car.scrollBy({ left: d * (f.offsetWidth + 16), behavior: 'smooth' }); };
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+}
+</script>
+
+<script>
+/* the Daruma doll in the header: little hearts float up over its head every few seconds */
+(function () {
+  var sun = document.querySelector('.hero .sun'); if (!sun || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var cols = ['#ff5a8a', '#ff8ab0', '#ffd23a', '#ff6a6a'];
+  function puff() {
+    var n = 1 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < n; i++) (function (i) { setTimeout(function () {
+      var h = document.createElement('span'), r = function (a) { return Math.round((Math.random() - 0.5) * a) + 'px'; };
+      h.className = 'heart'; h.style.setProperty('--dx1', r(10)); h.style.setProperty('--dx2', r(26)); h.style.setProperty('--dx3', r(40));
+      var sc = 0.7 + Math.random() * 0.6; h.style.width = Math.round(14 * sc) + 'px'; h.style.height = Math.round(13 * sc) + 'px';
+      h.innerHTML = '<svg viewBox="0 0 14 13" aria-hidden="true"><path d="M7 12.5C3 9.4 0 7 0 3.9 0 1.7 1.7 0 3.8 0 5.2 0 6.3.8 7 1.9 7.7.8 8.8 0 10.2 0 12.3 0 14 1.7 14 3.9 14 7 11 9.4 7 12.5Z" fill="' + cols[(Math.random() * cols.length) | 0] + '" stroke="#fff" stroke-width="1"/></svg>';
+      sun.appendChild(h); setTimeout(function () { h.remove(); }, 2800);
+    }, i * 380); })(i);
+    setTimeout(puff, 2600 + Math.random() * 2200);
+  }
+  setTimeout(puff, 1200);
+})();
+</script>
+<script>
+{
+const N = 50, P = [null]; for (let i = 1; i <= N; i++) P.push('img/manual/p_' + String(i).padStart(2, '0') + '.webp'); P.push(null); if (P.length % 2) P.push(null);   // inside covers at both ends
+const fb = document.getElementById('fb'), L = document.getElementById('fbL'), R = document.getElementById('fbR'), leaf = document.getElementById('leaf'), LF = document.getElementById('leafF'), LB = document.getElementById('leafB');
+const prev = document.getElementById('fbP'), next = document.getElementById('fbX'), lab = document.getElementById('fbN');
+const one = () => matchMedia('(max-width:700px)').matches;
+let pos = 1, busy = false;   // pos: one-page mode = the page shown; spread mode = the right-hand page (odd)
+const load = new Set();
+function pre(i) { if (P[i] && !load.has(i)) { load.add(i); const im = new Image(); im.src = P[i]; } }
+function paint(el, i) { el.classList.toggle('cov', i >= 0 && i < P.length && !P[i]); el.classList.toggle('none', i < 0 || i >= P.length); el.style.backgroundImage = P[i] ? 'url(' + P[i] + ')' : ''; }
+function label() { const a = one() ? pos : pos; lab.textContent = a <= 1 ? 'COVER' : a >= N ? 'BACK COVER' : one() ? 'PAGE ' + a + ' / ' + N : 'PAGES ' + (pos - 1) + '-' + pos; }
+function show() {
+  if (one()) { pos = Math.max(1, Math.min(N, pos)); paint(R, pos); }
+  else { if (pos % 2 === 0) pos--; pos = Math.max(1, Math.min(P.length - 1, pos)); paint(L, pos - 1); paint(R, pos); }
+  prev.disabled = pos <= 1; next.disabled = one() ? pos >= N : pos >= P.length - 2;
+  label(); for (let k = -2; k <= 4; k++) pre(pos + k);
+}
+function turn(d) {
+  if (busy) return; const st = one() ? 1 : 2, to = pos + d * st;
+  if (one() ? (to < 1 || to > N) : (to < 1 || to > P.length - 1)) return;
+  busy = true; leaf.className = 'leaf' + (d < 0 ? ' back' : '');
+  if (one()) { paint(LF, pos); paint(LB, to); paint(R, to); }
+  else if (d > 0) { paint(LF, pos); paint(LB, pos + 1); paint(R, pos + 2); }
+  else { paint(LF, pos - 1); paint(LB, pos - 2); paint(L, pos - 3); }
+  leaf.style.transform = 'rotateY(0deg)'; leaf.style.display = 'block'; void leaf.offsetWidth;
+  leaf.classList.add('go'); leaf.style.transform = d > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+  if (one()) { leaf.style.transform = d > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)'; }
+  const done = () => { leaf.removeEventListener('transitionend', done); clearTimeout(tm); pos = to; leaf.className = 'leaf'; leaf.style.display = ''; show(); busy = false; };
+  const tm = setTimeout(done, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 900); leaf.addEventListener('transitionend', done);
+}
+prev.onclick = () => turn(-1); next.onclick = () => turn(1);
+fb.addEventListener('click', e => { const r = fb.getBoundingClientRect(); turn(e.clientX - r.left < r.width / 2 ? -1 : 1); });
+fb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); } });
+let sx = null; fb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+fb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { turn(dx < 0 ? 1 : -1); e.preventDefault(); } });
+addEventListener('resize', show);
+const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { show(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(fb);
+}
+</script>
+<script>
+/* Noodles n' Chill: ten pictures pan slowly and cross-fade while the two songs play once, back to back */
+(function () {
+  var scr = document.getElementById('ncS'); if (!scr) return;
+  var N = 10, ims = [], i, songs = ['aud/rainy_day_study_1.mp3', 'aud/rainy_day_study_2.mp3'], au = new Audio(), cur = -1, on = false, pic = 0, picT = 0, last = 0, raf = 0;
+  var LEN = [113.1, 121.4], TOT = LEN[0] + LEN[1], PIC = 11;
+  for (i = 0; i < N; i++) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = 'img/chill/c' + i + '.jpg'; scr.insertBefore(im, scr.firstChild); ims.push(im); }
+  ims[0].classList.add('on');
+  var pb = document.getElementById('ncP'), big = document.getElementById('ncBig'), bar = document.getElementById('ncBar'), tm = document.getElementById('ncTm'), ttl = document.getElementById('ncT'), li = document.querySelectorAll('#ncL li');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function pan(k, u) {      // each picture drifts one way: left-right, up, down, in turns
+    var d = k % 4, x = 0, y = 0, sc = 1;
+    if (d === 0) x = -15 * u; else if (d === 1) { x = -15 + 15 * u; y = -8; } else if (d === 2) { x = -8; y = -15 * u; } else { x = -7; y = -7; sc = 1 + 0.06 * u; }
+    ims[k].style.transform = reduce ? 'translate(-7%,-7%)' : 'translate(' + x + '%,' + y + '%) scale(' + sc + ')';
+  }
+  function show(k) { ims.forEach(function (m, j) { m.classList.toggle('on', j === k); }); }
+  function tick(now) {
+    var dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+    picT += dt;
+    if (picT >= PIC) { picT = 0; var nx = (pic + 1) % N; pan(nx, 0); pic = nx; show(pic); }
+    pan(pic, Math.min(1, picT / (PIC + 2.5)));
+    var prev = (pic + N - 1) % N; if (picT < 2.5) pan(prev, Math.min(1, (PIC + picT) / (PIC + 2.5)));
+    var t = (cur > 0 ? LEN[0] : 0) + (au.currentTime || 0);
+    bar.style.width = (100 * t / TOT).toFixed(2) + '%'; tm.textContent = fmt(t) + ' / ' + fmt(TOT);
+    if (on) raf = requestAnimationFrame(tick);
+  }
+  function mark() { li.forEach(function (l, j) { l.classList.toggle('now', j === cur); }); }
+  function play(k) {
+    if (k !== undefined && k !== cur) { cur = k; au.src = songs[k]; mark(); }
+    if (cur < 0) { cur = 0; au.src = songs[0]; mark(); }
+    au.play().then(function () { on = true; last = 0; big.hidden = true; pb.innerHTML = '&#10074;&#10074; Pause'; ttl.style.opacity = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }).catch(function () { });
+  }
+  function pause() { au.pause(); on = false; pb.innerHTML = '&#9654; Play'; big.hidden = false; cancelAnimationFrame(raf); }
+  au.addEventListener('ended', function () {
+    if (cur === 0) { play(1); return; }
+    pause(); cur = -1; mark(); ttl.style.opacity = 1; ttl.innerHTML = 'THANKS FOR CHILLING<small>press play to listen again</small>'; bar.style.width = '100%';
+  });
+  function toggle() { if (on) pause(); else play(); }
+  pb.onclick = toggle; big.onclick = function (e) { e.stopPropagation(); play(); };
+  scr.onclick = toggle; scr.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  li.forEach(function (l) { l.onclick = function () { play(+l.dataset.i); }; });
+  pan(0, 0);
+})();
+/* show-all buttons for the bestiary and the souvenirs */
+document.querySelectorAll('button.more').forEach(function (b) {
+  b.onclick = function () { var g = document.getElementById(b.dataset.for); var o = g.classList.toggle('open'); b.textContent = o ? 'Show fewer' : b.dataset.t; if (!o) g.scrollIntoView({ block: 'start' }); };
+  b.dataset.t = b.textContent;
+});
+</script>
+<script>
+(function(){var R=document.getElementById('roster');if(!R)return;var cards=R.querySelectorAll('.rs-card'),tiles=R.querySelectorAll('.rs-tile');
+function pick(id,scroll){cards.forEach(function(c){c.classList.toggle('on',c.dataset.id===id)});tiles.forEach(function(t){t.setAttribute('aria-selected',t.dataset.id===id?'true':'false')});
+ if(scroll){var c=R.querySelector('.rs-card.on');if(c&&c.getBoundingClientRect().top<60)c.scrollIntoView({behavior:'smooth',block:'start'})}}
+tiles.forEach(function(t){t.setAttribute('role','tab');t.addEventListener('click',function(){pick(t.dataset.id,true)})});
+var h=(location.hash||'').replace('#fighter-','');pick(document.getElementById('fighter-'+h)?h:'daruma',false);
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#fighter-','');if(document.getElementById('fighter-'+h))pick(h,false)});})();
+</script>
+<script>
+/* the lucky daruma changes his face every second: 9 expressions, all lined up on the same body */
+(function(){var imgs=document.querySelectorAll('img[data-faces]');if(!imgs.length)return;var n=9,i=0,ok=[];
+for(var k=1;k<=n;k++){var p=new Image();p.src='img/doll_daruma_'+k+'.webp';ok.push(p);}
+setInterval(function(){i=(i+1)%n;if(!(ok[i].complete&&ok[i].naturalWidth))return;for(var j=0;j<imgs.length;j++)imgs[j].src=ok[i].src;},1000);})();
+</script>
+<script id="map-overhaul-js">
+(function(){
+"use strict";
+var STOPS=[
+ {id:'palace',name:'Palace Gate',what:'Story & heroes',img:'img/doll_daruma_1.webp',spr:1,secs:['story','heroes']},
+ {id:'dojo',name:'Masters\u2019 Dojo',what:'The animal masters',img:'img/boss_crane.webp',secs:['masters']},
+ {id:'village',name:'Village',what:'Village life & the Frog Cousins',img:'img/frogfull_green.webp',spr:1,secs:['village-life','frog-cousins']},
+ {id:'ghost',name:'Ghost Town',what:'Ghost Town & the bestiary',img:'img/sig_ghost_k.webp',spr:1,secs:['ghost-town','bestiary']},
+ {id:'treasure',name:'Treasure Hall',what:'Souvenirs',img:'img/souv_cat.webp',spr:1,secs:['souvenirs']},
+ {id:'arena',name:'Zen Arena',what:'Zen Fighters',img:'img/zfd_monkey.webp',spr:1,secs:['zen-fighters']},
+ {id:'theatre',name:'Theatre',what:'Screenshots & videos',img:'img/g2_lodge_dance.webp',secs:['screens','videos']},
+ {id:'noodles',name:'Noodle Shop',what:'Noodles n\u2019 Chill',img:'img/chill/c0.jpg',secs:['noodles']},
+ {id:'library',name:'Library',what:'Game manual & the book',img:'img/book_cover.webp',secs:['manual','book']},
+ {id:'cards',name:'Card Shop',what:'The card game',img:'img/card_chibi_hime.webp',secs:['card-game']},
+ {id:'studio',name:'Lion Studio',what:'Who made it & launch day',img:'img/studio_logo.webp',spr:1,secs:['studio','launch']}
+];
+var WIDE={w:1200,h:720,p:[[110,600],[290,470],[150,290],[350,150],[520,320],[620,560],[800,440],[730,230],[920,130],[1090,280],[1060,560]]};
+var TALL={w:400,h:1500,p:[[110,110],[290,230],[110,360],[290,490],[110,620],[290,750],[110,880],[290,1010],[110,1140],[290,1270],[200,1400]]};
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var visited={};try{visited=JSON.parse(store.get('lgd_stamps')||'{}')||{}}catch(e){visited={}}
+var sound=store.get('lgd_sound')==='1';
+var AC=null;
+function blip(kind){
+  if(!sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  var notes={step:[[660,.05]],open:[[523,.07],[659,.07],[784,.07],[1047,.12]],stamp:[[880,.08],[1320,.14]],back:[[523,.06],[392,.09]],win:[[523,.1],[659,.1],[784,.1],[1047,.1],[784,.1],[1047,.25]]}[kind]||[];
+  var t=AC.currentTime;
+  notes.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=n[0];g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+n[1]);t+=n[1]*.9;});
+}
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+
+/* ---- top bar ---- */
+var nav=document.querySelector('nav[aria-label="Sections"]');
+var play=document.querySelector('.hero a.btn.gp[href*="play.google"]');
+var bar=el('header',{'class':'topbar'},
+ '<a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let\u2019s Go Daruma!</span></a>'+
+ '<a class="tb" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zm0 2.2 6 2v11.6l-6-2V5.2z"/></svg>Map</a>'+
+ '<button class="tb" type="button" id="sndBtn" aria-pressed="'+sound+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="hide-s">Sound </span><span id="sndTx">'+(sound?'on':'off')+'</span></button>'+
+ (play?'<a class="tb play" href="'+play.href+'">\u25B6 <span class="hide-s">Get the </span>game</a>':''));
+nav.parentNode.insertBefore(bar,nav);
+document.getElementById('sndBtn').addEventListener('click',function(){sound=!sound;store.set('lgd_sound',sound?'1':'0');this.setAttribute('aria-pressed',sound);document.getElementById('sndTx').textContent=sound?'on':'off';blip('stamp')});
+
+/* ---- title screen buttons ---- */
+var btns=document.querySelector('.hero .btns');
+if(btns){
+  btns.querySelectorAll('a.btn:not(.gp)').forEach(function(a){a.remove()});
+  var st=el('a',{'class':'btn start',href:'#map'},'\u25B6 START JOURNEY');btns.insertBefore(st,btns.firstChild);
+  btns.insertAdjacentHTML('afterend','<p class="avail">Out now on Android \u00b7 coming soon to iPhone &amp; iPad \u00b7 free demo, one unlock, no ads</p>');
+}
+
+/* ---- stages ---- */
+var secToStop={};
+STOPS.forEach(function(s,i){
+  var d=el('dialog',{'class':'stage',id:'stop-'+s.id,'aria-labelledby':'stt-'+s.id});
+  d.innerHTML='<div class="sbar"><button class="tb" type="button" data-act="map" aria-label="Back to the map">\u25C0 Map</button>'+
+   '<h2 id="stt-'+s.id+'"><small>STOP '+(i+1)+' OF '+STOPS.length+'</small>'+s.name+'</h2>'+
+   '<button class="tb icon" type="button" data-act="prev" aria-label="Previous stop"'+(i?'':' disabled')+'>\u2039</button>'+
+   '<button class="tb icon" type="button" data-act="next" aria-label="Next stop"'+(i<STOPS.length-1?'':' disabled')+'>\u203A</button></div>';
+  s.secs.forEach(function(id){var sec=document.getElementById(id);if(sec){d.appendChild(sec);secToStop[id]=i}});
+  var nx=STOPS[i+1];
+  d.appendChild(el('div',{'class':'snext'},nx?'<button class="btn start" type="button" data-act="next">Next stop: '+nx.name+' \u25B6</button>':'<button class="btn start" type="button" data-act="map">\u25C0 Back to the map</button>'));
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;if(a==='map')closeStage();else go(i+(a==='next'?1:-1))});
+  d.addEventListener('close',function(){document.documentElement.classList.remove('stage-open');if(location.hash)history.replaceState(null,'',location.pathname+location.search+'#map');var l=links[cur];if(l)l.focus({preventScroll:false});blip('back')});
+  document.body.appendChild(d);s.dlg=d;
+});
+
+/* ---- map ---- */
+var map=el('section',{id:'map','aria-labelledby':'mapTitle'},
+ '<div class="head"><div><p class="kick">WORLD MAP</p><h2 id="mapTitle">Where to next?</h2><p>Pick a stop. Every stop you visit gets a stamp.</p></div>'+
+ '<p class="stamps" aria-live="polite"><i aria-hidden="true">\u5370</i><span id="stampTx"></span></p></div>'+
+ '<div class="mapbox"><svg class="sea" aria-hidden="true" focusable="false"></svg><ol></ol><div class="walker" aria-hidden="true"><img src="img/g_daruma_idle.webp" alt=""></div></div>'+
+ '<p class="maphint">Tap a stop to go there. On a keyboard: arrow keys to walk, Enter to go in, Esc to come back.</p>');
+var hero=document.getElementById('top');hero.parentNode.insertBefore(map,hero.nextSibling);
+var box=map.querySelector('.mapbox'),svg=box.querySelector('svg'),ol=box.querySelector('ol'),walker=box.querySelector('.walker');
+var links=STOPS.map(function(s,i){
+  var li=el('li');var a=el('a',{'class':'stop',href:'#stop-'+s.id,'data-i':i,'aria-label':'Stop '+(i+1)+': '+s.name+', '+s.what});
+  a.innerHTML='<span class="mwrap"><span class="medal"><img '+(s.spr?'class="spr" ':'')+'src="'+s.img+'" alt="" loading="lazy"></span><span class="seal" aria-hidden="true">\u6E08</span></span><span class="lbl"><b>'+(i+1)+'</b>'+s.name+'</span>';
+  li.appendChild(a);ol.appendChild(li);return a;
+});
+var L,segs=[],cur=+(store.get('lgd_here')||0);if(!(cur>=0&&cur<STOPS.length))cur=0;
+var NS='http://www.w3.org/2000/svg';
+function curve(p){var d=[];for(var i=0;i<p.length-1;i++){var p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+  d.push('M'+p1[0]+' '+p1[1]+'C'+(p1[0]+(p2[0]-p0[0])/6)+' '+(p1[1]+(p2[1]-p0[1])/6)+' '+(p2[0]-(p3[0]-p1[0])/6)+' '+(p2[1]-(p3[1]-p1[1])/6)+' '+p2[0]+' '+p2[1]);}return d}
+function layout(){
+  var nl=innerWidth<700?TALL:WIDE;if(nl===L)return;L=nl;
+  box.style.aspectRatio=L.w+'/'+L.h;box.style.maxWidth=L===WIDE?'min(1240px,calc((100vh - 110px) * '+(L.w/L.h).toFixed(3)+'))':'';svg.setAttribute('viewBox','0 0 '+L.w+' '+L.h);
+  var land='',rim='',hill='';
+  var pts=[];L.p.forEach(function(p,i){pts.push(p);var q=L.p[i+1];if(q)pts.push([(p[0]+q[0])/2,(p[1]+q[1])/2])});
+  pts.forEach(function(p,i){var r=(L===TALL?88:104)+(i%3)*12;rim+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+9)+'"/>';land+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/>';var tx=p[0]+(i%2?-1:1)*r*.62,ty=p[1]+r*.38;if(i%2)hill+='<g transform="translate('+tx+' '+ty+')"><path d="M0 -22 L13 4 H-13Z M-14 -8 L-3 14 H-25Z" fill="#24553a"/><circle cx="16" cy="-2" r="8" fill="#f5a6c8" opacity=".8"/></g>'});
+  var fx=L===TALL?[330,560]:[470,560],sx=L===TALL?[60,40]:[1110,70];
+  svg.innerHTML='<defs><pattern id="sgh" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0" fill="none" stroke="rgba(124,198,247,.16)" stroke-width="2"/></pattern>'+
+   '<radialGradient id="glow"><stop offset="0" stop-color="#ffcf6a"/><stop offset="1" stop-color="#e8321f"/></radialGradient></defs>'+
+   '<rect width="100%" height="100%" fill="#1b2f63"/><rect width="100%" height="100%" fill="url(#sgh)"/>'+
+   '<circle cx="'+sx[0]+'" cy="'+sx[1]+'" r="46" fill="url(#glow)" opacity=".9"/>'+
+   '<g fill="#f2b632" opacity=".55">'+rim+'</g><g fill="#2f6b45">'+land+'</g><g>'+hill+'</g>'+
+   '<g transform="translate('+fx[0]+' '+fx[1]+')"><path d="M-70 40 L-14 -44 Q0 -56 14 -44 L70 40Z" fill="#5d6fa8"/><path d="M-27 -24 L-14 -44 Q0 -56 14 -44 L27 -24 L14 -30 L4 -20 L-6 -31Z" fill="#fff"/></g>'+
+   '<g id="trail" fill="none" stroke="#fbf3e4" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13" opacity=".85"></g>';
+  var tr=svg.querySelector('#trail');segs=curve(L.p).map(function(d){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);tr.appendChild(p);return p});
+  links.forEach(function(a,i){a.style.left=(L.p[i][0]/L.w*100)+'%';a.style.top=(L.p[i][1]/L.h*100)+'%'});
+  box.querySelectorAll('.cloud').forEach(function(c){c.remove()});
+  [[.12,0],[.45,-25],[.78,-48]].forEach(function(c){var e=el('div',{'class':'cloud','aria-hidden':'true'});e.style.top=(c[0]*100)+'%';e.style.animationDelay=c[1]+'s';box.appendChild(e)});
+  place(L.p[cur][0],L.p[cur][1]);
+}
+function place(x,y){var dx=L===TALL?-58:-62;walker.style.left=((x+dx)/L.w*100)+'%';walker.style.top=((y+30)/L.h*100)+'%'}
+var walking=null;
+function walkTo(t,done){
+  if(walking){cancelAnimationFrame(walking.raf);walking=null}
+  links.forEach(function(a){a.classList.remove('here')});links[t].classList.add('here');
+  if(t===cur||RM.matches){cur=t;place(L.p[t][0],L.p[t][1]);store.set('lgd_here',t);done&&done();return}
+  var dir=t>cur?1:-1,seq=[];for(var i=cur;i!==t;i+=dir)seq.push(dir>0?{p:segs[i],f:0,to:1}:{p:segs[i-1],f:1,to:0});
+  var total=0;seq.forEach(function(s){s.len=s.p.getTotalLength();total+=s.len});
+  var speed=L===TALL?900:1300,t0=performance.now(),dur=Math.min(1800,Math.max(350,total/speed*1000)),lastX=null,steps=0;
+  walker.classList.add('hop');
+  walking={raf:0};
+  (function frame(now){
+    var k=Math.min(1,(now-t0)/dur),dist=k*total,acc=0;
+    for(var j=0;j<seq.length;j++){var s=seq[j];if(dist<=acc+s.len||j===seq.length-1){var u=(dist-acc)/s.len;var pt=s.p.getPointAtLength(s.len*(s.f+(s.to-s.f)*Math.min(1,u)));
+      if(lastX!=null&&Math.abs(pt.x-lastX)>.5)walker.classList.toggle('left',pt.x<lastX);lastX=pt.x;place(pt.x,pt.y);break}acc+=s.len}
+    var st=Math.floor(k*dur/180);if(st>steps){steps=st;blip('step')}
+    if(k<1)walking.raf=requestAnimationFrame(frame);else{walking=null;walker.classList.remove('hop');cur=t;store.set('lgd_here',t);done&&done()}
+  })(t0);
+}
+function stamps(){var n=0;STOPS.forEach(function(s,i){var v=!!visited[s.id];links[i].classList.toggle('done',v);if(v)n++});document.getElementById('stampTx').textContent='Stamps '+n+' / '+STOPS.length;return n}
+var toastEl=el('div',{'class':'toast',role:'status'});document.body.appendChild(toastEl);
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){toastEl.classList.remove('on')},4200)}
+function openStage(i,secId){
+  var s=STOPS[i];STOPS.forEach(function(o){if(o.dlg.open&&o!==s)o.dlg.close()});
+  if(!s.dlg.open){s.dlg.showModal();document.documentElement.classList.add('stage-open')}
+  s.dlg.scrollTop=0;
+  if(secId){var sec=document.getElementById(secId);if(sec&&s.secs[0]!==secId)setTimeout(function(){s.dlg.scrollTop=sec.offsetTop-60},30)}
+  else s.dlg.querySelector('[data-act="map"]').focus({preventScroll:true});
+  var h='#stop-'+s.id;if(location.hash!==h&&!secId)history.replaceState(null,'',h);
+  if(!visited[s.id]){visited[s.id]=1;store.set('lgd_stamps',JSON.stringify(visited));var n=stamps();blip('stamp');
+    if(n===STOPS.length)setTimeout(function(){blip('win');toast('All '+STOPS.length+' stamps! Fall seven times, rise eight.')},400);else toast('Stamp collected: '+s.name+' ('+n+' / '+STOPS.length+')')}
+  else blip('open');
+  cur=i;store.set('lgd_here',i);place(L.p[i][0],L.p[i][1]);
+}
+function go(i){if(i<0||i>=STOPS.length)return;openStage(i)}
+function closeStage(){STOPS.forEach(function(s){if(s.dlg.open)s.dlg.close()})}
+links.forEach(function(a,i){
+  a.addEventListener('click',function(e){e.preventDefault();walkTo(i,function(){openStage(i)})});
+  a.addEventListener('keydown',function(e){var k=e.key,n=null;
+    if(k==='ArrowRight'||k==='ArrowDown')n=Math.min(STOPS.length-1,i+1);else if(k==='ArrowLeft'||k==='ArrowUp')n=Math.max(0,i-1);else if(k==='Home')n=0;else if(k==='End')n=STOPS.length-1;
+    if(n!=null){e.preventDefault();links[n].focus();walkTo(n)}});
+});
+/* old links like #videos open the stage that holds them */
+function route(){
+  var h=decodeURIComponent(location.hash.slice(1));if(!h||h==='top'||h==='map'){closeStage();return}
+  var m=/^stop-(.+)$/.exec(h);
+  if(m){var i=STOPS.findIndex(function(s){return s.id===m[1]});if(i>=0){openStage(i);return}}
+  if(secToStop[h]!=null){openStage(secToStop[h],h);return}
+  var t=document.getElementById(h);if(t){var dlg=t.closest('dialog.stage');if(dlg){var j=STOPS.findIndex(function(s){return s.dlg===dlg});openStage(j,null);setTimeout(function(){t.scrollIntoView()},40)}}
+}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('stop'))return;var h=a.getAttribute('href').slice(1);
+  if(h==='map'||h==='top'){e.preventDefault();closeStage();(h==='map'?box:document.getElementById(h)).scrollIntoView({behavior:RM.matches?'auto':'smooth',block:h==='map'?'center':'start'});history.replaceState(null,'','#'+h);return}
+  if(secToStop[h]!=null||/^stop-/.test(h)){e.preventDefault();history.replaceState(null,'','#'+h);route()}});
+addEventListener('hashchange',route);
+addEventListener('resize',layout);
+layout();stamps();links[cur].classList.add('here');
+if(location.hash)route();
+})();
+</script>
+</body>
+</html>
