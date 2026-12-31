@@ -83,6 +83,94 @@ section[data-k] .sh h2::after,section[data-k]>.in>div>h2::after{content:var(--k)
 @media(max-width:820px){.rs-card::before{top:20%;right:-10%;height:110px}.rs-card{grid-template-columns:1fr}.rs-art{min-height:0}.rs-por{width:min(78%,360px);margin-bottom:0}.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rs-tile span{display:none}.cutin q{font-size:clamp(17px,4.6vw,24px)}.cutin img{height:clamp(170px,44vw,250px)}}
 @media(prefers-reduced-motion:reduce){.petals,.cutin::before{animation:none!important}.petals{display:none}.rs-doll,.bdg{animation:none}}
 </style>
+<style id="map-overhaul">
+/* ===== World-map overhaul (2027): the home page is a game map; each stop opens as a stage ===== */
+.js nav[aria-label="Sections"]{display:none}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px max(4vw,12px);background:rgba(16,10,30,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 18px/1 "Dela Gothic One",sans-serif;margin-right:auto;white-space:nowrap}
+.topbar .brand img{width:34px;height:34px;object-fit:contain}
+.tb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#231838;color:var(--ink);font:700 15px/1 "M PLUS Rounded 1c",sans-serif;text-decoration:none;cursor:pointer}
+.tb:hover{border-color:var(--gold)}
+.tb.play{background:var(--red);border-color:#fff}
+.tb[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.tb svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){.topbar .brand span{display:none}.tb{padding:0 12px}.tb .hide-s{display:none}}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* title screen */
+.js .hero .cd{display:none}
+.js .hero .in{grid-template-columns:minmax(0,1fr)!important;text-align:center;justify-items:center}
+.js .hero .in>div:first-child{display:flex;flex-direction:column;align-items:center;max-width:760px;margin:0 auto}
+.js .hero .btns{justify-content:center}
+.hero .avail{margin:10px 0 0;font-weight:700;color:var(--ink);text-shadow:0 2px 8px #000}
+.btn.start{font-family:"Press Start 2P",monospace;font-size:14px;letter-spacing:.04em;background:var(--gold);color:#1a0f2e;border-color:#fff;animation:blinkpulse 1.6s ease-in-out infinite}
+@keyframes blinkpulse{50%{box-shadow:0 0 0 6px rgba(242,182,50,.35)}}
+
+/* the map: the game's own pixel world map, scrolled like the game's camera */
+#map{background:radial-gradient(ellipse at 50% 0%,#2a1d52 0%,#140d24 70%);padding:clamp(28px,5vw,64px) max(3vw,10px) clamp(40px,6vw,80px)}
+#map .head{max-width:1240px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;justify-content:space-between}
+#map .head h2{margin:0}
+#map .kick{margin:0 0 8px;font:400 12px/1 "Press Start 2P",monospace;color:var(--gold)!important;-webkit-text-stroke:0!important;background:none!important;letter-spacing:.08em}
+#map .head p{margin:6px 0 0;color:var(--soft);font-size:18px}
+.stamps{display:flex;align-items:center;gap:10px;font:700 16px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:#231838;border:2px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px}
+.stamps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:400 15px/1 "Dela Gothic One",sans-serif;font-style:normal;transform:rotate(-8deg)}
+.mapbox{--k:2;position:relative;max-width:1240px;margin:0 auto;border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0718,10px 10px 0 4px rgba(0,0,0,.35);background:#2a64a8}
+.scroller{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-color:var(--gold) #140920;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.scroller.drag{cursor:grabbing;user-select:none}
+.world{position:relative}
+.world canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.world ol{list-style:none;margin:0;padding:0}
+.ribbon{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;justify-content:space-between;gap:12px;padding:8px 12px 7px;background:rgba(20,9,31,.8);border-bottom:2px solid var(--gold);font:400 11px/1 "Press Start 2P",monospace;color:#fff;pointer-events:none;letter-spacing:.06em}
+.ribbon b{font-weight:400;color:var(--gold)}
+.infobar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#140920;border-top:3px solid var(--gold)}
+.infobar .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.infobar .info b{font:400 clamp(16px,2vw,20px)/1.15 "Dela Gothic One",sans-serif;color:#fff}
+.infobar .info span{color:var(--soft);font-size:15px;line-height:1.3}
+.infobar .tb.icon{width:44px;padding:0;justify-content:center;flex:none}
+.btn.enter{font-size:13px;padding:12px 16px;flex:none;animation:none}
+.stop{position:absolute;transform:translate(-50%,calc(-100% - 8px));display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink);z-index:3;width:max-content}
+.stop .mwrap,.stop .medal,.stop .lbl{display:block}
+.stop .mwrap{position:relative}
+.stop .medal{position:relative;width:calc(var(--k)*23px);aspect-ratio:1;border-radius:6px;background:radial-gradient(circle at 50% 70%,#4a3a7a,#211640);border:3px solid var(--gold);box-shadow:0 0 0 3px #0b0718,4px 5px 0 2px rgba(0,0,0,.45);overflow:hidden;transition:transform .15s}
+.stop .medal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.stop .medal img.spr{object-fit:contain;object-position:50% 100%;inset:8% 6% 2%;width:88%;height:90%}
+.stop .lbl{background:#0b0718;border:2px solid var(--line);padding:4px 8px 5px;font:800 13px/1.15 "M PLUS Rounded 1c",sans-serif;text-align:center;white-space:nowrap;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.stop .lbl b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-right:5px;background:var(--red);color:#fff;font:400 9px/1 "Press Start 2P",monospace;vertical-align:1px}
+.stop:hover .medal,.stop:focus-visible .medal{transform:translateY(-5px)}
+.stop.here .lbl{border-color:var(--gold);color:var(--gold)}
+.stop.here .medal{border-color:#fff}
+.stop:focus-visible{outline:none!important}
+.stop:focus-visible .medal{outline:3px solid #fff;outline-offset:3px}
+.stop .seal{position:absolute;top:-6px;right:-8px;width:24px;height:24px;background:var(--red);color:#fff;border:2px solid #fff;display:none;place-items:center;font:400 12px/1 "Dela Gothic One",sans-serif;transform:rotate(12deg);box-shadow:2px 2px 0 #0b0718;z-index:2}
+.stop.done .seal{display:grid}
+.maphint{max-width:1240px;margin:14px auto 0;color:var(--soft);font-size:16px;text-align:center}
+@media(max-width:560px){.infobar{flex-wrap:wrap}.infobar .info{order:-1;flex-basis:100%}.btn.enter{flex:1}.ribbon{font-size:9px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);z-index:90;background:#0b0718;border:3px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .35s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* stages */
+dialog.stage{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.stage::backdrop{background:#0b0718}
+dialog.stage[open]{animation:stagein .35s ease-out}
+@keyframes stagein{from{opacity:0;transform:scale(.97)}}
+html.stage-open{overflow:hidden}
+.sbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(3vw,10px);background:rgba(16,10,30,.95);border-bottom:3px solid var(--red)}
+.sbar h2{flex:1;margin:0;font-size:clamp(17px,2.4vw,24px);line-height:1.15;text-align:center}
+.sbar h2 small{display:block;font:400 10px/1.4 "Press Start 2P",monospace;color:var(--gold);letter-spacing:.06em}
+.sbar .tb.icon{width:44px;padding:0;justify-content:center}
+.snext{display:flex;justify-content:center;padding:28px 16px 56px;background:var(--bg)}
+.snext .btn{font-size:18px}
+/* calmer, easier reading inside a stage */
+.stage section[data-k]::before{display:none}
+.stage .band{padding-block:clamp(28px,4vw,56px)}
+.stage .waves{background-image:radial-gradient(circle at 50% 100%,transparent 18px,rgba(59,45,92,.4) 19px,rgba(59,45,92,.4) 21px,transparent 22px,transparent 30px,rgba(59,45,92,.4) 31px,rgba(59,45,92,.4) 33px,transparent 34px)}
+.stage p,.stage li{font-size:max(1em,17px)}
+.stage .lead{font-size:19px;color:#ddd3ec}
+@media(prefers-reduced-motion:reduce){.btn.start,dialog.stage[open]{animation:none}.stop .medal{transition:none}}
+
+.js .hero .btns .btn{white-space:nowrap}
+@media(max-width:560px){.js .hero .btns .btn{font-size:15px;padding-inline:16px}.js .hero .btns{gap:10px}}
+</style>
 </head>
 <body>
 <title>Let's Go Daruma!</title>
@@ -1466,6 +1554,210 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 (function(){var imgs=document.querySelectorAll('img[data-faces]');if(!imgs.length)return;var n=9,i=0,ok=[];
 for(var k=1;k<=n;k++){var p=new Image();p.src='img/doll_daruma_'+k+'.webp';ok.push(p);}
 setInterval(function(){i=(i+1)%n;if(!(ok[i].complete&&ok[i].naturalWidth))return;for(var j=0;j<imgs.length;j++)imgs[j].src=ok[i].src;},1000);})();
+</script>
+<script id="map-overhaul-js">
+(function(){
+"use strict";
+/* the world map is the game's own pixel map (wmart.js, 690x224), with the game's route, sea and walking Daruma */
+var MAPD={"route": [40, 144, 43, 143, 45, 141, 48, 140, 50, 138, 52, 137, 55, 135, 57, 134, 59, 132, 61, 130, 63, 128, 66, 127, 68, 125, 70, 123, 72, 121, 73, 119, 75, 117, 77, 115, 79, 113, 81, 110, 82, 108, 84, 106, 85, 104, 87, 101, 88, 99, 90, 96, 91, 94, 92, 92, 94, 93, 96, 94, 98, 94, 99, 95, 101, 96, 103, 97, 106, 99, 108, 100, 111, 102, 113, 103, 116, 105, 118, 106, 120, 108, 123, 110, 125, 112, 127, 114, 130, 116, 132, 118, 134, 120, 136, 122, 138, 124, 140, 126, 142, 128, 144, 131, 146, 133, 147, 135, 148, 136, 149, 138, 150, 139, 151, 141, 152, 142, 155, 141, 157, 139, 160, 138, 162, 136, 165, 135, 167, 133, 169, 132, 172, 130, 174, 128, 176, 127, 178, 125, 180, 123, 182, 121, 185, 119, 186, 117, 188, 115, 190, 113, 192, 111, 194, 108, 196, 106, 197, 104, 199, 102, 201, 99, 202, 97, 204, 94, 205, 92, 206, 90, 208, 91, 210, 92, 212, 93, 213, 94, 215, 95, 217, 96, 219, 97, 220, 98, 222, 100, 224, 101, 225, 102, 227, 103, 229, 104, 230, 106, 232, 107, 233, 108, 235, 110, 236, 111, 238, 112, 239, 114, 241, 115, 242, 117, 243, 118, 245, 119, 246, 121, 247, 122, 249, 124, 250, 126, 251, 127, 253, 129, 254, 130, 255, 132, 256, 134, 257, 135, 259, 137, 260, 139, 261, 141, 262, 142, 263, 144, 264, 146, 267, 145, 269, 143, 272, 142, 274, 140, 277, 139, 279, 137, 282, 136, 284, 134, 287, 132, 289, 131, 291, 129, 293, 127, 295, 125, 297, 123, 300, 121, 302, 119, 303, 117, 305, 115, 307, 113, 309, 110, 311, 108, 313, 106, 314, 103, 316, 101, 317, 98, 319, 96, 320, 94, 323, 95, 325, 97, 328, 98, 330, 99, 333, 101, 335, 102, 337, 104, 340, 105, 342, 107, 344, 109, 346, 110, 348, 112, 350, 114, 352, 116, 354, 118, 356, 120, 358, 122, 360, 124, 362, 126, 364, 128, 365, 130, 367, 133, 369, 135, 370, 137, 372, 140, 373, 142, 374, 144, 376, 143, 378, 142, 380, 141, 381, 140, 383, 139, 385, 138, 387, 137, 388, 136, 390, 134, 392, 133, 393, 132, 395, 131, 397, 130, 398, 128, 400, 127, 401, 126, 403, 124, 404, 123, 406, 122, 407, 120, 409, 119, 410, 117, 411, 116, 413, 115, 414, 113, 415, 112, 417, 110, 418, 108, 419, 107, 421, 105, 422, 104, 423, 102, 424, 100, 425, 99, 427, 97, 428, 95, 429, 93, 430, 92, 431, 90, 432, 88, 434, 89, 436, 90, 438, 91, 439, 92, 441, 93, 443, 95, 445, 96, 446, 97, 448, 98, 450, 99, 451, 101, 453, 102, 455, 103, 456, 104, 458, 106, 459, 107, 461, 109, 462, 110, 464, 111, 465, 113, 467, 114, 468, 116, 469, 117, 471, 119, 472, 120, 474, 122, 475, 123, 476, 125, 477, 127, 479, 128, 480, 130, 481, 132, 482, 133, 483, 135, 485, 137, 486, 139, 487, 140, 488, 142, 489, 144, 490, 146, 493, 145, 495, 143, 498, 142, 500, 140, 503, 138, 505, 137, 507, 135, 510, 133, 512, 132, 514, 130, 516, 128, 519, 126, 521, 124, 523, 122, 525, 120, 526, 118, 528, 115, 530, 113, 532, 111, 534, 109, 535, 106, 537, 104, 539, 101, 540, 99, 542, 96, 543, 94, 544, 92, 546, 93, 548, 94, 550, 95, 551, 96, 553, 97, 555, 98, 557, 99, 559, 100, 560, 101, 562, 102, 564, 103, 565, 104, 567, 106, 569, 107, 570, 108, 572, 109, 573, 111, 575, 112, 577, 113, 578, 115, 580, 116, 581, 117, 582, 119, 584, 120, 585, 122, 587, 123, 588, 125, 589, 126, 591, 128, 592, 129, 593, 131, 595, 132, 596, 134, 597, 136, 598, 137, 599, 139, 601, 141, 602, 142, 603, 144, 604, 146, 607, 145, 609, 143, 612, 142, 614, 141, 616, 139, 619, 138, 621, 136, 623, 135, 625, 133, 627, 131, 629, 130, 632, 128, 634, 126, 635, 124, 637, 122, 639, 120, 641, 118, 643, 116, 644, 114, 646, 112, 648, 110, 649, 107, 651, 105, 652, 103, 654, 100, 655, 98, 656, 96], "nidx": [0, 27, 58, 85, 125, 152, 179, 219, 259, 286, 326, 353], "wat": [0, 0, 418, 12, 398, 27, 243, 171, 482, 198, 572, 214, 269, 4, 684, 16, 478, 37, 650, 183, 565, 204, 613, 219, 561, 8, 42, 22, 11, 98, 577, 192, 202, 210, 397, 0, 131, 13, 401, 28, 571, 173, 281, 199, 273, 215, 670, 4, 410, 17, 547, 39, 216, 185, 448, 205, 353, 220, 287, 9, 593, 22, 688, 111, 646, 193, 38, 211, 101, 1, 555, 13, 431, 29, 199, 175, 187, 200, 116, 216, 395, 5, 176, 18, 678, 41, 392, 186, 201, 206, 127, 221, 0, 10, 438, 23, 5, 126, 625, 194, 557, 211, 533, 1, 258, 14, 554, 30, 123, 177, 104, 201, 645, 216, 107, 6, 649, 18, 672, 44, 575, 187, 100, 207, 610, 221, 416, 10, 351, 24, 688, 140, 575, 195, 255, 212, 258, 2, 670, 14, 1, 32, 396, 178, 679, 201, 459, 217, 549, 6, 417, 19, 405, 49, 8, 189, 650, 207, 311, 222, 129, 11, 241, 25, 7, 155, 427, 196, 87, 213, 659, 2, 371, 15, 410, 33, 134, 180, 587, 202]};
+var MW=690,MH=224;
+var STOPS=[
+ {id:'palace',node:0,name:'Palace Gate',what:'Story & heroes',img:'img/doll_daruma_1.webp',spr:1,secs:['story','heroes']},
+ {id:'dojo',node:1,name:'Masters\u2019 Dojo',what:'The animal masters',img:'img/boss_crane.webp',secs:['masters']},
+ {id:'village',node:2,name:'Village',what:'Village life & the Frog Cousins',img:'img/frogfull_green.webp',spr:1,secs:['village-life','frog-cousins']},
+ {id:'treasure',node:3,name:'Treasure Hall',what:'Souvenirs',img:'img/souv_cat.webp',spr:1,secs:['souvenirs']},
+ {id:'noodles',node:4,name:'Noodle Shop',what:'Noodles n\u2019 Chill',img:'img/chill/c0.jpg',secs:['noodles']},
+ {id:'theatre',node:5,name:'Theatre',what:'Screenshots & videos',img:'img/g2_lodge_dance.webp',secs:['screens','videos']},
+ {id:'library',node:6,name:'Library',what:'Game manual & the book',img:'img/book_cover.webp',secs:['manual','book']},
+ {id:'cards',node:7,name:'Card Shop',what:'The card game',img:'img/card_chibi_hime.webp',secs:['card-game']},
+ {id:'ghost',node:8,name:'Ghost Town',what:'Ghost Town & the bestiary',img:'img/sig_ghost_k.webp',spr:1,secs:['ghost-town','bestiary']},
+ {id:'arena',node:10,name:'Zen Arena',what:'Zen Fighters',img:'img/zft_monkey.webp',secs:['zen-fighters']},
+ {id:'studio',node:11,name:'Lion Studio',what:'Who made it & launch day',img:'img/studio_logo.webp',spr:1,secs:['studio','launch']}
+];
+var REGION=['THE KINGDOM','VINE JUNGLE','BAMBOO NIGHT','HIMALAYA','HAUNTED MOOR','SONG MOUNTAINS'];
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var visited={};try{visited=JSON.parse(store.get('lgd_stamps')||'{}')||{}}catch(e){visited={}}
+var sound=store.get('lgd_sound')==='1';
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+
+/* ---- sound: chiptune blips + the world-map music from the game ---- */
+var AC=null,music=null,stageOpen=false;
+function blip(kind){
+  if(!sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  var notes={step:[[660,.04]],open:[[523,.07],[659,.07],[784,.07],[1047,.12]],stamp:[[880,.08],[1320,.14]],back:[[523,.06],[392,.09]],win:[[523,.1],[659,.1],[784,.1],[1047,.1],[784,.1],[1047,.25]]}[kind]||[];
+  var t=AC.currentTime;
+  notes.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=n[0];g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+n[1]);t+=n[1]*.9;});
+}
+function musicSync(){
+  if(!sound||document.hidden){if(music)music.pause();return}
+  if(!music){music=new Audio('aud/map_music.mp3');music.loop=true;music.preload='auto'}
+  music.volume=stageOpen?.18:.45;
+  var p=music.play();if(p&&p.catch)p.catch(function(){});
+}
+document.addEventListener('visibilitychange',musicSync);
+
+/* ---- top bar ---- */
+var nav=document.querySelector('nav[aria-label="Sections"]');
+var play=document.querySelector('.hero a.btn.gp[href*="play.google"]');
+var bar=el('header',{'class':'topbar'},
+ '<a class="brand" href="#top"><img src="img/icon.webp" alt=""><span>Let\u2019s Go Daruma!</span></a>'+
+ '<a class="tb" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zm0 2.2 6 2v11.6l-6-2V5.2z"/></svg>Map</a>'+
+ '<button class="tb" type="button" id="sndBtn" aria-pressed="'+sound+'" title="Map music and sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="hide-s">Music </span><span id="sndTx">'+(sound?'on':'off')+'</span></button>'+
+ (play?'<a class="tb play" href="'+play.href+'">\u25B6 <span class="hide-s">Get the </span>game</a>':''));
+nav.parentNode.insertBefore(bar,nav);
+function setSound(v){sound=v;store.set('lgd_sound',v?'1':'0');var b=document.getElementById('sndBtn');b.setAttribute('aria-pressed',v);document.getElementById('sndTx').textContent=v?'on':'off';musicSync();if(v)blip('stamp')}
+document.getElementById('sndBtn').addEventListener('click',function(){setSound(!sound)});
+if(sound){var resume=function(){musicSync();removeEventListener('pointerdown',resume);removeEventListener('keydown',resume)};addEventListener('pointerdown',resume);addEventListener('keydown',resume)}
+
+/* ---- title screen buttons ---- */
+var btns=document.querySelector('.hero .btns');
+if(btns){
+  btns.querySelectorAll('a.btn:not(.gp)').forEach(function(a){a.remove()});
+  var st=el('a',{'class':'btn start',href:'#map'},'\u25B6 START JOURNEY');btns.insertBefore(st,btns.firstChild);
+  btns.insertAdjacentHTML('afterend','<p class="avail">Out now on Android \u00b7 coming soon to iPhone &amp; iPad \u00b7 free demo, one unlock, no ads</p>');
+}
+
+/* ---- stages ---- */
+var secToStop={},links=[],cur=0,box;
+STOPS.forEach(function(s,i){
+  var d=el('dialog',{'class':'stage',id:'stop-'+s.id,'aria-labelledby':'stt-'+s.id});
+  d.innerHTML='<div class="sbar"><button class="tb" type="button" data-act="map" aria-label="Back to the map">\u25C0 Map</button>'+
+   '<h2 id="stt-'+s.id+'"><small>STOP '+(i+1)+' OF '+STOPS.length+'</small>'+s.name+'</h2>'+
+   '<button class="tb icon" type="button" data-act="prev" aria-label="Previous stop"'+(i?'':' disabled')+'>\u2039</button>'+
+   '<button class="tb icon" type="button" data-act="next" aria-label="Next stop"'+(i<STOPS.length-1?'':' disabled')+'>\u203A</button></div>';
+  s.secs.forEach(function(id){var sec=document.getElementById(id);if(sec){var pv=sec.previousElementSibling;if(pv&&pv.classList.contains('cutin'))d.appendChild(pv);d.appendChild(sec);secToStop[id]=i}});
+  var nx=STOPS[i+1];
+  d.appendChild(el('div',{'class':'snext'},nx?'<button class="btn start" type="button" data-act="next">Next stop: '+nx.name+' \u25B6</button>':'<button class="btn start" type="button" data-act="map">\u25C0 Back to the map</button>'));
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;if(a==='map')closeStage();else go(i+(a==='next'?1:-1))});
+  d.addEventListener('close',function(){
+    if(STOPS.some(function(o){return o.dlg.open}))return;
+    document.documentElement.classList.remove('stage-open');stageOpen=false;musicSync();
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search+'#map');
+    var l=links[cur];if(l)l.focus({preventScroll:true});box.scrollIntoView({block:'center'});follow(true);blip('back')});
+  document.body.appendChild(d);s.dlg=d;
+});
+
+/* ---- the map ---- */
+var map=el('section',{id:'map','aria-labelledby':'mapTitle'},
+ '<div class="head"><div><p class="kick">WORLD MAP</p><h2 id="mapTitle">Where to next?</h2><p>Walk Daruma across the kingdom. Every stop you visit gets a stamp.</p></div>'+
+ '<p class="stamps" aria-live="polite"><i aria-hidden="true">\u5370</i><span id="stampTx"></span></p></div>'+
+ '<div class="mapbox"><div class="ribbon" aria-hidden="true"><b>WORLD MAP</b><span id="mapReg">THE KINGDOM</span></div>'+
+ '<div class="scroller" tabindex="-1"><div class="world"><canvas width="'+MW+'" height="'+MH+'" aria-hidden="true"></canvas><ol aria-label="Map stops"></ol></div></div>'+
+ '<div class="infobar"><button class="tb icon" type="button" id="mPrev" aria-label="Walk to the previous stop">\u25C0</button>'+
+ '<div class="info" aria-live="polite"><b id="mName"></b><span id="mWhat"></span></div>'+
+ '<button class="btn start enter" type="button" id="mGo">ENTER \u25B6</button>'+
+ '<button class="tb icon" type="button" id="mNext" aria-label="Walk to the next stop">\u25B6</button></div></div>'+
+ '<p class="maphint">Tap a stop to walk there, or use \u25C0 \u25B6 and ENTER. Keyboard: arrow keys walk, Enter goes in, Esc comes back. Swipe the map to look around.</p>');
+var hero=document.getElementById('top');hero.parentNode.insertBefore(map,hero.nextSibling);
+box=map.querySelector('.mapbox');var scroller=box.querySelector('.scroller'),world=box.querySelector('.world'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),ol=box.querySelector('ol');
+var R=MAPD.route,NI=MAPD.nidx,WAT=MAPD.wat,NPT=R.length/2;
+function rp(i){i=Math.max(0,Math.min(NPT-1,Math.round(i)));return [R[i*2],R[i*2+1]]}
+STOPS.forEach(function(s,i){
+  var p=rp(NI[s.node]);s.x=p[0];s.y=p[1];s.u=NI[s.node];
+  var li=el('li');var a=el('a',{'class':'stop',href:'#stop-'+s.id,'data-i':i,'aria-label':'Stop '+(i+1)+': '+s.name+', '+s.what});
+  a.innerHTML='<span class="lbl"><b>'+(i+1)+'</b>'+s.name+'</span><span class="mwrap"><span class="medal"><img '+(s.spr?'class="spr" ':'')+'src="'+s.img+'" alt="" loading="lazy"></span><span class="seal" aria-hidden="true">\u6E08</span></span>';
+  a.style.left=(s.x/MW*100)+'%';a.style.top=(s.y/MH*100)+'%';
+  li.appendChild(a);ol.appendChild(li);links.push(a);
+});
+var K=2;
+function sizeMap(){
+  K=innerHeight>=900&&innerWidth>=1100?3:2;
+  world.style.width=(MW*K)+'px';world.style.height=(MH*K)+'px';box.style.setProperty('--k',K);
+  follow(true);
+}
+/* pixel art + animation, drawn at the game's own resolution */
+var IMGW=new Image(),IMGH=new Image(),ready=0;IMGW.onload=IMGH.onload=function(){ready++;draw(performance.now())};IMGW.src='img/map/world.png';IMGH.src='img/map/daruma_walk.png';
+var U=0,walking=null,dir=1,t0=performance.now();
+cur=+(store.get('lgd_here')||0);if(!(cur>=0&&cur<STOPS.length))cur=0;U=STOPS[cur].u;var sel=cur;
+var clouds=[0,1,2,3].map(function(i){return {x:i*180+40,y:20+((i*67)%150),s:.9+(i%3)*.25,v:.05+(i%2)*.03}});
+var birds=[0,1,2,3].map(function(i){return {x:(i*173)%MW,y:30+i*36,v:.18+i*.04,p:i*1.7}});
+var flies=[];for(var f=0;f<20;f++)flies.push({x:232+((f*37)%108),y:40+((f*53)%150),p:f*0.9});
+function ell(cx,cy,rx,ry,col){ctx.fillStyle=col;for(var j=-ry;j<=ry;j++){var w=Math.round(rx*Math.sqrt(Math.max(0,1-(j*j)/(ry*ry+.01))));ctx.fillRect(Math.round(cx-w),Math.round(cy+j),w*2+1,1)}}
+function draw(now){
+  if(ready<2)return;
+  var t=RM.matches?0:(now-t0)/16.7;
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(IMGW,0,0);
+  var g=ctx.createLinearGradient(228,0,342,0);g.addColorStop(0,'rgba(10,10,50,0)');g.addColorStop(.2,'rgba(10,10,50,.28)');g.addColorStop(.8,'rgba(10,10,50,.28)');g.addColorStop(1,'rgba(10,10,50,0)');ctx.fillStyle=g;ctx.fillRect(228,0,114,MH);
+  g=ctx.createLinearGradient(456,0,570,0);g.addColorStop(0,'rgba(40,10,70,0)');g.addColorStop(.2,'rgba(40,10,70,.34)');g.addColorStop(.8,'rgba(40,10,70,.34)');g.addColorStop(1,'rgba(40,10,70,0)');ctx.fillStyle=g;ctx.fillRect(456,0,114,MH);
+  for(var i=0;i<WAT.length;i+=2){if(Math.sin(t*.05+i*1.3)>.82){ctx.fillStyle='#fff';ctx.fillRect(WAT[i],WAT[i+1],2,1)}}
+  clouds.forEach(function(c){ctx.globalAlpha=.16;ell(((c.x+t*c.v)%(MW+80))-40+6,c.y+24,14*c.s,4*c.s,'#000');ctx.globalAlpha=1});
+  flies.forEach(function(fl){var fx=fl.x+Math.sin(t*.02+fl.p)*6,fy=fl.y+Math.cos(t*.027+fl.p)*5;if(Math.sin(t*.09+fl.p*3)>-.3){ctx.fillStyle='rgba(255,240,120,.9)';ctx.fillRect(Math.round(fx),Math.round(fy),2,2)}});
+  for(i=0;i<NPT;i+=4){var p=rp(i),bl=.35+.65*(.5+.5*Math.sin(t*.045-i*.07));ctx.globalAlpha=bl;ctx.fillStyle='#2a1008';ctx.fillRect(p[0]-1,p[1]-1,4,4);ctx.fillStyle=i%8?'#fff4c8':'#f2b632';ctx.fillRect(p[0],p[1],2,2);ctx.globalAlpha=1}
+  STOPS.forEach(function(s,k){ell(s.x,s.y+2,8,3,'rgba(0,0,0,.3)');if(k===sel){var pr=11+Math.sin(t*.18)*2;ctx.strokeStyle='rgba(255,230,120,.9)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x+.5,s.y+2.5,pr+3,pr*.4+3,0,0,6.283);ctx.stroke()}});
+  var hp=rp(U),moving=!!walking,fr=moving?3+Math.floor(t/5)%6:Math.floor(t/24)%3,hop=moving?0:Math.round(Math.abs(Math.sin(t*.08))*-1.5);
+  var hx=hp[0]+(moving?0:24),hy=hp[1]+5+hop;
+  ell(hx,hp[1]+5,7,2,'rgba(0,0,0,.35)');
+  ctx.save();ctx.translate(Math.round(hx),Math.round(hy));ctx.scale(dir<0?-1:1,1);ctx.imageSmoothingEnabled=true;ctx.drawImage(IMGH,fr*72,0,72,64,-18,-31,36,32);ctx.restore();ctx.imageSmoothingEnabled=false;
+  birds.forEach(function(b){var bx=Math.round((b.x+t*b.v)%MW),by=Math.round(b.y+Math.sin(t*.05+b.p)*4),fl=Math.sin(t*.3+b.p)>0;ctx.fillStyle='#2a2a3a';ctx.fillRect(bx-2,by+(fl?0:1),2,1);ctx.fillRect(bx,by+1,1,1);ctx.fillRect(bx+1,by+(fl?0:1),2,1)});
+  clouds.forEach(function(c){var cx=((c.x+t*c.v)%(MW+80))-40;ctx.globalAlpha=.55;ell(cx,c.y,12*c.s,5*c.s,'#fff');ell(cx-9*c.s,c.y+2,7*c.s,4*c.s,'#fff');ell(cx+10*c.s,c.y+2,8*c.s,4*c.s,'#fff');ctx.globalAlpha=1});
+  var reg=Math.min(5,Math.floor(hp[0]/115));if(draw.reg!==reg){draw.reg=reg;document.getElementById('mapReg').textContent=REGION[reg]}
+}
+var onScreen=true,last=0;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){onScreen=e[0].isIntersecting}).observe(box);
+(function loop(now){requestAnimationFrame(loop);if(!onScreen||document.hidden||stageOpen)return;if(now-last<33&&!walking)return;last=now;
+  if(walking)step(now);draw(now)})(performance.now());
+function follow(instant){var x=rp(U)[0]*K-scroller.clientWidth/2;if(instant||RM.matches)scroller.scrollLeft=x;else scroller.scrollLeft+=(x-scroller.scrollLeft)*.2}
+function step(now){
+  var w=walking,k=Math.min(1,(now-w.t0)/w.dur);
+  var nu=w.from+(w.to-w.from)*k;if(Math.floor(nu/6)!==Math.floor(U/6))blip('step');U=nu;follow(false);
+  if(k>=1){walking=null;U=w.to;cur=w.i;store.set('lgd_here',cur);follow(true);w.done&&w.done()}
+}
+function info(i){var s=STOPS[i];document.getElementById('mName').textContent=(i+1)+'. '+s.name;document.getElementById('mWhat').textContent=s.what+(visited[s.id]?' \u00b7 stamped':'')}
+function select(i){sel=i;links.forEach(function(a,k){a.classList.toggle('here',k===i)});info(i)}
+function walkTo(i,done){
+  select(i);var to=STOPS[i].u;
+  if(Math.abs(to-U)<1||RM.matches){U=to;cur=i;store.set('lgd_here',i);follow(true);draw(performance.now());done&&done();return}
+  dir=to>U?1:-1;walking={from:U,to:to,i:i,t0:performance.now(),dur:Math.min(2200,Math.max(400,Math.abs(to-U)*14)),done:done};
+}
+function stamps(){var n=0;STOPS.forEach(function(s,i){var v=!!visited[s.id];links[i].classList.toggle('done',v);if(v)n++});document.getElementById('stampTx').textContent='Stamps '+n+' / '+STOPS.length;return n}
+var toastEl=el('div',{'class':'toast',role:'status'});document.body.appendChild(toastEl);
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){toastEl.classList.remove('on')},4200)}
+function openStage(i,secId){
+  var s=STOPS[i];STOPS.forEach(function(o){if(o.dlg.open&&o!==s)o.dlg.close()});
+  if(!s.dlg.open){s.dlg.showModal();document.documentElement.classList.add('stage-open')}
+  stageOpen=true;musicSync();
+  s.dlg.scrollTop=0;
+  if(secId){var sec=document.getElementById(secId);if(sec&&s.secs[0]!==secId)setTimeout(function(){s.dlg.scrollTop=sec.offsetTop-60},30)}
+  else s.dlg.querySelector('[data-act="map"]').focus({preventScroll:true});
+  var h='#stop-'+s.id;if(location.hash!==h&&!secId)history.replaceState(null,'',h);
+  if(!visited[s.id]){visited[s.id]=1;store.set('lgd_stamps',JSON.stringify(visited));var n=stamps();blip('stamp');
+    if(n===STOPS.length)setTimeout(function(){blip('win');toast('All '+STOPS.length+' stamps! Fall seven times, rise eight.')},400);else toast('Stamp collected: '+s.name+' ('+n+' / '+STOPS.length+')')}
+  else blip('open');
+  walking=null;cur=i;U=s.u;select(i);store.set('lgd_here',i);
+}
+function go(i){if(i<0||i>=STOPS.length)return;openStage(i)}
+function closeStage(){STOPS.forEach(function(s){if(s.dlg.open)s.dlg.close()})}
+links.forEach(function(a,i){
+  a.addEventListener('click',function(e){e.preventDefault();walkTo(i,function(){openStage(i)})});
+  a.addEventListener('focus',function(){select(i)});
+  a.addEventListener('keydown',function(e){var k=e.key,n=null;
+    if(k==='ArrowRight'||k==='ArrowDown')n=Math.min(STOPS.length-1,i+1);else if(k==='ArrowLeft'||k==='ArrowUp')n=Math.max(0,i-1);else if(k==='Home')n=0;else if(k==='End')n=STOPS.length-1;
+    if(n!=null){e.preventDefault();links[n].focus({preventScroll:true});walkTo(n)}});
+});
+document.getElementById('mPrev').addEventListener('click',function(){walkTo(Math.max(0,sel-1))});
+document.getElementById('mNext').addEventListener('click',function(){walkTo(Math.min(STOPS.length-1,sel+1))});
+document.getElementById('mGo').addEventListener('click',function(){var i=sel;walkTo(i,function(){openStage(i)})});
+/* drag the map with a mouse, like a phone swipe */
+(function(){var d=null;scroller.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:scroller.scrollLeft};scroller.classList.add('drag')});
+ addEventListener('pointermove',function(e){if(d)scroller.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',function(){d=null;scroller.classList.remove('drag')})})();
+/* old links like #videos open the stage that holds them */
+function route(){
+  var h=decodeURIComponent(location.hash.slice(1));if(!h||h==='top'||h==='map'){closeStage();return}
+  var m=/^stop-(.+)$/.exec(h);
+  if(m){var i=STOPS.findIndex(function(s){return s.id===m[1]});if(i>=0){openStage(i);return}}
+  if(secToStop[h]!=null){openStage(secToStop[h],h);return}
+  var tg=document.getElementById(h);if(tg){var dlg=tg.closest('dialog.stage');if(dlg){var j=STOPS.findIndex(function(s){return s.dlg===dlg});openStage(j,null);setTimeout(function(){tg.scrollIntoView()},40)}}
+}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('stop'))return;var h=a.getAttribute('href').slice(1);
+  if(h==='map'||h==='top'){e.preventDefault();closeStage();(h==='map'?box:document.getElementById(h)).scrollIntoView({behavior:RM.matches?'auto':'smooth',block:h==='map'?'center':'start'});history.replaceState(null,'','#'+h);return}
+  if(secToStop[h]!=null||/^stop-/.test(h)){e.preventDefault();history.replaceState(null,'','#'+h);route()}});
+addEventListener('hashchange',route);
+addEventListener('resize',sizeMap);
+sizeMap();stamps();select(cur);
+if(location.hash)route();
+})();
 </script>
 </body>
 </html>
