@@ -119,6 +119,7 @@ section[data-k] .sh h2::after,section[data-k]>.in>div>h2::after{content:var(--k)
 .scroller.drag{cursor:grabbing;user-select:none}
 .world{position:relative}
 .world canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.world canvas.hcv{image-rendering:auto;z-index:2;pointer-events:none}
 .world ol{list-style:none;margin:0;padding:0}
 .ribbon{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;justify-content:space-between;gap:12px;padding:8px 12px 7px;background:rgba(20,9,31,.8);border-bottom:2px solid var(--gold);font:400 11px/1 "Press Start 2P",monospace;color:#fff;pointer-events:none;letter-spacing:.06em}
 .ribbon b{font-weight:400;color:var(--gold)}
@@ -1644,14 +1645,14 @@ var map=el('section',{id:'map','aria-labelledby':'mapTitle'},
  '<div class="head"><div><p class="kick">WORLD MAP</p><h2 id="mapTitle">Where to next?</h2><p>Walk Daruma across the kingdom. Every stop you visit gets a stamp.</p></div>'+
  '<p class="stamps" aria-live="polite"><i aria-hidden="true">\u5370</i><span id="stampTx"></span></p></div>'+
  '<div class="mapbox"><div class="ribbon" aria-hidden="true"><b>WORLD MAP</b><span id="mapReg">THE KINGDOM</span></div>'+
- '<div class="scroller" tabindex="-1"><div class="world"><canvas width="'+MW+'" height="'+MH+'" aria-hidden="true"></canvas><ol aria-label="Map stops"></ol></div></div>'+
+ '<div class="scroller" tabindex="-1"><div class="world"><canvas width="'+MW+'" height="'+MH+'" aria-hidden="true"></canvas><canvas class="hcv" aria-hidden="true"></canvas><ol aria-label="Map stops"></ol></div></div>'+
  '<div class="infobar"><button class="tb icon" type="button" id="mPrev" aria-label="Walk to the previous stop">\u25C0</button>'+
  '<div class="info" aria-live="polite"><b id="mName"></b><span id="mWhat"></span></div>'+
  '<button class="btn start enter" type="button" id="mGo">ENTER \u25B6</button>'+
  '<button class="tb icon" type="button" id="mNext" aria-label="Walk to the next stop">\u25B6</button></div></div>'+
  '<p class="maphint">Tap a stop to walk there, or use \u25C0 \u25B6 and ENTER. Keyboard: arrow keys walk, Enter goes in, Esc comes back. Swipe the map to look around.</p>');
 var hero=document.getElementById('top');hero.parentNode.insertBefore(map,hero.nextSibling);
-box=map.querySelector('.mapbox');var scroller=box.querySelector('.scroller'),world=box.querySelector('.world'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),ol=box.querySelector('ol');
+box=map.querySelector('.mapbox');var scroller=box.querySelector('.scroller'),world=box.querySelector('.world'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),hcv=box.querySelector('canvas.hcv'),hctx=hcv.getContext('2d'),ol=box.querySelector('ol');
 var R=MAPD.route,NI=MAPD.nidx,WAT=MAPD.wat,NPT=R.length/2;
 function rp(i){i=Math.max(0,Math.min(NPT-1,Math.round(i)));return [R[i*2],R[i*2+1]]}
 STOPS.forEach(function(s,i){
@@ -1664,11 +1665,11 @@ STOPS.forEach(function(s,i){
 var K=2;
 function sizeMap(){
   K=innerHeight>=900&&innerWidth>=1100?3:2;
-  world.style.width=(MW*K)+'px';world.style.height=(MH*K)+'px';box.style.setProperty('--k',K);
+  world.style.width=(MW*K)+'px';world.style.height=(MH*K)+'px';var dpr=Math.min(2,window.devicePixelRatio||1);hcv.width=Math.round(MW*K*dpr);hcv.height=Math.round(MH*K*dpr);hcv.dataset.m=K*dpr;draw(performance.now());box.style.setProperty('--k',K);
   follow(true);
 }
 /* pixel art + animation, drawn at the game's own resolution */
-var IMGW=new Image(),IMGH=new Image(),ready=0;IMGW.onload=IMGH.onload=function(){ready++;draw(performance.now())};IMGW.src='img/map/world.png';IMGH.src='img/map/daruma_walk.png';
+var IMGW=new Image(),IMGH=new Image(),ready=0;IMGW.onload=IMGH.onload=function(){ready++;draw(performance.now())};IMGW.src='img/map/world.png';IMGH.src='img/map/daruma_sigma.webp';
 var U=0,walking=null,dir=1,t0=performance.now();
 cur=+(store.get('lgd_here')||0);if(!(cur>=0&&cur<STOPS.length))cur=0;U=STOPS[cur].u;var sel=cur;
 var clouds=[0,1,2,3].map(function(i){return {x:i*180+40,y:20+((i*67)%150),s:.9+(i%3)*.25,v:.05+(i%2)*.03}});
@@ -1686,10 +1687,10 @@ function draw(now){
   flies.forEach(function(fl){var fx=fl.x+Math.sin(t*.02+fl.p)*6,fy=fl.y+Math.cos(t*.027+fl.p)*5;if(Math.sin(t*.09+fl.p*3)>-.3){ctx.fillStyle='rgba(255,240,120,.9)';ctx.fillRect(Math.round(fx),Math.round(fy),2,2)}});
   for(i=0;i<NPT;i+=4){var p=rp(i),bl=.35+.65*(.5+.5*Math.sin(t*.045-i*.07));ctx.globalAlpha=bl;ctx.fillStyle='#2a1008';ctx.fillRect(p[0]-1,p[1]-1,4,4);ctx.fillStyle=i%8?'#fff4c8':'#f2b632';ctx.fillRect(p[0],p[1],2,2);ctx.globalAlpha=1}
   STOPS.forEach(function(s,k){ell(s.x,s.y+2,8,3,'rgba(0,0,0,.3)');if(k===sel){var pr=11+Math.sin(t*.18)*2;ctx.strokeStyle='rgba(255,230,120,.9)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x+.5,s.y+2.5,pr+3,pr*.4+3,0,0,6.283);ctx.stroke()}});
-  var hp=rp(U),moving=!!walking,fr=moving?3+Math.floor(t/5)%6:Math.floor(t/24)%3,hop=moving?0:Math.round(Math.abs(Math.sin(t*.08))*-1.5);
+  var hp=rp(U),moving=!!walking,fr=moving?Math.floor(t/3.2)%10:10+Math.floor(t/5)%25,hop=0;
   var hx=hp[0]+(moving?0:24),hy=hp[1]+5+hop;
   ell(hx,hp[1]+5,7,2,'rgba(0,0,0,.35)');
-  ctx.save();ctx.translate(Math.round(hx),Math.round(hy));ctx.scale(dir<0?-1:1,1);ctx.imageSmoothingEnabled=true;ctx.drawImage(IMGH,fr*72,0,72,64,-18,-31,36,32);ctx.restore();ctx.imageSmoothingEnabled=false;
+  var m=+hcv.dataset.m||2,hh=38*m,hw=hh*72/96;hctx.setTransform(1,0,0,1,0,0);hctx.clearRect(0,0,hcv.width,hcv.height);hctx.imageSmoothingEnabled=true;hctx.imageSmoothingQuality='high';hctx.translate(hx*m,hy*m);hctx.scale(dir<0?-1:1,1);hctx.drawImage(IMGH,fr*72,0,72,96,-hw*46/72,-hh*95/96,hw,hh);
   birds.forEach(function(b){var bx=Math.round((b.x+t*b.v)%MW),by=Math.round(b.y+Math.sin(t*.05+b.p)*4),fl=Math.sin(t*.3+b.p)>0;ctx.fillStyle='#2a2a3a';ctx.fillRect(bx-2,by+(fl?0:1),2,1);ctx.fillRect(bx,by+1,1,1);ctx.fillRect(bx+1,by+(fl?0:1),2,1)});
   clouds.forEach(function(c){var cx=((c.x+t*c.v)%(MW+80))-40;ctx.globalAlpha=.55;ell(cx,c.y,12*c.s,5*c.s,'#fff');ell(cx-9*c.s,c.y+2,7*c.s,4*c.s,'#fff');ell(cx+10*c.s,c.y+2,8*c.s,4*c.s,'#fff');ctx.globalAlpha=1});
   var reg=Math.min(5,Math.floor(hp[0]/115));if(draw.reg!==reg){draw.reg=reg;document.getElementById('mapReg').textContent=REGION[reg]}
