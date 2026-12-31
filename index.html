@@ -271,7 +271,7 @@ nav li{flex:none}
 @media(prefers-reduced-motion:reduce){.leaf.go{transition:none}}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hc{background:var(--card);border:3px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.hc .pic{position:relative;background:var(--c);aspect-ratio:1/1}
+.hc .pic{position:relative;aspect-ratio:1/1;background-color:#170f2c;background-image:radial-gradient(ellipse 60% 55% at 50% 62%,color-mix(in srgb,var(--g,var(--c)) 55%,transparent),transparent 70%),radial-gradient(circle at 50% 100%,transparent 18px,rgba(120,100,190,.22) 19px,rgba(120,100,190,.22) 21px,transparent 22px,transparent 30px,rgba(120,100,190,.22) 31px,rgba(120,100,190,.22) 33px,transparent 34px);background-size:auto,72px 36px;box-shadow:inset 0 0 0 2px rgba(242,182,50,.55),inset 0 -40px 60px rgba(0,0,0,.45)}
 .hc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .hc .pic img.full{inset:auto 0 6% 0;margin:0 auto;width:auto;height:88%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.28))}
 .hc .pic .dl{position:absolute;right:10px;bottom:-26px;width:34%;height:auto;inset:auto 10px -14px auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
@@ -568,7 +568,7 @@ footer img{width:44px;height:44px;border-radius:10px}
     </div>
   </div>
   <div class="heroes">
-    <article class="hc" style="--c:#7cc6f7">
+    <article class="hc" style="--c:#7cc6f7;--g:#e8321f">
       <div class="pic"><img class="full" src="img/g_daruma_idle.webp" alt="Daruma with his bo staff and red headband"><img class="dl" src="img/sdoll_daruma.png" alt=""></div>
       <div class="tx">
         <h3>Daruma</h3>
@@ -576,7 +576,7 @@ footer img{width:44px;height:44px;border-radius:10px}
         <p>The prince with too many questions. He walks east with a bundle and a staff, and every animal he beats teaches him a new move.</p>
       </div>
     </article>
-    <article class="hc" style="--c:#f2b632">
+    <article class="hc" style="--c:#f2b632;--g:#3f7bff">
       <div class="pic"><img class="full" src="img/g_hoji_idle.webp" alt="Hoji with his white headband and travel gourd"><img class="dl" src="img/sdoll_hoji.png" alt=""></div>
       <div class="tx">
         <h3>Hoji</h3>
@@ -584,7 +584,7 @@ footer img{width:44px;height:44px;border-radius:10px}
         <p>Never goes anywhere without his teapot. Easy mode hero for a calmer journey. Ask him about his forehead.</p>
       </div>
     </article>
-    <article class="hc" style="--c:#f5a6c8">
+    <article class="hc" style="--c:#f5a6c8;--g:#ff5aa8">
       <div class="pic"><img class="full" src="img/g_hime_idle.webp" alt="Hime in her red and gold headdress"><img class="dl" src="img/sdoll_hime.png" alt=""></div>
       <div class="tx">
         <h3>Hime</h3>
