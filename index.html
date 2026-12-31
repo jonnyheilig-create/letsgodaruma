@@ -1770,6 +1770,7 @@ var toastEl=el('div',{'class':'toast',role:'status'});document.body.appendChild(
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){toastEl.classList.remove('on')},4200)}
 function openStage(i,secId){
   var s=STOPS[i];STOPS.forEach(function(o){if(o.dlg.open&&o!==s)o.dlg.close()});
+  s.dlg.querySelectorAll('img[loading="lazy"]').forEach(function(im){im.loading='eager';if(!im.complete){var u=im.src;im.src='';im.src=u}});      /* Safari does not lazy-load inside a modal dialog: load the stage's pictures when it opens */
   if(!s.dlg.open){s.dlg.showModal();document.documentElement.classList.add('stage-open')}
   stageOpen=true;musicSync();
   s.dlg.scrollTop=0;
