@@ -171,6 +171,46 @@ html.stage-open{overflow:hidden}
 
 .js .hero .btns .btn{white-space:nowrap}
 @media(max-width:560px){.js .hero .btns .btn{font-size:15px;padding-inline:16px}.js .hero .btns{gap:10px}}
+
+/* buy strip */
+.shopbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:10px max(3vw,10px);background:linear-gradient(#2a1238,#1a0d28);border-bottom:3px solid var(--gold);position:relative;z-index:5}
+.shopbar .sg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.shopbar .sk{font:400 10px/1 "Press Start 2P",monospace;color:var(--gold);letter-spacing:.06em;margin-right:2px}
+.sb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid #fff;font:800 15px/1 "M PLUS Rounded 1c",sans-serif;text-decoration:none;color:#fff;white-space:nowrap}
+.sb svg{width:14px;height:17px;fill:currentColor;margin-top:-2px}
+.sb.gp{background:var(--red)}
+.sb.ios{background:#000}
+.sb.ios.soon{opacity:.85;cursor:default}
+.sb.ios small{font-size:11px;font-weight:700;color:#cfc6dd;margin-left:2px}
+.sb.amz{background:var(--gold);color:#1a0f2e;border-color:#fff}
+.sb.kin{background:#231838;border-color:var(--gold);color:var(--gold)}
+.sb:hover{filter:brightness(1.12)}
+@media(max-width:560px){.shopbar{gap:8px;padding:8px}.shopbar .sk{flex-basis:100%;text-align:center;font-size:9px}.sb{min-height:38px;padding:0 11px;font-size:14px}}
+/* "the map is the menu" callouts */
+.mapcall{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px;text-decoration:none;color:var(--gold)}
+.mapcall .mc-t{font:400 clamp(14px,2.2vw,20px)/1.3 "Press Start 2P",monospace;color:#ffd75e;text-shadow:0 0 6px rgba(255,200,60,.95),0 0 18px rgba(255,170,30,.8),0 0 34px rgba(255,150,0,.55),2px 2px 0 #3a1500;animation:goldglow 1.8s ease-in-out infinite}
+.mapcall .mc-s{font:800 clamp(16px,2vw,20px)/1.3 "M PLUS Rounded 1c",sans-serif;color:#fff3c4;text-shadow:0 2px 8px #000,0 0 14px rgba(255,190,50,.6)}
+.mapcall .mc-s b{color:#ffd75e}
+.mc-arrow{display:block;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:30px solid #ffcf40;filter:drop-shadow(0 0 8px rgba(255,190,40,.95)) drop-shadow(0 0 18px rgba(255,150,0,.7)) drop-shadow(2px 3px 0 #3a1500);animation:arrowbob 1s ease-in-out infinite;margin-top:6px}
+.mc-arrow.sm{display:inline-block;border-left-width:11px;border-right-width:11px;border-top-width:13px;margin:0 12px;vertical-align:middle}
+.mapcall2{max-width:1240px;margin:0 auto 14px;text-align:center;font:400 clamp(11px,1.6vw,15px)/1.5 "Press Start 2P",monospace;color:#ffd75e;text-shadow:0 0 6px rgba(255,200,60,.95),0 0 18px rgba(255,170,30,.75),2px 2px 0 #3a1500;animation:goldglow 1.8s ease-in-out infinite}
+@keyframes goldglow{50%{text-shadow:0 0 10px rgba(255,220,90,1),0 0 28px rgba(255,180,40,.95),0 0 50px rgba(255,150,0,.7),2px 2px 0 #3a1500;color:#ffe48a}}
+@keyframes arrowbob{50%{transform:translateY(9px)}}
+.tapme{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - var(--k)*23px - 46px));font:400 10px/1 "Press Start 2P",monospace;color:#1a0f2e;background:#ffcf40;border:2px solid #fff;padding:6px 8px;white-space:nowrap;pointer-events:none;box-shadow:0 0 14px rgba(255,190,40,.9);animation:tapbob 1s ease-in-out infinite}
+.tapme::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#ffcf40}
+@keyframes tapbob{50%{margin-top:-6px}}
+/* the library glows: buy the book */
+.stop.lib .medal{border-color:#ffe27a;animation:libglow 1.6s ease-in-out infinite}
+@keyframes libglow{0%,100%{box-shadow:0 0 0 3px #0b0718,0 0 12px 4px rgba(255,200,60,.75),4px 5px 0 2px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 3px #0b0718,0 0 26px 12px rgba(255,210,70,1),4px 5px 0 2px rgba(0,0,0,.45)}}
+.stop.lib .lbl{border-color:#ffcf40}
+.stop .buy{position:relative;display:block;font:400 10px/1 "Press Start 2P",monospace;color:#1a0f2e;background:#ffcf40;border:2px solid #fff;padding:6px 8px;white-space:nowrap;box-shadow:0 0 12px rgba(255,190,40,.95),0 0 26px rgba(255,160,20,.6);animation:tapbob 1.2s ease-in-out infinite;margin-bottom:4px}
+.stop .buy::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffcf40}
+@media(prefers-reduced-motion:reduce){.mapcall .mc-t,.mapcall2,.mc-arrow,.tapme,.stop.lib .medal,.stop .buy{animation:none}}
+.js .hero .btns .gptop{display:none!important}
+@media(max-width:560px){.mapcall{margin-top:16px}.mapcall2{font-size:10px}.mc-arrow.sm{margin:0 6px}.shopbar .sk{font-size:8px}}
+.js .hero .mapcall{margin:4px 0 14px}
+@media(max-width:560px){.js .hero .mapcall{margin:0 0 10px}.mapcall .mc-arrow{border-left-width:18px;border-right-width:18px;border-top-width:20px}}
+@media(max-width:560px){.shopbar .sk{flex-basis:auto}.shopbar .sg:first-child .sk{flex-basis:100%}.mapcall .mc-t{font-size:12px}.mapcall .mc-s{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1608,6 +1648,14 @@ var bar=el('header',{'class':'topbar'},
  '<button class="tb" type="button" id="sndBtn" aria-pressed="'+sound+'" title="Map music and sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="hide-s">Music </span><span id="sndTx">'+(sound?'on':'off')+'</span></button>'+
  (play?'<a class="tb play" href="'+play.href+'">\u25B6 <span class="hide-s">Get the </span>game</a>':''));
 nav.parentNode.insertBefore(bar,nav);
+/* ---- buy strip: the game on both stores and the book, right at the top ---- */
+var PLAYURL=play?play.href:'https://play.google.com/store/apps/details?id=com.liondancegames.letsgodaruma',IOS_LIVE=false,IOSURL='https://apps.apple.com/app/id6854046588';
+var APL='<svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+var shop=el('div',{'class':'shopbar',role:'region','aria-label':'Get the game and the book'},
+ '<div class="sg"><span class="sk">GET THE GAME</span><a class="sb gp" href="'+PLAYURL+'">\u25B6 Google Play</a>'+
+ (IOS_LIVE?'<a class="sb ios" href="'+IOSURL+'">'+APL+' App Store</a>':'<span class="sb ios soon">'+APL+' App Store <small>coming soon</small></span>')+'</div>'+
+ '<div class="sg"><span class="sk">READ THE BOOK</span><a class="sb amz" href="https://www.amazon.com/dp/B086GD44N9" target="_blank" rel="noopener">\uD83D\uDCD6 Paperback</a><a class="sb kin" href="https://www.amazon.com/dp/B0867MDJM7" target="_blank" rel="noopener">Kindle</a></div>');
+nav.parentNode.insertBefore(shop,nav);
 function setSound(v){sound=v;store.set('lgd_sound',v?'1':'0');var b=document.getElementById('sndBtn');b.setAttribute('aria-pressed',v);document.getElementById('sndTx').textContent=v?'on':'off';musicSync();if(v)blip('stamp')}
 document.getElementById('sndBtn').addEventListener('click',function(){setSound(!sound)});
 if(sound){var resume=function(){musicSync();removeEventListener('pointerdown',resume);removeEventListener('keydown',resume)};addEventListener('pointerdown',resume);addEventListener('keydown',resume)}
@@ -1618,6 +1666,7 @@ if(btns){
   btns.querySelectorAll('a.btn:not(.gp)').forEach(function(a){a.remove()});
   var st=el('a',{'class':'btn start',href:'#map'},'\u25B6 START JOURNEY');btns.insertBefore(st,btns.firstChild);
   btns.insertAdjacentHTML('afterend','<p class="avail">Out now on Android \u00b7 coming soon to iPhone &amp; iPad \u00b7 free demo, one unlock, no ads</p>');
+  btns.insertAdjacentHTML('beforebegin','<a class="mapcall" href="#map"><span class="mc-t">\u2605 This website is a game! \u2605</span><span class="mc-s">Explore every part of it on the <b>World Map</b> below</span><span class="mc-arrow" aria-hidden="true"></span></a>');
 }
 
 /* ---- stages ---- */
@@ -1644,6 +1693,7 @@ STOPS.forEach(function(s,i){
 var map=el('section',{id:'map','aria-labelledby':'mapTitle'},
  '<div class="head"><div><p class="kick">WORLD MAP</p><h2 id="mapTitle">Where to next?</h2><p>Walk Daruma across the kingdom. Every stop you visit gets a stamp.</p></div>'+
  '<p class="stamps" aria-live="polite"><i aria-hidden="true">\u5370</i><span id="stampTx"></span></p></div>'+
+ '<p class="mapcall2"><span class="mc-arrow sm" aria-hidden="true"></span>Tap any stop on the map to explore the website<span class="mc-arrow sm" aria-hidden="true"></span></p>'+
  '<div class="mapbox"><div class="ribbon" aria-hidden="true"><b>WORLD MAP</b><span id="mapReg">THE KINGDOM</span></div>'+
  '<div class="scroller" tabindex="-1"><div class="world"><canvas width="'+MW+'" height="'+MH+'" aria-hidden="true"></canvas><canvas class="hcv" aria-hidden="true"></canvas><ol aria-label="Map stops"></ol></div></div>'+
  '<div class="infobar"><button class="tb icon" type="button" id="mPrev" aria-label="Walk to the previous stop">\u25C0</button>'+
@@ -1660,8 +1710,11 @@ STOPS.forEach(function(s,i){
   var li=el('li');var a=el('a',{'class':'stop',href:'#stop-'+s.id,'data-i':i,'aria-label':'Stop '+(i+1)+': '+s.name+', '+s.what});
   a.innerHTML='<span class="lbl"><b>'+(i+1)+'</b>'+s.name+'</span><span class="mwrap"><span class="medal"><img '+(s.spr?'class="spr" ':'')+'src="'+s.img+'" alt="" loading="lazy"></span><span class="seal" aria-hidden="true">\u6E08</span></span>';
   a.style.left=(s.x/MW*100)+'%';a.style.top=(s.y/MH*100)+'%';
+  if(s.id==='library'){a.classList.add('lib');a.insertAdjacentHTML('afterbegin','<span class="buy">BUY THE BOOK</span>');a.setAttribute('aria-label','Stop '+(i+1)+': Library, buy the book and read the game manual')}
   li.appendChild(a);ol.appendChild(li);links.push(a);
 });
+var tapme=el('span',{'class':'tapme','aria-hidden':'true'},'TAP A STOP');world.appendChild(tapme);
+function tapSync(){var any=Object.keys(visited).length>0,s=STOPS[sel];tapme.hidden=any||!s||s.id==='library';if(s){tapme.style.left=(s.x/MW*100)+'%';tapme.style.top=(s.y/MH*100)+'%'}}
 var K=2;
 function sizeMap(){
   K=innerHeight>=900&&innerWidth>=1100?3:2;
@@ -1706,7 +1759,7 @@ function step(now){
   if(k>=1){walking=null;U=w.to;cur=w.i;store.set('lgd_here',cur);follow(true);w.done&&w.done()}
 }
 function info(i){var s=STOPS[i];document.getElementById('mName').textContent=(i+1)+'. '+s.name;document.getElementById('mWhat').textContent=s.what+(visited[s.id]?' \u00b7 stamped':'')}
-function select(i){sel=i;links.forEach(function(a,k){a.classList.toggle('here',k===i)});info(i)}
+function select(i){sel=i;links.forEach(function(a,k){a.classList.toggle('here',k===i)});info(i);tapSync()}
 function walkTo(i,done){
   select(i);var to=STOPS[i].u;
   if(Math.abs(to-U)<1||RM.matches){U=to;cur=i;store.set('lgd_here',i);follow(true);draw(performance.now());done&&done();return}
@@ -1723,7 +1776,7 @@ function openStage(i,secId){
   if(secId){var sec=document.getElementById(secId);if(sec&&s.secs[0]!==secId)setTimeout(function(){s.dlg.scrollTop=sec.offsetTop-60},30)}
   else s.dlg.querySelector('[data-act="map"]').focus({preventScroll:true});
   var h='#stop-'+s.id;if(location.hash!==h&&!secId)history.replaceState(null,'',h);
-  if(!visited[s.id]){visited[s.id]=1;store.set('lgd_stamps',JSON.stringify(visited));var n=stamps();blip('stamp');
+  if(!visited[s.id]){visited[s.id]=1;store.set('lgd_stamps',JSON.stringify(visited));var n=stamps();tapSync();blip('stamp');
     if(n===STOPS.length)setTimeout(function(){blip('win');toast('All '+STOPS.length+' stamps! Fall seven times, rise eight.')},400);else toast('Stamp collected: '+s.name+' ('+n+' / '+STOPS.length+')')}
   else blip('open');
   walking=null;cur=i;U=s.u;select(i);store.set('lgd_here',i);
@@ -1731,7 +1784,7 @@ function openStage(i,secId){
 function go(i){if(i<0||i>=STOPS.length)return;openStage(i)}
 function closeStage(){STOPS.forEach(function(s){if(s.dlg.open)s.dlg.close()})}
 links.forEach(function(a,i){
-  a.addEventListener('click',function(e){e.preventDefault();walkTo(i,function(){openStage(i)})});
+  a.addEventListener('click',function(e){e.preventDefault();var bk=STOPS[i].id==='library';walkTo(i,function(){openStage(i,bk?'book':null)})});
   a.addEventListener('focus',function(){select(i)});
   a.addEventListener('keydown',function(e){var k=e.key,n=null;
     if(k==='ArrowRight'||k==='ArrowDown')n=Math.min(STOPS.length-1,i+1);else if(k==='ArrowLeft'||k==='ArrowUp')n=Math.max(0,i-1);else if(k==='Home')n=0;else if(k==='End')n=STOPS.length-1;
