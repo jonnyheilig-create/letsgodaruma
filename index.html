@@ -567,7 +567,16 @@ footer img{width:44px;height:44px;border-radius:10px}
 .cards .fan img{width:clamp(130px,16vw,210px);height:auto;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.55);margin:0 -14px;transform:rotate(var(--r)) translateY(var(--y));transition:transform .25s ease;position:relative}
 .cards .fan img:hover{transform:rotate(0) translateY(-22px) scale(1.06);z-index:2}
 .cards .stamp{display:inline-block;margin:26px auto 0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;padding:8px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 0 0 3px var(--gold)}
-.cards .cgft{text-align:center}
+.merch .hd{text-align:center;max-width:700px;margin:0 auto 26px} .merch .badge{display:table;margin:0 auto 10px}
+ .merch .rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,22px);margin:0 auto 30px;max-width:1000px}
+ .merch .rack figure{margin:0;text-align:center} .merch .rack img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+ .merch .rack figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+ .merch .shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto}
+ .merch .shop{background:rgba(255,255,255,.05);border:2px solid var(--line);border-radius:12px;padding:18px 20px;text-align:center}
+ .merch .shop h3{margin:0 0 4px} .merch .shop .flag{font-size:30px;line-height:1} .merch .shop p{color:var(--soft);margin:6px 0 14px;font-size:15px}
+ .merch .stamp{display:inline-block;margin:26px auto 0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;padding:8px 18px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 0 0 3px var(--gold)} .merch .hd h2,.merch .hd .lead{text-align:center} .merch .btn.soon{opacity:.6;cursor:not-allowed;pointer-events:none;filter:grayscale(.4)}
+ .merch .cgft{text-align:center} .merch .cgft p{color:var(--soft)}
+ @media (max-width:700px){.merch .rack{grid-template-columns:repeat(2,minmax(0,1fr))}.merch .shops{grid-template-columns:1fr}} .cards .cgft{text-align:center}
 .cards .cgft p{color:var(--soft)}
 @media (max-width:700px){.cards .fan img{margin:6px -10px}}
 .book .top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -1305,6 +1314,39 @@ footer img{width:44px;height:44px;border-radius:10px}
   </div>
 </div></section>
 
+<section data-k="品" style="--k:'品'" class="band waves merch" id="merch"><div class="in">
+  <div class="hd">
+    <span class="badge">Merch</span>
+    <h2>The Merch Stall</h2>
+    <p class="lead">Wear the adventure. T-shirts and mugs with the heroes, the Lion Dance Games lion and the Zen Clash card game, printed to order.</p>
+  </div>
+  <div class="rack">
+    <figure><img src="img/merch_tee_heroes.webp" alt="Black T-shirt with the Let's Go Daruma! logo and Hoji, Daruma and Hime" loading="lazy" width="700" height="760"><figcaption>Logo &amp; heroes tee</figcaption></figure>
+    <figure><img src="img/merch_tee_lion.webp" alt="Black T-shirt with the Lion Dance Games lion and name" loading="lazy" width="700" height="760"><figcaption>Lion Dance Games tee</figcaption></figure>
+    <figure><img src="img/merch_tee_zenclash.webp" alt="White T-shirt with the Zen Clash card game logo and three cards" loading="lazy" width="700" height="760"><figcaption>Zen Clash tee</figcaption></figure>
+    <figure><img src="img/merch_mug.webp" alt="White mug with the Let's Go Daruma! logo and the three heroes" loading="lazy" width="700" height="600"><figcaption>Heroes mug</figcaption></figure>
+  </div>
+  <!-- STORES: when a store opens, put its link in href and remove the word "soon" from that button's class. -->
+  <div class="shops">
+    <div class="shop">
+      <div class="flag" aria-hidden="true">🇹🇷</div>
+      <h3>In Türkiye</h3>
+      <p>Printed and shipped from Istanbul. Prices in Turkish lira.</p>
+      <a class="btn soon" id="shopTR" href="#merch" aria-disabled="true" tabindex="-1">Shopier store · coming soon</a>
+    </div>
+    <div class="shop">
+      <div class="flag" aria-hidden="true">🌍</div>
+      <h3>Worldwide</h3>
+      <p>Printed close to you and shipped around the world.</p>
+      <a class="btn soon" id="shopWorld" href="#merch" aria-disabled="true" tabindex="-1">Etsy shop · coming soon</a>
+    </div>
+  </div>
+  <div class="cgft">
+    <span class="stamp">COMING SOON</span>
+    <p>Want to know when it opens? Write to <a href="mailto:press@letsgodaruma.com?subject=Merch">press@letsgodaruma.com</a>.</p>
+  </div>
+</div></section>
+
 <section data-k="師" style="--k:'師'" class="band studio" id="studio"><div class="in">
   <img class="logo" src="img/studio_logo.webp" alt="Lion Dance Games logo: an orange lion dance lion above the studio name" width="700" height="569">
   <div>
@@ -1610,7 +1652,7 @@ var STOPS=[
  {id:'noodles',node:4,name:'Noodle Shop',what:'Noodles n\u2019 Chill',img:'img/chill/c0.jpg',secs:['noodles']},
  {id:'theatre',node:5,name:'Theatre',what:'Screenshots & videos',img:'img/g2_lodge_dance.webp',secs:['screens','videos']},
  {id:'library',node:6,name:'Library',what:'Game manual & the book',img:'img/book_cover.webp',secs:['manual','book']},
- {id:'cards',node:7,name:'Card Shop',what:'The card game',img:'img/card_chibi_hime.webp',secs:['card-game']},
+ {id:'cards',node:7,name:'Card Shop',what:'The card game & merch',img:'img/card_chibi_hime.webp',secs:['card-game','merch']},
  {id:'ghost',node:8,name:'Ghost Town',what:'Ghost Town & the bestiary',img:'img/sig_ghost_k.webp',spr:1,secs:['ghost-town','bestiary']},
  {id:'arena',node:10,name:'Zen Arena',what:'Zen Fighters',img:'img/zft_monkey.webp',secs:['zen-fighters']},
  {id:'studio',node:11,name:'Lion Studio',what:'Who made it & launch day',img:'img/studio_logo.webp',spr:1,secs:['studio','launch']}
